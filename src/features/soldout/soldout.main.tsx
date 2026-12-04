@@ -1,5 +1,231 @@
+import { useState } from "react"
+import { ComponentFrame } from "@/components/ComponentFrame"
+import { DefaultButton } from "@/components/DefaultButton"
+import { SOLDOUT_STATUSES, SoldoutRecord, type SoldoutRecordUpdate } from "@/components/soldout/SoldoutRecord"
+import { Button, Chip, List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const
+
+const formatRecordTime = (date: Date) => {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  const weekday = WEEKDAYS[date.getDay()]
+  const hours = String(date.getHours()).padStart(2, "0")
+  const minutes = String(date.getMinutes()).padStart(2, "0")
+
+  return `${year}.${month}.${day} (${weekday}) ${hours}:${minutes}`
+}
+
+type Wholesaler = {
+  id: number
+  label: string
+}
+
+type SoldoutEntry = {
+  id: number
+  drugName: string
+  status: string
+  wholesalers: string[]
+  notice: string
+  author: string
+  recordTime: string
+}
+
 export const SoldoutMain = () => {
+  const [adding, setAdding] = useState(false)
+  const [wholesalerName, setWholesalerName] = useState("")
+  const [wholesalers, setWholesalers] = useState<Wholesaler[]>([])
+  const [selectedIds, setSelectedIds] = useState<number[]>([])
+  const [drugName, setDrugName] = useState("")
+  const [status, setStatus] = useState("")
+  const [notice, setNotice] = useState("")
+  const [records, setRecords] = useState<SoldoutEntry[]>([])
+  const [query, setQuery] = useState("")
+
+  const addWholesaler = () => {
+    const label = wholesalerName.trim()
+    if (!label) return
+
+    setWholesalers((current) => [...current, { id: Date.now(), label }])
+    setWholesalerName("")
+  }
+
+  const removeWholesaler = (id: number) => {
+    setWholesalers((current) => current.filter((item) => item.id !== id))
+    setSelectedIds((current) => current.filter((item) => item !== id))
+  }
+
+  const toggleWholesaler = (id: number) => {
+    setSelectedIds((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    )
+  }
+
+  const register = () => {
+    const nextDrugName = drugName.trim()
+    const selectedWholesalers = wholesalers
+      .filter((item) => selectedIds.includes(item.id))
+      .map((item) => item.label)
+    if (!nextDrugName || !status || selectedWholesalers.length === 0) return
+
+    setRecords((current) => [
+      ...current,
+      {
+        id: Date.now(),
+        drugName: nextDrugName,
+        status,
+        wholesalers: selectedWholesalers,
+        notice: notice.trim(),
+        author: "담당자",
+        recordTime: formatRecordTime(new Date()),
+      },
+    ])
+    setDrugName("")
+    setNotice("")
+    setSelectedIds([])
+  }
+
+  const updateRecord = (id: number, next: SoldoutRecordUpdate) => {
+    setRecords((current) =>
+      current.map((record) => (record.id === id ? { ...record, ...next } : record)),
+    )
+  }
+
+  const deleteRecord = (id: number) => {
+    setRecords((current) => current.filter((record) => record.id !== id))
+  }
+
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredRecords = normalizedQuery
+    ? records.filter((record) => {
+        const drugMatched = record.drugName.toLowerCase().includes(normalizedQuery)
+        const wholesalerMatched = record.wholesalers.some((name) =>
+          name.toLowerCase().includes(normalizedQuery),
+        )
+        return drugMatched || wholesalerMatched
+      })
+    : records
+
   return (
-    <div>SoldoutMain</div>
+    <>
+      <ComponentFrame>
+        <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+          <Typography>품절 약 현황 등록</Typography>
+          <Button onClick={() => setAdding((current) => !current)}>도매상 추가</Button>
+        </Stack>
+        {adding ? (
+          <Stack spacing={1}>
+            <Typography>등록된 도매상</Typography>
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", minWidth: 0 }}>
+              {wholesalers.map((item) => (
+                <Chip
+                  key={item.id}
+                  label={item.label}
+                  onDelete={() => removeWholesaler(item.id)}
+                  sx={{ maxWidth: "100%" }}
+                />
+              ))}
+            </Stack>
+            <Stack spacing={1}>
+              <TextField
+                size="small"
+                placeholder="도매상명 (예: 슈다페드정)"
+                value={wholesalerName}
+                onChange={(event) => setWholesalerName(event.target.value)}
+              />
+              <DefaultButton onClick={addWholesaler}>추가</DefaultButton>
+            </Stack>
+          </Stack>
+        ) : null}
+        <TextField
+          size="small"
+          placeholder="품절 약품명"
+          value={drugName}
+          onChange={(event) => setDrugName(event.target.value)}
+        />
+        <Select
+          size="small"
+          displayEmpty
+          value={status}
+          onChange={(event) => setStatus(event.target.value)}
+          renderValue={(value) => value || "품절 구분 선택"}
+          sx={{ color: status ? "text.primary" : "text.disabled" }}
+        >
+          {SOLDOUT_STATUSES.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
+          ))}
+        </Select>
+        <Stack
+          direction="row"
+          spacing={1}
+          useFlexGap
+          sx={{ flexWrap: "wrap", width: "100%", minWidth: 0, overflow: "hidden" }}
+        >
+          {wholesalers.map((item) => {
+            const selected = selectedIds.includes(item.id)
+
+            return (
+              <Chip
+                key={item.id}
+                label={item.label}
+                clickable
+                color={selected ? "primary" : "default"}
+                variant={selected ? "filled" : "outlined"}
+                aria-pressed={selected}
+                onClick={() => toggleWholesaler(item.id)}
+                sx={{ maxWidth: "100%", minWidth: 0 }}
+              />
+            )
+          })}
+        </Stack>
+        <TextField
+          size="small"
+          placeholder="대체약 또는 조제 시 안내사항"
+          value={notice}
+          onChange={(event) => setNotice(event.target.value)}
+        />
+        <DefaultButton onClick={register}>등록</DefaultButton>
+      </ComponentFrame>
+
+      <ComponentFrame>
+        <Typography>품절 목록 검색</Typography>
+        <TextField
+          size="small"
+          placeholder="품절약 또는 도매상"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </ComponentFrame>
+
+      {filteredRecords.length > 0 ? (
+        <ComponentFrame>
+          <List disablePadding>
+            {filteredRecords.map((record, index) => (
+              <ListItem
+                key={record.id}
+                disablePadding
+                divider={index < filteredRecords.length - 1}
+                sx={{ display: "block" }}
+              >
+                <SoldoutRecord
+                  drugName={record.drugName}
+                  status={record.status}
+                  wholesalers={record.wholesalers}
+                  wholesalerOptions={wholesalers.map((item) => item.label)}
+                  notice={record.notice}
+                  author={record.author}
+                  recordTime={record.recordTime}
+                  onSave={(next) => updateRecord(record.id, next)}
+                  onDelete={() => deleteRecord(record.id)}
+                />
+              </ListItem>
+            ))}
+          </List>
+        </ComponentFrame>
+      ) : null}
+    </>
   )
 }

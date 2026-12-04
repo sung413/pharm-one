@@ -1,6 +1,6 @@
 import './App.css'
-import { ErrorBoundary } from './components/error-boundary'
-import { RouteContainer } from './routes/RouteContainer'
+import { ErrorBoundary } from '@/components/error-boundary'
+import { RouteContainer } from '@/routes/RouteContainer'
 
 function App() {
 

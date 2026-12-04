@@ -1,10 +1,10 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
-import { HandoverMain } from '../features/handover/handover.main';
-import { ManualMain } from '../features/manual/manual.main';
-import { NoticeMain } from '../features/notice/notice.main';
-import { OrderMain } from '../features/order/order.main';
-import { SoldoutMain } from '../features/soldout/soldout.main';
-import { DefaultLayout } from '../layouts/DefaultLayout';
+import { HandoverMain } from '@/features/handover/handover.main';
+import { ManualMain } from '@/features/manual/manual.main';
+import { NoticeMain } from '@/features/notice/notice.main';
+import { OrderMain } from '@/features/order/order.main';
+import { SoldoutMain } from '@/features/soldout/soldout.main';
+import { DefaultLayout } from '@/layouts/DefaultLayout';
 
 const router = createBrowserRouter([
   // {

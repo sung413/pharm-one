@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
-import MenuIcon from '@mui/icons-material/Menu';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const;
 
@@ -39,19 +39,17 @@ export const Header = () => {
         <Typography sx={{ ml: 2 }} variant="h6">{now}</Typography>
         <Typography sx={{ ml: 2 }} variant="h6">{period}</Typography>
         <Box sx={{ flexGrow: 1 }} />
-        <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-          <IconButton
-            size="large"
-            edge="end"
-            aria-label="account of current user"
-            // aria-controls={menuId}
-            aria-haspopup="true"
-            // onClick={handleProfileMenuOpen}
-            color="inherit"
-          >
-            <MenuIcon />
-          </IconButton>
-        </Box>
+        <IconButton
+          size="large"
+          edge="end"
+          aria-label="설정"
+          // aria-controls={menuId}
+          aria-haspopup="true"
+          // onClick={handleProfileMenuOpen}
+          color="inherit"
+        >
+          <SettingsIcon />
+        </IconButton>
       </Toolbar>
     </AppBar>
   );

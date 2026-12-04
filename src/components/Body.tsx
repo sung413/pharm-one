@@ -1,10 +1,19 @@
-import { Box } from "@mui/material";
+import { Box, Stack } from "@mui/material";
 import { Outlet } from "react-router";
 
 export const Body = () => {
   return (
-    <Box>
+    <Stack 
+      spacing={1}
+      sx={{
+        flex: 1,
+        minHeight: 0,
+        overflow: "auto",
+        p: 2,
+        backgroundColor: "#eee",
+      }}
+    >
       <Outlet />
-    </Box>
-  );
-};
+    </Stack>
+  )
+}

@@ -1,5 +1,287 @@
+import { useEffect, useState } from "react"
+import { Checkbox, Chip, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
+import { ComponentFrame } from "@/components/ComponentFrame"
+import { DefaultButton } from "@/components/DefaultButton"
+import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
+import { OrderRecord, type OrderPeriod, type OrderStatus } from "@/components/order/OrderRecord"
+
+type EasyOrderItem = {
+  id: number
+  recordTime: string
+  who: string
+  summary: string
+}
+
+type DirectOrder = {
+  id: number
+  name: string
+  quantity: string
+  period: OrderPeriod
+  urgent: boolean
+  status: OrderStatus
+  who: string
+  recordTime: string
+  registeredHour: number
+}
+
+const orderFilterLabelSx = {
+  ml: 0,
+  width: "fit-content",
+  px: 1,
+  py: 0.25,
+  borderRadius: 1,
+  "& .MuiFormControlLabel-label": {
+    fontSize: "0.8125rem",
+  },
+  "&:has(.Mui-checked)": {
+    bgcolor: "action.selected",
+  },
+}
+
+const orderPeriodOf = (order: DirectOrder) => {
+  if (order.period === "morning" || order.period === "afternoon") return order.period
+  return order.registeredHour < 12 ? "morning" : "afternoon"
+}
+
+const formatClockTime = (date: Date) => {
+  const hours = String(date.getHours()).padStart(2, "0")
+  const minutes = String(date.getMinutes()).padStart(2, "0")
+  return `${hours}:${minutes}`
+}
+
+const formatKoreanTime = (date: Date) => {
+  const time = new Intl.DateTimeFormat("ko-KR", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(date)
+
+  return `${time}`
+}
+
 export const OrderMain = () => {
+  const [now, setNow] = useState(() => new Date())
+  const [summary, setSummary] = useState("")
+  const [records, setRecords] = useState<EasyOrderItem[]>([])
+  const [drugName, setDrugName] = useState("")
+  const [quantity, setQuantity] = useState("")
+  const [orderPeriod, setOrderPeriod] = useState<OrderPeriod>("auto")
+  const [urgent, setUrgent] = useState(false)
+  const [directOrders, setDirectOrders] = useState<DirectOrder[]>([])
+  const [orderFilter, setOrderFilter] = useState("all")
+  const [statusFilter, setStatusFilter] = useState("all")
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNow(new Date())
+    }, 1000)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const handleRecord = () => {
+    const content = summary.trim()
+    if (!content) return
+
+    setRecords((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        recordTime: formatKoreanTime(now),
+        who: "담당자",
+        summary: content,
+      },
+    ])
+    setSummary("")
+  }
+
+  const handleDelete = (id: number) => {
+    setRecords((prev) => prev.filter((record) => record.id !== id))
+  }
+
+  const handleDeleteDirectOrder = (id: number) => {
+    setDirectOrders((prev) => prev.filter((order) => order.id !== id))
+  }
+
+  const handleToggleOrderStatus = (id: number) => {
+    setDirectOrders((prev) =>
+      prev.map((order) =>
+        order.id === id
+          ? { ...order, status: order.status === "done" ? "waiting" : "done" }
+          : order,
+      ),
+    )
+  }
+
+  const handleRegisterOrder = () => {
+    const name = drugName.trim()
+    if (!name) return
+
+    setDirectOrders((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        name,
+        quantity: quantity.trim(),
+        period: orderPeriod,
+        urgent,
+        status: "waiting",
+        who: "담당자",
+        recordTime: formatClockTime(now),
+        registeredHour: now.getHours(),
+      },
+    ])
+    setDrugName("")
+    setQuantity("")
+    setUrgent(false)
+  }
+
+  const visibleOrders = directOrders
+    .filter((order) => {
+      const matchesPeriod = orderFilter === "all" || orderPeriodOf(order) === orderFilter
+      const matchesStatus = statusFilter === "all" || order.status === statusFilter
+      return matchesPeriod && matchesStatus
+    })
+    .toSorted((a, b) => Number(b.urgent) - Number(a.urgent))
+
   return (
-    <div>OrderMain</div>
+    <>
+      <ComponentFrame >
+        <Stack direction="row" spacing={1}>
+          <Stack>
+            <Stack direction="row" spacing={1}>
+              <Chip label="AI 메모 인식" />
+              <Typography>종이 메모 촬영/업로드</Typography>
+            </Stack>
+            <Typography>수기 메모 사진 찍어 자동 등록</Typography>
+            <Typography>적어둔 메모지를 찍으면 약품명·수량을 자동 추출합니다.</Typography>
+          </Stack>
+          <DefaultButton>사진 촬영/선택</DefaultButton>
+        </Stack>
+      </ComponentFrame>
+    
+      <ComponentFrame >
+        <Typography variant="button">간편 발주 히스토리</Typography>
+        <Stack spacing={1} direction="row">
+          <Chip label={formatKoreanTime(now)} />
+          <TextField
+            size="small"
+            placeholder="발주 내역 요약 (예: 바로팜/인천 약품 오전분 주문 완료)"
+            value={summary}
+            onChange={(event) => setSummary(event.target.value)}
+          />
+          <DefaultButton onClick={handleRecord}>기록</DefaultButton>
+        </Stack>
+        <List disablePadding>
+          {records.map((record, index) => (
+            <ListItem
+              key={record.id}
+              disablePadding
+              divider={index < records.length - 1}
+              sx={{ display: "block" }}
+            >
+              <EasyOrderRecord
+                recordTime={record.recordTime}
+                who={record.who}
+                summary={record.summary}
+                onDelete={() => handleDelete(record.id)}
+              />
+            </ListItem>
+          ))}
+        </List>
+      </ComponentFrame>
+
+      <ComponentFrame >
+        <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+          <Typography>직접 발주 등록</Typography>
+          <Typography>4일 경과 완료 내역 자동 정리</Typography>
+        </Stack>
+        <Stack spacing={1}>
+          <TextField
+            size="small"
+            placeholder="약품명·수량 (예: 타이레놀 500mg)"
+            value={drugName}
+            onChange={(event) => setDrugName(event.target.value)}
+          />
+          <TextField
+            size="small"
+            placeholder="수량 (예: 5통)"
+            value={quantity}
+            onChange={(event) => setQuantity(event.target.value)}
+          />
+          <Select
+            size="small"
+            value={orderPeriod}
+            onChange={(event) => setOrderPeriod(event.target.value as OrderPeriod)}
+          >
+            <MenuItem value="auto">자동</MenuItem>
+            <MenuItem value="morning">오전 발주</MenuItem>
+            <MenuItem value="afternoon">오후 발주</MenuItem>
+          </Select>
+          <Stack>
+            <FormControlLabel
+              control={<Checkbox checked={urgent} onChange={(event) => setUrgent(event.target.checked)} />}
+              label="긴급"
+            />
+            <DefaultButton onClick={handleRegisterOrder}>등록</DefaultButton>
+          </Stack>
+        </Stack>
+      </ComponentFrame>
+
+      <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+        <RadioGroup
+          row
+          name="order-period"
+          value={orderFilter}
+          onChange={(event) => setOrderFilter(event.target.value)}
+        >
+          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="전체" sx={orderFilterLabelSx} />
+          <FormControlLabel value="morning" control={<Radio sx={{ display: "none" }} />} label="오전 발주" sx={orderFilterLabelSx} />
+          <FormControlLabel value="afternoon" control={<Radio sx={{ display: "none" }} />} label="오후 발주" sx={orderFilterLabelSx} />
+        </RadioGroup>
+        <RadioGroup
+          row
+          name="order-status"
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+          sx={{ gap: 1 }}
+        >
+          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="모두" sx={orderFilterLabelSx} />
+          <FormControlLabel value="waiting" control={<Radio sx={{ display: "none" }} />} label="발주대기" sx={orderFilterLabelSx} />
+          <FormControlLabel value="done" control={<Radio sx={{ display: "none" }} />} label="완료" sx={orderFilterLabelSx} />
+        </RadioGroup>
+      </Stack>
+
+      <ComponentFrame>
+        {visibleOrders.length === 0 ? (
+          <Typography variant="body2" color="text.secondary">
+            발주 기록 없음
+          </Typography>
+        ) : null}
+        <List disablePadding>
+          {visibleOrders.map((order, index) => (
+            <ListItem
+              key={order.id}
+              disablePadding
+              divider={index < visibleOrders.length - 1}
+              sx={{ display: "block" }}
+            >
+              <OrderRecord
+                name={order.name}
+                quantity={order.quantity}
+                period={order.period}
+                urgent={order.urgent}
+                status={order.status}
+                who={order.who}
+                recordTime={order.recordTime}
+                registeredHour={order.registeredHour}
+                onDelete={() => handleDeleteDirectOrder(order.id)}
+                onToggleStatus={() => handleToggleOrderStatus(order.id)}
+              />
+            </ListItem>
+          ))}
+        </List>
+      </ComponentFrame>
+    </>
   )
 }

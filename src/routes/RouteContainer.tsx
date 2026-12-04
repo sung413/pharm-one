@@ -6,6 +6,8 @@ import { OrderMain } from '@/features/order/order.main';
 import { SoldoutMain } from '@/features/soldout/soldout.main';
 import { DefaultLayout } from '@/layouts/DefaultLayout';
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 const router = createBrowserRouter([
   // {
   //   path: '/auth',
@@ -25,7 +27,7 @@ const router = createBrowserRouter([
       { path: 'handover', element: <HandoverMain /> },
     ],
   },
-]);
+], { basename });
 
 export const RouteContainer = () => {
   return <RouterProvider router={router} />;

@@ -147,7 +147,7 @@ export const OrderMain = () => {
   return (
     <>
       <ComponentFrame >
-        <Stack direction="row" spacing={1}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Stack>
             <Stack direction="row" spacing={1}>
               <Chip label="AI 메모 인식" />

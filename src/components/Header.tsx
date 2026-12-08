@@ -34,7 +34,17 @@ export const Header = () => {
   }, []);
 
   return (
-    <AppBar position="static" sx={{ bgcolor: "#efefef", color: "#000" }}>
+    <AppBar
+      position="static"
+      elevation={0}
+      color="inherit"
+      sx={{
+        bgcolor: "background.paper",
+        color: "text.primary",
+        borderBottom: 1,
+        borderColor: "divider",
+      }}
+    >
       <Toolbar>
         <Avatar alt="우리약국" src={`${import.meta.env.BASE_URL}favicon.svg`}>
           우리약국
@@ -51,7 +61,7 @@ export const Header = () => {
           // aria-controls={menuId}
           aria-haspopup="true"
           // onClick={handleProfileMenuOpen}
-          sx={{ color: "#000" }}
+          sx={{ color: "text.secondary" }}
         >
           <SettingsIcon />
         </IconButton>

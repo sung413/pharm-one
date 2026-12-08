@@ -57,7 +57,7 @@ export const OrderRecord = ({
           filter: completed ? "blur(2px)" : "none",
         }}
       >
-        {urgent ? <Chip size="small" label="긴급" /> : null}
+        {urgent ? <Chip size="small" color="error" label="긴급" /> : null}
         <Typography variant="body2">{PERIOD_LABEL[displayPeriod]}</Typography>
         <Typography variant="body2">{recordTime}</Typography>
         <Typography variant="body2">{who}</Typography>

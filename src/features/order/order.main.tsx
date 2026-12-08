@@ -169,6 +169,7 @@ export const OrderMain = () => {
             placeholder="발주 내역 요약 (예: 바로팜/인천 약품 오전분 주문 완료)"
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
+            sx={{ flex: 1 }}
           />
           <DefaultButton onClick={handleRecord}>기록</DefaultButton>
         </Stack>

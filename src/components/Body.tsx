@@ -10,7 +10,7 @@ export const Body = () => {
         minHeight: 0,
         overflow: "auto",
         p: 2,
-        backgroundColor: "#eee",
+        backgroundColor: "#efefef",
       }}
     >
       <Outlet />

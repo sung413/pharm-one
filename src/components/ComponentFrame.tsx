@@ -11,7 +11,7 @@ export const ComponentFrame = ({ children }: ComponentFrameProps) => {
       spacing={1}
       sx={{
         backgroundColor: "#fff",
-        borderRadius: 2,
+        borderRadius: 3,
         p: 2
       }}
     >

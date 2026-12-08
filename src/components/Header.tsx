@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
+import { OrderPeriodIcon } from "@/components/icons/OrderPeriodIcon";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const;
 
@@ -15,30 +16,34 @@ const formatNow = (date: Date) => {
   return `${year}.${month}.${day} (${weekday}) ${hours}:${minutes}`;
 };
 
-const formatPeriod = (date: Date) =>
-  date.getHours() < 12 ? "오전발주 시간대" : "오후발주 시간대";
+type OrderPeriod = "morning" | "afternoon";
+
+const getOrderPeriod = (date: Date): OrderPeriod =>
+  date.getHours() < 12 ? "morning" : "afternoon";
 
 export const Header = () => {
-  const [now, setNow] = useState(() => formatNow(new Date()));
-  const [period, setPeriod] = useState(() => formatPeriod(new Date()));
+  const [period, setPeriod] = useState<OrderPeriod>(() => getOrderPeriod(new Date()));
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       const date = new Date();
-      setNow(formatNow(date));
-      setPeriod(formatPeriod(date));
+      setPeriod(getOrderPeriod(date));
     }, 1000);
 
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <AppBar position="static">
+    <AppBar position="static" sx={{ bgcolor: "#efefef", color: "#000" }}>
       <Toolbar>
-        <Avatar>우리약국</Avatar>
-        <Typography sx={{ ml: 2 }} variant="h6">{now}</Typography>
-        <Typography sx={{ ml: 2 }} variant="h6">{period}</Typography>
+        <Avatar alt="우리약국" src={`${import.meta.env.BASE_URL}favicon.svg`}>
+          우리약국
+        </Avatar>
         <Box sx={{ flexGrow: 1 }} />
+        <OrderPeriodIcon 
+          period={period} 
+          sx={{ mt: 1 }}
+        />
         <IconButton
           size="large"
           edge="end"
@@ -46,7 +51,7 @@ export const Header = () => {
           // aria-controls={menuId}
           aria-haspopup="true"
           // onClick={handleProfileMenuOpen}
-          color="inherit"
+          sx={{ color: "#000" }}
         >
           <SettingsIcon />
         </IconButton>

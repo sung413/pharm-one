@@ -14,7 +14,7 @@ export const ComponentFrame = ({ children }: ComponentFrameProps) => {
         border: "1px solid",
         borderColor: "divider",
         borderRadius: 3,
-        boxShadow: "0 1px 2px rgba(28, 44, 39, 0.04)",
+        boxShadow: "0 1px 2px rgba(42, 28, 34, 0.06)",
         p: 2
       }}
     >

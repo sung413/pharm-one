@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AppBar, Avatar, Box, IconButton, Toolbar } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
 import { OrderPeriodIcon } from "@/components/icons/OrderPeriodIcon";
+import appIcon from "@/assets/app-icon.svg";
 
 type OrderPeriod = "morning" | "afternoon";
 
@@ -33,7 +34,7 @@ export const Header = () => {
       }}
     >
       <Toolbar>
-        <Avatar alt="우리약국" src={`${import.meta.env.BASE_URL}favicon.svg`}>
+        <Avatar alt="우리약국" src={appIcon}>
           우리약국
         </Avatar>
         <Box sx={{ flexGrow: 1 }} />

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="pharm-one">
-  <rect width="64" height="64" rx="14" fill="#146B58"/>
-  <rect x="13" y="17" width="38" height="36" rx="5" fill="#F7F5F0"/>
-  <rect x="23" y="11" width="18" height="10" rx="3" fill="#E7EEEA"/>
-  <circle cx="32" cy="16" r="2.3" fill="#146B58"/>
-  <rect x="28.5" y="24" width="7" height="20" rx="1.6" fill="#146B58"/>
-  <rect x="22" y="30.5" width="20" height="7" rx="1.6" fill="#146B58"/>
+  <rect width="64" height="64" rx="14" fill="#F472B6"/>
+  <rect x="13" y="17" width="38" height="36" rx="5" fill="#FFF8FB"/>
+  <rect x="23" y="11" width="18" height="10" rx="3" fill="#FDE7F3"/>
+  <circle cx="32" cy="16" r="2.3" fill="#F472B6"/>
+  <rect x="28.5" y="24" width="7" height="20" rx="1.6" fill="#F472B6"/>
+  <rect x="22" y="30.5" width="20" height="7" rx="1.6" fill="#F472B6"/>
 </svg>

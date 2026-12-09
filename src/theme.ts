@@ -1,16 +1,17 @@
 import { createTheme } from "@mui/material/styles";
 
-const green = "#146B58";
-const ink = "#1C2C27";
-const paper = "#FFFcf8";
-const canvas = "#F3F0E8";
+const main = "#F472B6";
+const ink = "#2A1C22";
+const paper = "#FFF8FB";
+const canvas = "#F8F0F4";
+const line = "#F0E0E7";
 
 export const theme = createTheme({
   palette: {
     primary: {
-      main: green,
-      dark: "#0E5344",
-      light: "#E7F3EF",
+      main,
+      dark: "#BE598E",
+      light: "#FDE7F3",
       contrastText: "#FFFFFF",
     },
     error: {
@@ -22,13 +23,13 @@ export const theme = createTheme({
     },
     text: {
       primary: ink,
-      secondary: "#5E6F68",
+      secondary: "#8A6676",
     },
-    divider: "#E3E6E1",
+    divider: line,
     action: {
-      active: green,
-      hover: "rgba(20, 107, 88, 0.06)",
-      selected: "rgba(20, 107, 88, 0.12)",
+      active: main,
+      hover: "rgba(244, 114, 182, 0.08)",
+      selected: "rgba(244, 114, 182, 0.16)",
     },
   },
   shape: {
@@ -77,11 +78,11 @@ export const theme = createTheme({
         },
         filled: ({ ownerState }) =>
           ownerState.color === "default"
-            ? { backgroundColor: "#E7F3EF", color: green }
+            ? { backgroundColor: "#FDE7F3", color: main }
             : {},
         outlined: ({ ownerState }) =>
           ownerState.color === "default"
-            ? { borderColor: "#C9DDD6", color: ink }
+            ? { borderColor: "#F3C6DC", color: ink }
             : {},
       },
     },
@@ -89,7 +90,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: paper,
-          borderTop: "1px solid #E3E6E1",
+          borderTop: `1px solid ${line}`,
           height: 68,
         },
       },
@@ -97,10 +98,10 @@ export const theme = createTheme({
     MuiBottomNavigationAction: {
       styleOverrides: {
         root: {
-          color: "#7D8C85",
+          color: "#B0899C",
           minWidth: 0,
           "&.Mui-selected": {
-            color: green,
+            color: main,
           },
         },
         label: {
@@ -117,6 +118,12 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: "#FFFFFF",
+          "& .MuiOutlinedInput-notchedOutline": {
+            borderColor: line,
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#E4C6D4",
+          },
         },
       },
     },

@@ -12,7 +12,7 @@ const PeriodLabel = ({ children, fill }: { children: string; fill: string }) => 
     fontSize="11"
     fontWeight="700"
     fill={fill}
-    stroke="#FFFcf8"
+    stroke="#FFF8FB"
     strokeWidth="3"
     paintOrder="stroke"
     fontFamily="Pretendard, system-ui, sans-serif"

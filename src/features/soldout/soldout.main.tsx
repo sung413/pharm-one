@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { SOLDOUT_STATUSES, SoldoutRecord, type SoldoutRecordUpdate } from "@/components/soldout/SoldoutRecord"
@@ -33,6 +34,7 @@ type SoldoutEntry = {
 }
 
 export const SoldoutMain = () => {
+  const [open, setOpen] = useState(false)
   const [adding, setAdding] = useState(false)
   const [wholesalerName, setWholesalerName] = useState("")
   const [wholesalers, setWholesalers] = useState<Wholesaler[]>([])
@@ -84,6 +86,7 @@ export const SoldoutMain = () => {
     setDrugName("")
     setNotice("")
     setSelectedIds([])
+    setOpen(false)
   }
 
   const updateRecord = (id: number, next: SoldoutRecordUpdate) => {
@@ -109,86 +112,92 @@ export const SoldoutMain = () => {
 
   return (
     <>
-      <ComponentFrame>
-        <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <Typography>품절 약 현황 등록</Typography>
-          <Button onClick={() => setAdding((current) => !current)}>도매상 추가</Button>
-        </Stack>
-        {adding ? (
-          <Stack spacing={1}>
-            <Typography>등록된 도매상</Typography>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", minWidth: 0 }}>
-              {wholesalers.map((item) => (
+      <DefaultButton onClick={() => setOpen(true)}>품절 약 현황 등록</DefaultButton>
+      <BottomModal
+        open={open}
+        onClose={() => setOpen(false)}
+        actions={<DefaultButton onClick={register}>등록</DefaultButton>}
+      >
+        <Stack spacing={1}>
+          <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+            <Typography>품절 약 현황 등록</Typography>
+            <Button onClick={() => setAdding((current) => !current)}>도매상 추가</Button>
+          </Stack>
+          {adding ? (
+            <Stack spacing={1}>
+              <Typography>등록된 도매상</Typography>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", minWidth: 0 }}>
+                {wholesalers.map((item) => (
+                  <Chip
+                    key={item.id}
+                    label={item.label}
+                    onDelete={() => removeWholesaler(item.id)}
+                    sx={{ maxWidth: "100%" }}
+                  />
+                ))}
+              </Stack>
+              <Stack spacing={1}>
+                <TextField
+                  size="small"
+                  placeholder="도매상명 (예: 슈다페드정)"
+                  value={wholesalerName}
+                  onChange={(event) => setWholesalerName(event.target.value)}
+                />
+                <DefaultButton onClick={addWholesaler}>추가</DefaultButton>
+              </Stack>
+            </Stack>
+          ) : null}
+          <TextField
+            size="small"
+            placeholder="품절 약품명"
+            value={drugName}
+            onChange={(event) => setDrugName(event.target.value)}
+          />
+          <Select
+            size="small"
+            displayEmpty
+            value={status}
+            onChange={(event) => setStatus(event.target.value)}
+            renderValue={(value) => value || "품절 구분 선택"}
+            sx={{ color: status ? "text.primary" : "text.disabled" }}
+          >
+            {SOLDOUT_STATUSES.map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </Select>
+          <Stack
+            direction="row"
+            spacing={1}
+            useFlexGap
+            sx={{ flexWrap: "wrap", width: "100%", minWidth: 0, overflow: "hidden" }}
+          >
+            {wholesalers.map((item) => {
+              const selected = selectedIds.includes(item.id)
+
+              return (
                 <Chip
                   key={item.id}
                   label={item.label}
-                  onDelete={() => removeWholesaler(item.id)}
-                  sx={{ maxWidth: "100%" }}
+                  clickable
+                  color={selected ? "primary" : "default"}
+                  variant={selected ? "filled" : "outlined"}
+                  aria-pressed={selected}
+                  onClick={() => toggleWholesaler(item.id)}
+                  sx={{ maxWidth: "100%", minWidth: 0 }}
                 />
-              ))}
-            </Stack>
-            <Stack spacing={1}>
-              <TextField
-                size="small"
-                placeholder="도매상명 (예: 슈다페드정)"
-                value={wholesalerName}
-                onChange={(event) => setWholesalerName(event.target.value)}
-              />
-              <DefaultButton onClick={addWholesaler}>추가</DefaultButton>
-            </Stack>
+              )
+            })}
           </Stack>
-        ) : null}
-        <TextField
-          size="small"
-          placeholder="품절 약품명"
-          value={drugName}
-          onChange={(event) => setDrugName(event.target.value)}
-        />
-        <Select
-          size="small"
-          displayEmpty
-          value={status}
-          onChange={(event) => setStatus(event.target.value)}
-          renderValue={(value) => value || "품절 구분 선택"}
-          sx={{ color: status ? "text.primary" : "text.disabled" }}
-        >
-          {SOLDOUT_STATUSES.map((option) => (
-            <MenuItem key={option} value={option}>
-              {option}
-            </MenuItem>
-          ))}
-        </Select>
-        <Stack
-          direction="row"
-          spacing={1}
-          useFlexGap
-          sx={{ flexWrap: "wrap", width: "100%", minWidth: 0, overflow: "hidden" }}
-        >
-          {wholesalers.map((item) => {
-            const selected = selectedIds.includes(item.id)
-
-            return (
-              <Chip
-                key={item.id}
-                label={item.label}
-                clickable
-                color={selected ? "primary" : "default"}
-                variant={selected ? "filled" : "outlined"}
-                aria-pressed={selected}
-                onClick={() => toggleWholesaler(item.id)}
-                sx={{ maxWidth: "100%", minWidth: 0 }}
-              />
-            )
-          })}
+          <TextField
+            size="small"
+            placeholder="대체약 또는 조제 시 안내사항"
+            value={notice}
+            onChange={(event) => setNotice(event.target.value)}
+          />
         </Stack>
-        <TextField
-          size="small"
-          placeholder="대체약 또는 조제 시 안내사항"
-          value={notice}
-          onChange={(event) => setNotice(event.target.value)}
-        />
-        <DefaultButton onClick={register}>등록</DefaultButton>
-      </ComponentFrame>
+      </BottomModal>
 
       <ComponentFrame>
         <Typography>품절 목록 검색</Typography>

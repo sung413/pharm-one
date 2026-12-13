@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Checkbox, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
+import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { MANUAL_CATEGORIES, ManualRecord, type ManualCategory, type ManualRecordUpdate } from "@/components/manual/ManualRecord"
@@ -33,6 +34,7 @@ const sortManuals = (items: ManualEntry[]) =>
   [...items].sort((a, b) => Number(b.pinned) - Number(a.pinned))
 
 export const ManualMain = () => {
+  const [open, setOpen] = useState(false)
   const [category, setCategory] = useState<ManualCategory>("핵심 주의사항")
   const [pinned, setPinned] = useState(false)
   const [title, setTitle] = useState("")
@@ -63,6 +65,7 @@ export const ManualMain = () => {
     setTitle("")
     setContent("")
     setPinned(false)
+    setOpen(false)
   }
 
   const updateRecord = (id: number, next: ManualRecordUpdate) => {
@@ -87,39 +90,45 @@ export const ManualMain = () => {
 
   return (
     <>
-      <ComponentFrame>
-        <Typography>새 매뉴얼 등록</Typography>
-        <Select
-          size="small"
-          value={category}
-          onChange={(event) => setCategory(event.target.value as ManualCategory)}
-        >
-          {MANUAL_CATEGORIES.map((option) => (
-            <MenuItem key={option} value={option}>
-              {option}
-            </MenuItem>
-          ))}
-        </Select>
-        <FormControlLabel
-          control={<Checkbox checked={pinned} onChange={(event) => setPinned(event.target.checked)} />}
-          label="상단 고정"
-        />
-        <TextField
-          size="small"
-          placeholder="매뉴얼 제목"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-        />
-        <TextField
-          size="small"
-          placeholder="상세 내용을 입력해주세요"
-          multiline
-          minRows={3}
-          value={content}
-          onChange={(event) => setContent(event.target.value)}
-        />
-        <DefaultButton onClick={register}>등록</DefaultButton>
-      </ComponentFrame>
+      <DefaultButton onClick={() => setOpen(true)}>새 매뉴얼 등록</DefaultButton>
+      <BottomModal
+        open={open}
+        onClose={() => setOpen(false)}
+        actions={<DefaultButton onClick={register}>등록</DefaultButton>}
+      >
+        <Stack spacing={1}>
+          <Typography>새 매뉴얼 등록</Typography>
+          <Select
+            size="small"
+            value={category}
+            onChange={(event) => setCategory(event.target.value as ManualCategory)}
+          >
+            {MANUAL_CATEGORIES.map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </Select>
+          <FormControlLabel
+            control={<Checkbox checked={pinned} onChange={(event) => setPinned(event.target.checked)} />}
+            label="상단 고정"
+          />
+          <TextField
+            size="small"
+            placeholder="매뉴얼 제목"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+          />
+          <TextField
+            size="small"
+            placeholder="상세 내용을 입력해주세요"
+            multiline
+            minRows={3}
+            value={content}
+            onChange={(event) => setContent(event.target.value)}
+          />
+        </Stack>
+      </BottomModal>
 
       <Stack spacing={1}>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>

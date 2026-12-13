@@ -104,14 +104,6 @@ export const theme = createTheme({
             color: main,
           },
         },
-        label: {
-          fontSize: "0.72rem",
-          fontWeight: 500,
-          "&.Mui-selected": {
-            fontSize: "0.72rem",
-            fontWeight: 700,
-          },
-        },
       },
     },
     MuiOutlinedInput: {

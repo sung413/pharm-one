@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { List, ListItem, MenuItem, Select, TextField, Typography } from "@mui/material"
+import { List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { NOTICE_TYPES, NoticeRecord, type NoticeRecordUpdate, type NoticeType } from "@/components/notice/NoticeRecord"
@@ -32,6 +33,7 @@ const sortNotices = (items: NoticeEntry[]) =>
   [...items].sort((a, b) => noticeRank(a.noticeType) - noticeRank(b.noticeType))
 
 export const NoticeMain = () => {
+  const [open, setOpen] = useState(false)
   const [noticeType, setNoticeType] = useState<NoticeType>("일반 공지")
   const [title, setTitle] = useState("")
   const [content, setContent] = useState("")
@@ -57,6 +59,7 @@ export const NoticeMain = () => {
     )
     setTitle("")
     setContent("")
+    setOpen(false)
   }
 
   const updateRecord = (id: number, next: NoticeRecordUpdate) => {
@@ -71,35 +74,41 @@ export const NoticeMain = () => {
 
   return (
     <>
-      <ComponentFrame>
-        <Typography>새 공지사항 등록</Typography>
-        <Select
-          size="small"
-          value={noticeType}
-          onChange={(event) => setNoticeType(event.target.value as NoticeType)}
-        >
-          {NOTICE_TYPES.map((option) => (
-            <MenuItem key={option} value={option}>
-              {option}
-            </MenuItem>
-          ))}
-        </Select>
-        <TextField
-          size="small"
-          placeholder="공지사항 제목"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-        />
-        <TextField
-          size="small"
-          placeholder="상세 내용을 입력해주세요"
-          multiline
-          minRows={3}
-          value={content}
-          onChange={(event) => setContent(event.target.value)}
-        />
-        <DefaultButton onClick={register}>등록</DefaultButton>
-      </ComponentFrame>
+      <DefaultButton onClick={() => setOpen(true)}>새 공지사항 등록</DefaultButton>
+      <BottomModal
+        open={open}
+        onClose={() => setOpen(false)}
+        actions={<DefaultButton onClick={register}>등록</DefaultButton>}
+      >
+        <Stack spacing={1}>
+          <Typography>새 공지사항 등록</Typography>
+          <Select
+            size="small"
+            value={noticeType}
+            onChange={(event) => setNoticeType(event.target.value as NoticeType)}
+          >
+            {NOTICE_TYPES.map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </Select>
+          <TextField
+            size="small"
+            placeholder="공지사항 제목"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+          />
+          <TextField
+            size="small"
+            placeholder="상세 내용을 입력해주세요"
+            multiline
+            minRows={3}
+            value={content}
+            onChange={(event) => setContent(event.target.value)}
+          />
+        </Stack>
+      </BottomModal>
 
       {records.length > 0 ? (
         <ComponentFrame>

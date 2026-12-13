@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Checkbox, Chip, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
+import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
@@ -61,6 +62,8 @@ const formatKoreanTime = (date: Date) => {
 
 export const OrderMain = () => {
   const [now, setNow] = useState(() => new Date())
+  const [historyOpen, setHistoryOpen] = useState(false)
+  const [orderOpen, setOrderOpen] = useState(false)
   const [summary, setSummary] = useState("")
   const [records, setRecords] = useState<EasyOrderItem[]>([])
   const [drugName, setDrugName] = useState("")
@@ -93,6 +96,7 @@ export const OrderMain = () => {
       },
     ])
     setSummary("")
+    setHistoryOpen(false)
   }
 
   const handleDelete = (id: number) => {
@@ -134,6 +138,7 @@ export const OrderMain = () => {
     setDrugName("")
     setQuantity("")
     setUrgent(false)
+    setOrderOpen(false)
   }
 
   const visibleOrders = directOrders
@@ -162,17 +167,23 @@ export const OrderMain = () => {
     
       <ComponentFrame >
         <Typography variant="button">간편 발주 히스토리</Typography>
-        <Stack spacing={1} direction="row">
-          <Chip label={formatKoreanTime(now)} />
-          <TextField
-            size="small"
-            placeholder="발주 내역 요약 (예: 바로팜/인천 약품 오전분 주문 완료)"
-            value={summary}
-            onChange={(event) => setSummary(event.target.value)}
-            sx={{ flex: 1 }}
-          />
-          <DefaultButton onClick={handleRecord}>기록</DefaultButton>
-        </Stack>
+        <DefaultButton onClick={() => setHistoryOpen(true)}>기록</DefaultButton>
+        <BottomModal
+          open={historyOpen}
+          onClose={() => setHistoryOpen(false)}
+          actions={<DefaultButton onClick={handleRecord}>기록</DefaultButton>}
+        >
+          <Stack spacing={1}>
+            <Typography>간편 발주 기록</Typography>
+            <Chip label={formatKoreanTime(now)} sx={{ alignSelf: "flex-start" }} />
+            <TextField
+              size="small"
+              placeholder="발주 내역 요약 (예: 바로팜/인천 약품 오전분 주문 완료)"
+              value={summary}
+              onChange={(event) => setSummary(event.target.value)}
+            />
+          </Stack>
+        </BottomModal>
         <List disablePadding>
           {records.map((record, index) => (
             <ListItem
@@ -192,12 +203,17 @@ export const OrderMain = () => {
         </List>
       </ComponentFrame>
 
-      <ComponentFrame >
-        <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <Typography>직접 발주 등록</Typography>
-          <Typography>4일 경과 완료 내역 자동 정리</Typography>
-        </Stack>
+      <DefaultButton onClick={() => setOrderOpen(true)}>직접 발주 등록</DefaultButton>
+      <BottomModal
+        open={orderOpen}
+        onClose={() => setOrderOpen(false)}
+        actions={<DefaultButton onClick={handleRegisterOrder}>등록</DefaultButton>}
+      >
         <Stack spacing={1}>
+          <Typography>직접 발주 등록</Typography>
+          <Typography variant="body2" color="text.secondary">
+            4일 경과 완료 내역 자동 정리
+          </Typography>
           <TextField
             size="small"
             placeholder="약품명·수량 (예: 타이레놀 500mg)"
@@ -219,15 +235,12 @@ export const OrderMain = () => {
             <MenuItem value="morning">오전 발주</MenuItem>
             <MenuItem value="afternoon">오후 발주</MenuItem>
           </Select>
-          <Stack>
-            <FormControlLabel
-              control={<Checkbox checked={urgent} onChange={(event) => setUrgent(event.target.checked)} />}
-              label="긴급"
-            />
-            <DefaultButton onClick={handleRegisterOrder}>등록</DefaultButton>
-          </Stack>
+          <FormControlLabel
+            control={<Checkbox checked={urgent} onChange={(event) => setUrgent(event.target.checked)} />}
+            label="긴급"
+          />
         </Stack>
-      </ComponentFrame>
+      </BottomModal>
 
       <Stack direction="row" sx={{ justifyContent: "space-between" }}>
         <RadioGroup

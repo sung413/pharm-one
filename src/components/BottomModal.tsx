@@ -18,8 +18,8 @@ export const BottomModal = ({ open, onClose, children, actions }: BottomModalPro
         paper: {
           sx: {
             width: "100%",
-            height: "70svh",
-            maxHeight: "70svh",
+            height: "80svh",
+            maxHeight: "80svh",
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
             overflow: "hidden",
@@ -51,6 +51,7 @@ export const BottomModal = ({ open, onClose, children, actions }: BottomModalPro
           "& > .MuiButton-root": {
             flex: 1,
             minWidth: 0,
+            height: 48,
             borderRadius: 0,
           },
         }}

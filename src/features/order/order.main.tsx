@@ -4,25 +4,14 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
-import { OrderRecord, type OrderPeriod, type OrderStatus } from "@/components/order/OrderRecord"
+import { OrderRecord, type OrderPeriod } from "@/components/order/OrderRecord"
+import { useOrders, type PharmacyOrder } from "@/features/order/orders"
 
 type EasyOrderItem = {
   id: number
   recordTime: string
   who: string
   summary: string
-}
-
-type DirectOrder = {
-  id: number
-  name: string
-  quantity: string
-  period: OrderPeriod
-  urgent: boolean
-  status: OrderStatus
-  who: string
-  recordTime: string
-  registeredHour: number
 }
 
 const orderFilterLabelSx = {
@@ -39,9 +28,9 @@ const orderFilterLabelSx = {
   },
 }
 
-const orderPeriodOf = (order: DirectOrder) => {
+const orderPeriodOf = (order: PharmacyOrder) => {
   if (order.period === "morning" || order.period === "afternoon") return order.period
-  return order.registeredHour < 12 ? "morning" : "afternoon"
+  return new Date(order.registeredAt).getHours() < 12 ? "morning" : "afternoon"
 }
 
 const formatClockTime = (date: Date) => {
@@ -70,7 +59,7 @@ export const OrderMain = () => {
   const [quantity, setQuantity] = useState("")
   const [orderPeriod, setOrderPeriod] = useState<OrderPeriod>("auto")
   const [urgent, setUrgent] = useState(false)
-  const [directOrders, setDirectOrders] = useState<DirectOrder[]>([])
+  const { orders, registerOrder, deleteOrder, toggleOrderStatus } = useOrders()
   const [orderFilter, setOrderFilter] = useState("all")
   const [statusFilter, setStatusFilter] = useState("all")
 
@@ -103,45 +92,25 @@ export const OrderMain = () => {
     setRecords((prev) => prev.filter((record) => record.id !== id))
   }
 
-  const handleDeleteDirectOrder = (id: number) => {
-    setDirectOrders((prev) => prev.filter((order) => order.id !== id))
-  }
-
-  const handleToggleOrderStatus = (id: number) => {
-    setDirectOrders((prev) =>
-      prev.map((order) =>
-        order.id === id
-          ? { ...order, status: order.status === "done" ? "waiting" : "done" }
-          : order,
-      ),
-    )
-  }
-
   const handleRegisterOrder = () => {
     const name = drugName.trim()
     if (!name) return
 
-    setDirectOrders((prev) => [
-      ...prev,
-      {
-        id: Date.now(),
-        name,
-        quantity: quantity.trim(),
-        period: orderPeriod,
-        urgent,
-        status: "waiting",
-        who: "담당자",
-        recordTime: formatClockTime(now),
-        registeredHour: now.getHours(),
-      },
-    ])
+    registerOrder({
+      name,
+      quantity: quantity.trim(),
+      period: orderPeriod,
+      urgent,
+      recordTime: formatClockTime(now),
+      registeredAt: now.getTime(),
+    })
     setDrugName("")
     setQuantity("")
     setUrgent(false)
     setOrderOpen(false)
   }
 
-  const visibleOrders = directOrders
+  const visibleOrders = orders
     .filter((order) => {
       const matchesPeriod = orderFilter === "all" || orderPeriodOf(order) === orderFilter
       const matchesStatus = statusFilter === "all" || order.status === statusFilter
@@ -288,9 +257,9 @@ export const OrderMain = () => {
                 status={order.status}
                 who={order.who}
                 recordTime={order.recordTime}
-                registeredHour={order.registeredHour}
-                onDelete={() => handleDeleteDirectOrder(order.id)}
-                onToggleStatus={() => handleToggleOrderStatus(order.id)}
+                registeredHour={new Date(order.registeredAt).getHours()}
+                onDelete={() => deleteOrder(order.id)}
+                onToggleStatus={() => toggleOrderStatus(order.id)}
               />
             </ListItem>
           ))}

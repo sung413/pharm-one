@@ -5,12 +5,7 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { LocationRecord } from "@/components/location/LocationRecord"
 import { exportLocations, importLocations, parseLocation } from "@/features/location/location.excel"
-
-type DrugLocation = {
-  id: number
-  name: string
-  location: string
-}
+import { useLocations } from "@/features/location/locations"
 
 const importMessage = (added: number, skipped: number) => {
   if (added === 0 && skipped === 0) return "등록할 약 위치가 없습니다."
@@ -26,7 +21,7 @@ export const LocationMain = () => {
   const [nameError, setNameError] = useState("")
   const [locationError, setLocationError] = useState("")
   const [query, setQuery] = useState("")
-  const [records, setRecords] = useState<DrugLocation[]>([])
+  const { records, addRecord, updateRecord, deleteRecord, importRecords } = useLocations()
   const [message, setMessage] = useState("")
 
   const register = () => {
@@ -38,10 +33,7 @@ export const LocationMain = () => {
       return
     }
 
-    setRecords((current) => [
-      ...current,
-      { id: Date.now(), name: nextName, location: nextLocation },
-    ])
+    addRecord({ name: nextName, location: nextLocation })
     setName("")
     setLocation("")
     setNameError("")
@@ -50,30 +42,10 @@ export const LocationMain = () => {
     setOpen(false)
   }
 
-  const updateRecord = (id: number, next: { name: string; location: string }) => {
-    setRecords((current) =>
-      current.map((record) => (record.id === id ? { ...record, ...next } : record)),
-    )
-  }
-
-  const deleteRecord = (id: number) => {
-    setRecords((current) => current.filter((record) => record.id !== id))
-  }
-
   const importFile = async (file: File) => {
     try {
       const result = await importLocations(file)
-      setRecords((current) => {
-        const startedAt = Date.now()
-        return [
-          ...current,
-          ...result.records.map((record, index) => ({
-            id: startedAt + index,
-            name: record.name,
-            location: record.location,
-          })),
-        ]
-      })
+      importRecords(result.records)
       setMessage(importMessage(result.records.length, result.skipped))
     } catch {
       setMessage("엑셀 파일을 읽지 못했습니다.")

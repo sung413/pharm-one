@@ -1,9 +1,10 @@
 import { useState } from "react"
 import SearchIcon from "@mui/icons-material/Search"
-import { Drawer, Fab, List, ListItemButton, ListItemText, Stack, TextField, Typography } from "@mui/material"
+import { Button, Drawer, Fab, List, ListItem, ListItemButton, ListItemText, Stack, TextField, Typography } from "@mui/material"
 import { useScrollActivity } from "@/components/scroll-activity"
 import { useLocations } from "@/features/location/locations"
 import { useSoldouts } from "@/features/soldout/soldouts"
+import { useTodos } from "@/features/todo/todos"
 
 const MENU_HEIGHT = 68
 const FAB_GAP = 12
@@ -15,7 +16,7 @@ const sheetPaperSx = {
   overflow: "hidden",
 }
 
-type SearchPanel = "location" | "soldout"
+type SearchPanel = "location" | "soldout" | "todo"
 
 const SheetHandle = () => (
   <Stack
@@ -30,6 +31,107 @@ const SheetHandle = () => (
   />
 )
 
+const TodoQuickPanel = () => {
+  const { templates, completeNext, undoLast, resetTemplate } = useTodos()
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const selected = templates.find((template) => template.id === selectedId) ?? null
+
+  if (!selected) {
+    return (
+      <>
+        <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>TODO</Typography>
+        {templates.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            등록된 TODO 템플릿이 없습니다
+          </Typography>
+        ) : (
+          <List disablePadding>
+            {templates.map((template) => {
+              const doneCount = template.items.filter((item) => item.done).length
+
+              return (
+                <ListItemButton key={template.id} onClick={() => setSelectedId(template.id)} sx={{ px: 1, borderRadius: 2 }}>
+                  <ListItemText primary={template.title || "이름 없음"} secondary={`${doneCount}/${template.items.length}`} />
+                </ListItemButton>
+              )
+            })}
+          </List>
+        )}
+      </>
+    )
+  }
+
+  const doneCount = selected.items.filter((item) => item.done).length
+  const nextIndex = selected.items.findIndex((item) => !item.done)
+  const lastDoneIndex = selected.items.findLastIndex((item) => item.done)
+
+  return (
+    <>
+      <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>{selected.title || "TODO"}</Typography>
+      {selected.items.length > 0 ? (
+        <Typography variant="body2" color="text.secondary">
+          {doneCount}/{selected.items.length} 완료
+        </Typography>
+      ) : null}
+      <Stack direction="row" spacing={1}>
+        <Button onClick={() => resetTemplate(selected.id)}>다시 시작</Button>
+        <Button onClick={() => setSelectedId(null)}>템플릿 목록</Button>
+      </Stack>
+      {selected.items.length === 0 ? (
+        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          등록된 TODO가 없습니다
+        </Typography>
+      ) : (
+        <List disablePadding>
+          {selected.items.map((item, index) => {
+            const isNext = index === nextIndex
+            const isLastDone = index === lastDoneIndex
+
+            return (
+              <ListItem
+                key={item.id}
+                disablePadding
+                divider={index < selected.items.length - 1}
+                sx={{ display: "block", py: 1, bgcolor: isNext ? "action.selected" : "transparent" }}
+              >
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                  <Typography sx={{ width: 28, flexShrink: 0 }}>{index + 1}</Typography>
+                  <Typography
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                      overflowWrap: "anywhere",
+                      textDecoration: item.done ? "line-through" : "none",
+                      color: item.done ? "text.disabled" : "text.primary",
+                    }}
+                  >
+                    {item.text}
+                  </Typography>
+                  {isNext ? (
+                    <Button sx={{ flexShrink: 0 }} onClick={() => completeNext(selected.id)}>
+                      완료
+                    </Button>
+                  ) : null}
+                  {isLastDone ? (
+                    <Button sx={{ flexShrink: 0 }} onClick={() => undoLast(selected.id)}>
+                      되돌리기
+                    </Button>
+                  ) : null}
+                </Stack>
+              </ListItem>
+            )
+          })}
+        </List>
+      )}
+      {selected.items.length > 0 && nextIndex < 0 ? (
+        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          모두 처리했습니다.
+        </Typography>
+      ) : null}
+    </>
+  )
+}
+
 export const QuickActions = () => {
   const { hidden } = useScrollActivity()
   const { records: locations } = useLocations()
@@ -37,6 +139,7 @@ export const QuickActions = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const [panel, setPanel] = useState<SearchPanel | null>(null)
   const [query, setQuery] = useState("")
+  const [todoKey, setTodoKey] = useState(0)
 
   const keyword = query.trim().toLowerCase()
   const locationMatches = keyword
@@ -81,7 +184,15 @@ export const QuickActions = () => {
         anchor="bottom"
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        slotProps={{ paper: { sx: sheetPaperSx } }}
+        slotProps={{
+          paper: {
+            sx: {
+              ...sheetPaperSx,
+              maxHeight: "70svh",
+              overflowY: "auto",
+            },
+          },
+        }}
       >
         <Stack spacing={1} sx={{ px: 2, pt: 1.5, pb: 2 }}>
           <SheetHandle />
@@ -97,6 +208,18 @@ export const QuickActions = () => {
               <ListItemText
                 primary="약 위치 찾기"
                 secondary="약 이름을 입력하면 좌표가 바로 나옵니다."
+              />
+            </ListItemButton>
+            <ListItemButton
+              onClick={() => {
+                setTodoKey((key) => key + 1)
+                openPanel("todo")
+              }}
+              sx={{ px: 1, borderRadius: 2 }}
+            >
+              <ListItemText
+                primary="TODO"
+                secondary="만든 템플릿을 골라 할 일을 차례로 완료합니다."
               />
             </ListItemButton>
           </List>
@@ -119,6 +242,10 @@ export const QuickActions = () => {
       >
         <Stack spacing={1} sx={{ px: 2, pt: 1.5, pb: 2, minHeight: 0 }}>
           <SheetHandle />
+          {panel === "todo" ? (
+            <TodoQuickPanel key={todoKey} />
+          ) : (
+            <>
           <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>
             {panel === "soldout" ? "품절약 검색" : "약 위치 찾기"}
           </Typography>
@@ -176,6 +303,8 @@ export const QuickActions = () => {
               ))
             )}
           </Stack>
+            </>
+          )}
         </Stack>
       </Drawer>
     </>

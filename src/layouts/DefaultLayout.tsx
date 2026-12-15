@@ -8,6 +8,7 @@ import { HandoversProvider } from "@/features/handover/handovers";
 import { LocationsProvider } from "@/features/location/locations";
 import { OrdersProvider } from "@/features/order/orders";
 import { SoldoutsProvider } from "@/features/soldout/soldouts";
+import { TodosProvider } from "@/features/todo/todos";
 
 export const DefaultLayout = () => {
   return (
@@ -15,22 +16,24 @@ export const DefaultLayout = () => {
       <HandoversProvider>
         <LocationsProvider>
           <SoldoutsProvider>
-            <ScrollActivityProvider>
-              <Box
-                sx={{
-                  position: "relative",
-                  flex: 1,
-                  minHeight: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <Header />
-                <Body />
-                <QuickActions />
-                <MenuBar />
-              </Box>
-            </ScrollActivityProvider>
+            <TodosProvider>
+              <ScrollActivityProvider>
+                <Box
+                  sx={{
+                    position: "relative",
+                    flex: 1,
+                    minHeight: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
+                  <Header />
+                  <Body />
+                  <QuickActions />
+                  <MenuBar />
+                </Box>
+              </ScrollActivityProvider>
+            </TodosProvider>
           </SoldoutsProvider>
         </LocationsProvider>
       </HandoversProvider>

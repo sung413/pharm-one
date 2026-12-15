@@ -7,18 +7,7 @@ import { usePageAction } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
-
-type TodoItem = {
-  id: number
-  text: string
-  done: boolean
-}
-
-type TodoTemplate = {
-  id: number
-  title: string
-  items: TodoItem[]
-}
+import { useTodos, type TodoItem, type TodoTemplate } from "@/features/todo/todos"
 
 type Screen = "list" | "edit" | "use"
 
@@ -30,7 +19,7 @@ const resetProgress = (template: TodoTemplate): TodoTemplate => ({
 })
 
 export const TodoMain = () => {
-  const [templates, setTemplates] = useState<TodoTemplate[]>([])
+  const { templates, addTemplate, updateTemplate, deleteTemplate: removeTemplate } = useTodos()
   const [screen, setScreen] = useState<Screen>("list")
   const [activeId, setActiveId] = useState<number | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
@@ -78,7 +67,7 @@ export const TodoMain = () => {
   }
 
   const updateActive = (next: TodoTemplate) => {
-    setTemplates((current) => current.map((template) => (template.id === next.id ? next : template)))
+    updateTemplate(next)
   }
 
   const addDraftItem = () => {
@@ -123,12 +112,10 @@ export const TodoMain = () => {
       return
     }
 
-    const template: TodoTemplate = {
-      id: createId(),
+    addTemplate({
       title: nextTitle,
       items: items.map((item) => ({ ...item, text: item.text.trim(), done: false })),
-    }
-    setTemplates((current) => [...current, template])
+    })
     setTitle("")
     setTitleError("")
     setDraftItems([])
@@ -138,7 +125,7 @@ export const TodoMain = () => {
   }
 
   const deleteTemplate = (id: number) => {
-    setTemplates((current) => current.filter((template) => template.id !== id))
+    removeTemplate(id)
     if (activeId === id) {
       setActiveId(null)
       setScreen("list")

@@ -2,7 +2,8 @@ import { useState } from "react"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
-import { SOLDOUT_STATUSES, SoldoutRecord, type SoldoutRecordUpdate } from "@/components/soldout/SoldoutRecord"
+import { SOLDOUT_STATUSES, SoldoutRecord } from "@/components/soldout/SoldoutRecord"
+import { useSoldouts } from "@/features/soldout/soldouts"
 import { Button, Chip, List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const
@@ -23,16 +24,6 @@ type Wholesaler = {
   label: string
 }
 
-type SoldoutEntry = {
-  id: number
-  drugName: string
-  status: string
-  wholesalers: string[]
-  notice: string
-  author: string
-  recordTime: string
-}
-
 export const SoldoutMain = () => {
   const [open, setOpen] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -42,7 +33,7 @@ export const SoldoutMain = () => {
   const [drugName, setDrugName] = useState("")
   const [status, setStatus] = useState("")
   const [notice, setNotice] = useState("")
-  const [records, setRecords] = useState<SoldoutEntry[]>([])
+  const { records, addRecord, updateRecord, deleteRecord } = useSoldouts()
   const [query, setQuery] = useState("")
 
   const addWholesaler = () => {
@@ -71,32 +62,18 @@ export const SoldoutMain = () => {
       .map((item) => item.label)
     if (!nextDrugName || !status || selectedWholesalers.length === 0) return
 
-    setRecords((current) => [
-      ...current,
-      {
-        id: Date.now(),
-        drugName: nextDrugName,
-        status,
-        wholesalers: selectedWholesalers,
-        notice: notice.trim(),
-        author: "담당자",
-        recordTime: formatRecordTime(new Date()),
-      },
-    ])
+    addRecord({
+      drugName: nextDrugName,
+      status,
+      wholesalers: selectedWholesalers,
+      notice: notice.trim(),
+      author: "담당자",
+      recordTime: formatRecordTime(new Date()),
+    })
     setDrugName("")
     setNotice("")
     setSelectedIds([])
     setOpen(false)
-  }
-
-  const updateRecord = (id: number, next: SoldoutRecordUpdate) => {
-    setRecords((current) =>
-      current.map((record) => (record.id === id ? { ...record, ...next } : record)),
-    )
-  }
-
-  const deleteRecord = (id: number) => {
-    setRecords((current) => current.filter((record) => record.id !== id))
   }
 
   const normalizedQuery = query.trim().toLowerCase()

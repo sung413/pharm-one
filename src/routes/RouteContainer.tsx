@@ -12,6 +12,24 @@ import { DefaultLayout } from '@/layouts/DefaultLayout';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
+const startAtHome = () => {
+  const started = window as Window & { __pharmOneStarted?: boolean }
+  if (started.__pharmOneStarted) return
+  started.__pharmOneStarted = true
+
+  const base = basename === '/' ? '' : basename
+  const { pathname, search, hash } = window.location
+  const inApp = pathname === base || pathname.startsWith(`${base}/`)
+  if (!inApp) return
+
+  const routePath = pathname.slice(base.length) || '/'
+  if (routePath === '/') return
+
+  window.history.replaceState(null, '', `${base}/${search}${hash}`)
+}
+
+startAtHome()
+
 const router = createBrowserRouter([
   // {
   //   path: '/auth',

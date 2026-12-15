@@ -6,12 +6,14 @@ import { QuickActions } from "@/components/QuickActions";
 import { ScrollActivityProvider } from "@/components/scroll-activity";
 import { LocationsProvider } from "@/features/location/locations";
 import { OrdersProvider } from "@/features/order/orders";
+import { SoldoutsProvider } from "@/features/soldout/soldouts";
 
 export const DefaultLayout = () => {
   return (
     <OrdersProvider>
       <LocationsProvider>
-        <ScrollActivityProvider>
+        <SoldoutsProvider>
+          <ScrollActivityProvider>
           <Box
             sx={{
               position: "relative",
@@ -26,7 +28,8 @@ export const DefaultLayout = () => {
             <QuickActions />
             <MenuBar />
           </Box>
-        </ScrollActivityProvider>
+          </ScrollActivityProvider>
+        </SoldoutsProvider>
       </LocationsProvider>
     </OrdersProvider>
   );

@@ -1,8 +1,9 @@
 import { useState } from "react"
 import SearchIcon from "@mui/icons-material/Search"
 import { Drawer, Fab, List, ListItemButton, ListItemText, Stack, TextField, Typography } from "@mui/material"
-import { useLocations } from "@/features/location/locations"
 import { useScrollActivity } from "@/components/scroll-activity"
+import { useLocations } from "@/features/location/locations"
+import { useSoldouts } from "@/features/soldout/soldouts"
 
 const MENU_HEIGHT = 68
 const FAB_GAP = 12
@@ -14,22 +15,45 @@ const sheetPaperSx = {
   overflow: "hidden",
 }
 
+type SearchPanel = "location" | "soldout"
+
+const SheetHandle = () => (
+  <Stack
+    sx={{
+      width: 36,
+      height: 4,
+      borderRadius: 999,
+      bgcolor: "divider",
+      alignSelf: "center",
+      flexShrink: 0,
+    }}
+  />
+)
+
 export const QuickActions = () => {
   const { hidden } = useScrollActivity()
-  const { records } = useLocations()
+  const { records: locations } = useLocations()
+  const { records: soldouts } = useSoldouts()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
+  const [panel, setPanel] = useState<SearchPanel | null>(null)
   const [query, setQuery] = useState("")
 
   const keyword = query.trim().toLowerCase()
-  const matches = keyword
-    ? records.filter((record) => record.name.toLowerCase().includes(keyword))
+  const locationMatches = keyword
+    ? locations.filter((record) => record.name.toLowerCase().includes(keyword))
+    : []
+  const soldoutMatches = keyword
+    ? soldouts.filter((record) => {
+        const drugMatched = record.drugName.toLowerCase().includes(keyword)
+        const wholesalerMatched = record.wholesalers.some((name) => name.toLowerCase().includes(keyword))
+        return drugMatched || wholesalerMatched
+      })
     : []
 
-  const openSearch = () => {
+  const openPanel = (next: SearchPanel) => {
     setMenuOpen(false)
     setQuery("")
-    setSearchOpen(true)
+    setPanel(next)
   }
 
   return (
@@ -60,18 +84,16 @@ export const QuickActions = () => {
         slotProps={{ paper: { sx: sheetPaperSx } }}
       >
         <Stack spacing={1} sx={{ px: 2, pt: 1.5, pb: 2 }}>
-          <Stack
-            sx={{
-              width: 36,
-              height: 4,
-              borderRadius: 999,
-              bgcolor: "divider",
-              alignSelf: "center",
-            }}
-          />
+          <SheetHandle />
           <Typography sx={{ fontWeight: 700 }}>빠른 기능</Typography>
           <List disablePadding>
-            <ListItemButton onClick={openSearch} sx={{ px: 1, borderRadius: 2 }}>
+            <ListItemButton onClick={() => openPanel("soldout")} sx={{ px: 1, borderRadius: 2 }}>
+              <ListItemText
+                primary="품절약 검색"
+                secondary="약 이름을 입력하면 품절 상태가 바로 나옵니다."
+              />
+            </ListItemButton>
+            <ListItemButton onClick={() => openPanel("location")} sx={{ px: 1, borderRadius: 2 }}>
               <ListItemText
                 primary="약 위치 찾기"
                 secondary="약 이름을 입력하면 좌표가 바로 나옵니다."
@@ -83,8 +105,8 @@ export const QuickActions = () => {
 
       <Drawer
         anchor="bottom"
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
+        open={panel !== null}
+        onClose={() => setPanel(null)}
         slotProps={{
           paper: {
             sx: {
@@ -96,35 +118,55 @@ export const QuickActions = () => {
         }}
       >
         <Stack spacing={1} sx={{ px: 2, pt: 1.5, pb: 2, minHeight: 0 }}>
-          <Stack
-            sx={{
-              width: 36,
-              height: 4,
-              borderRadius: 999,
-              bgcolor: "divider",
-              alignSelf: "center",
-              flexShrink: 0,
-            }}
-          />
-          <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>약 위치 찾기</Typography>
+          <SheetHandle />
+          <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>
+            {panel === "soldout" ? "품절약 검색" : "약 위치 찾기"}
+          </Typography>
           <TextField
             autoFocus
             size="small"
-            placeholder="약 이름"
+            placeholder={panel === "soldout" ? "품절약 또는 도매상" : "약 이름"}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
           <Stack spacing={1} sx={{ minHeight: 0, overflowY: "auto" }}>
-            {keyword === "" ? (
+            {panel === "soldout" ? (
+              keyword === "" ? (
+                <Typography variant="body2" color="text.secondary">
+                  약 이름을 입력하면 품절 상태가 나옵니다.
+                </Typography>
+              ) : soldoutMatches.length === 0 ? (
+                <Typography variant="body2" color="text.secondary">
+                  검색된 품절약이 없습니다.
+                </Typography>
+              ) : (
+                soldoutMatches.map((record) => (
+                  <Stack key={record.id} spacing={0.25} sx={{ py: 1 }}>
+                    <Typography sx={{ overflowWrap: "anywhere" }}>{record.drugName}</Typography>
+                    <Typography sx={{ fontSize: 28, fontWeight: 700, lineHeight: 1.2 }}>
+                      {record.status}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {record.wholesalers.join(", ")}
+                    </Typography>
+                    {record.notice ? (
+                      <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>
+                        {record.notice}
+                      </Typography>
+                    ) : null}
+                  </Stack>
+                ))
+              )
+            ) : keyword === "" ? (
               <Typography variant="body2" color="text.secondary">
                 약 이름을 입력하면 좌표가 나옵니다.
               </Typography>
-            ) : matches.length === 0 ? (
+            ) : locationMatches.length === 0 ? (
               <Typography variant="body2" color="text.secondary">
                 검색된 약 위치가 없습니다.
               </Typography>
             ) : (
-              matches.map((record) => (
+              locationMatches.map((record) => (
                 <Stack key={record.id} spacing={0.25} sx={{ py: 1 }}>
                   <Typography sx={{ overflowWrap: "anywhere" }}>{record.name}</Typography>
                   <Typography sx={{ fontSize: 32, fontWeight: 700, lineHeight: 1.1 }}>

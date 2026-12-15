@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react"
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined"
 import PhotoCameraOutlinedIcon from "@mui/icons-material/PhotoCameraOutlined"
-import { Box, Checkbox, Chip, FormControlLabel, List, ListItem, Menu, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
+import { Box, Checkbox, Chip, FormControlLabel, List, ListItem, Menu, MenuItem, Radio, RadioGroup, Select, Snackbar, Stack, TextField, Typography } from "@mui/material"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
@@ -61,6 +61,8 @@ export const OrderMain = () => {
   const [sourceMenu, setSourceMenu] = useState<HTMLElement | null>(null)
   const [reading, setReading] = useState(false)
   const [memoMessage, setMemoMessage] = useState("")
+  const [memoError, setMemoError] = useState(false)
+  const [memoErrorKey, setMemoErrorKey] = useState(0)
   const [summary, setSummary] = useState("")
   const [records, setRecords] = useState<EasyOrderItem[]>([])
   const [drugName, setDrugName] = useState("")
@@ -100,6 +102,12 @@ export const OrderMain = () => {
     setRecords((prev) => prev.filter((record) => record.id !== id))
   }
 
+  const showMemoError = () => {
+    setMemoMessage("")
+    setMemoErrorKey((key) => key + 1)
+    setMemoError(true)
+  }
+
   const readMemo = async (file: File) => {
     setReading(true)
     setMemoMessage("글씨를 읽고 있습니다")
@@ -107,7 +115,7 @@ export const OrderMain = () => {
       const recognized = await recognizeMemo(file, setMemoMessage)
       const first = recognized[0]
       if (!first) {
-        setMemoMessage("글씨를 읽지 못했습니다")
+        showMemoError()
         return
       }
       setDrugName(first.name)
@@ -115,7 +123,7 @@ export const OrderMain = () => {
       setMemoMessage(recognized.length > 1 ? "첫 번째 항목을 입력했습니다" : "")
       setOrderOpen(true)
     } catch {
-      setMemoMessage("글씨를 읽지 못했습니다")
+      showMemoError()
     } finally {
       setReading(false)
     }
@@ -238,6 +246,15 @@ export const OrderMain = () => {
           onChange={chooseMemoImage}
         />
       </ComponentFrame>
+      <Snackbar
+        key={memoErrorKey}
+        open={memoError}
+        autoHideDuration={4000}
+        onClose={() => setMemoError(false)}
+        message="글씨를 읽지 못했습니다"
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+        sx={{ "&.MuiSnackbar-root": { bottom: "80px" } }}
+      />
     
       <ComponentFrame >
         <Typography variant="button">간편 발주 히스토리</Typography>

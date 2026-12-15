@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { Button, Checkbox, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
+import { Checkbox, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
+import { usePageAction } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
@@ -88,9 +89,11 @@ export const ManualMain = () => {
     return categoryMatched && keywordMatched
   })
 
+  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
+
   return (
     <>
-      <DefaultButton onClick={() => setOpen(true)}>새 매뉴얼 등록</DefaultButton>
+      {pageAction}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
@@ -130,36 +133,37 @@ export const ManualMain = () => {
         </Stack>
       </BottomModal>
 
-      <Stack spacing={1}>
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
-          <Button
-            variant={categoryFilter === "all" ? "contained" : "outlined"}
-            onClick={() => setCategoryFilter("all")}
-          >
-            전체
-          </Button>
-          <RadioGroup
-            row
-            name="manual-category"
-            value={categoryFilter === "all" ? "" : categoryFilter}
-            onChange={(event) => setCategoryFilter(event.target.value as ManualCategory)}
-            sx={{ flexWrap: "wrap" }}
-          >
-            {MANUAL_CATEGORIES.map((option) => (
-              <FormControlLabel key={option} value={option} control={<Radio />} label={option} />
-            ))}
-          </RadioGroup>
-        </Stack>
+      <ComponentFrame>
+        <RadioGroup
+          row
+          name="manual-category"
+          value={categoryFilter}
+          onChange={(event) => setCategoryFilter(event.target.value as CategoryFilter)}
+          sx={{ flexWrap: "wrap" }}
+        >
+          <FormControlLabel value="all" control={<Radio />} label="전체" />
+          {MANUAL_CATEGORIES.map((option) => (
+            <FormControlLabel key={option} value={option} control={<Radio />} label={option} />
+          ))}
+        </RadioGroup>
         <TextField
           size="small"
           placeholder="제목 또는 내용"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-      </Stack>
+      </ComponentFrame>
 
-      {filteredRecords.length > 0 ? (
-        <ComponentFrame>
+      <ComponentFrame>
+        {records.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            등록된 매뉴얼이 없습니다
+          </Typography>
+        ) : filteredRecords.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            검색된 매뉴얼이 없습니다
+          </Typography>
+        ) : (
           <List disablePadding>
             {filteredRecords.map((record, index) => (
               <ListItem
@@ -181,8 +185,8 @@ export const ManualMain = () => {
               </ListItem>
             ))}
           </List>
-        </ComponentFrame>
-      ) : null}
+        )}
+      </ComponentFrame>
     </>
   )
 }

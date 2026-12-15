@@ -1,15 +1,27 @@
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Box, Stack } from "@mui/material";
 import { Outlet, useLocation } from "react-router";
 import { BackBar } from "@/components/BackBar";
 import { useScrollActivity } from "@/components/scroll-activity";
 import { MORE_MENUS } from "@/features/guide/menus";
 
+const PageActionSlotContext = createContext<HTMLElement | null>(null);
+
+export const usePageAction = (action: ReactNode) => {
+  const slot = useContext(PageActionSlotContext);
+  if (!slot) return null;
+  return createPortal(action, slot);
+};
+
 export const Body = () => {
   const { pathname } = useLocation();
   const { onScroll } = useScrollActivity();
   const menu = MORE_MENUS.find((item) => item.path === pathname);
+  const [pageActionSlot, setPageActionSlot] = useState<HTMLElement | null>(null);
 
   return (
+    <PageActionSlotContext.Provider value={pageActionSlot}>
     <Stack 
       spacing={1}
       onScroll={onScroll}
@@ -36,10 +48,14 @@ export const Body = () => {
             bgcolor: "background.default",
           }}
         >
-          <BackBar label={menu.label} />
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+            <BackBar label={menu.label} />
+            <Box ref={setPageActionSlot} sx={{ display: "flex", alignItems: "center", flexShrink: 0 }} />
+          </Stack>
         </Box>
       ) : null}
       <Outlet />
     </Stack>
+    </PageActionSlotContext.Provider>
   )
 }

@@ -3,6 +3,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { HandoverRecord } from "@/components/handover/HandoverRecord"
+import { useHandovers } from "@/features/handover/handovers"
 import { Button, Chip, List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const
@@ -23,15 +24,6 @@ type HandoverCategory = {
   label: string
 }
 
-type HandoverEntry = {
-  id: number
-  category: string
-  author: string
-  recordTime: string
-  title: string
-  content: string
-}
-
 export const HandoverMain = () => {
   const [open, setOpen] = useState(false)
   const [itemName, setItemName] = useState("")
@@ -39,7 +31,7 @@ export const HandoverMain = () => {
   const [selectedId, setSelectedId] = useState("")
   const [title, setTitle] = useState("")
   const [content, setContent] = useState("")
-  const [records, setRecords] = useState<HandoverEntry[]>([])
+  const { records, addRecord, updateRecord, deleteRecord } = useHandovers()
   const [editing, setEditing] = useState(false)
 
   const addItem = () => {
@@ -62,39 +54,23 @@ export const HandoverMain = () => {
     const nextContent = content.trim()
     if (!category || !nextTitle || !nextContent) return
 
-    setRecords((current) => [
-      ...current,
-      {
-        id: Date.now(),
-        category: category.label,
-        author: "담당자",
-        recordTime: formatRecordTime(new Date()),
-        title: nextTitle,
-        content: nextContent,
-      },
-    ])
+    addRecord({
+      category: category.label,
+      author: "담당자",
+      recordTime: formatRecordTime(new Date()),
+      title: nextTitle,
+      content: nextContent,
+    })
     setTitle("")
     setContent("")
     setOpen(false)
   }
 
-  const updateRecord = (id: number, nextContent: string) => {
-    setRecords((current) =>
-      current.map((record) => (record.id === id ? { ...record, content: nextContent } : record)),
-    )
-  }
-
-  const deleteRecord = (id: number) => {
-    setRecords((current) => current.filter((record) => record.id !== id))
-  }
-
   return (
     <>
-      <ComponentFrame>
-        <Typography>근무 교대 및 환자/처방 인수인계 게시판</Typography>
-        <Typography>외상/미수금, 차후 수령 약품, 예약 조제, 특이 환자 전달사항을 기록하고 확인 후 본인 이름을 터치해 주세요.</Typography>
-      </ComponentFrame>
-
+    <ComponentFrame>
+      <Typography>근무 교대 및 환자/처방 인수인계 게시판</Typography>
+      <Typography>외상/미수금, 차후 수령 약품, 예약 조제, 특이 환자 전달사항을 기록하고 확인 후 본인 이름을 터치해 주세요.</Typography>
       <DefaultButton onClick={() => setOpen(true)}>인수인계 등록</DefaultButton>
       <BottomModal
         open={open}
@@ -160,16 +136,20 @@ export const HandoverMain = () => {
           />
         </Stack>
       </BottomModal>
-
-      {records.length > 0 ? (
-        <ComponentFrame>
+    </ComponentFrame>
+      <ComponentFrame>
+        {records.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            등록된 인수인계가 없습니다
+          </Typography>
+        ) : (
           <List disablePadding>
             {records.map((record, index) => (
               <ListItem
                 key={record.id}
                 disablePadding
                 divider={index < records.length - 1}
-                sx={{ display: "block" }}
+                sx={{ display: "block", py: 1 }}
               >
                 <HandoverRecord
                   category={record.category}
@@ -183,8 +163,8 @@ export const HandoverMain = () => {
               </ListItem>
             ))}
           </List>
-        </ComponentFrame>
-      ) : null}
+        )}
+      </ComponentFrame>
     </>
   )
 }

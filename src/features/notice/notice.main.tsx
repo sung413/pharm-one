@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { Box, List, ListItem, ListItemButton, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { usePageAction } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
@@ -18,11 +19,16 @@ const formatRecordTime = (date: Date) => {
   return `${year}.${month}.${day} (${weekday}) ${hours}:${minutes}`
 }
 
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
+
+const isNewNotice = (registeredAt: number, now = Date.now()) => now - registeredAt < WEEK_MS
+
 type NoticeEntry = {
   id: number
   noticeType: NoticeType
   author: string
   recordTime: string
+  registeredAt: number
   title: string
   content: string
 }
@@ -38,20 +44,23 @@ export const NoticeMain = () => {
   const [title, setTitle] = useState("")
   const [content, setContent] = useState("")
   const [records, setRecords] = useState<NoticeEntry[]>([])
+  const [selectedId, setSelectedId] = useState<number | null>(null)
 
   const register = () => {
     const nextTitle = title.trim()
     const nextContent = content.trim()
     if (!nextTitle || !nextContent) return
 
+    const registeredAt = Date.now()
     setRecords((current) =>
       sortNotices([
         ...current,
         {
-          id: Date.now(),
+          id: registeredAt,
           noticeType,
           author: "담당자",
-          recordTime: formatRecordTime(new Date()),
+          recordTime: formatRecordTime(new Date(registeredAt)),
+          registeredAt,
           title: nextTitle,
           content: nextContent,
         },
@@ -70,11 +79,16 @@ export const NoticeMain = () => {
 
   const deleteRecord = (id: number) => {
     setRecords((current) => current.filter((record) => record.id !== id))
+    setSelectedId((current) => (current === id ? null : current))
   }
+
+  const selected = records.find((record) => record.id === selectedId) ?? null
+
+  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
 
   return (
     <>
-      <DefaultButton onClick={() => setOpen(true)}>새 공지사항 등록</DefaultButton>
+      {pageAction}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
@@ -110,30 +124,72 @@ export const NoticeMain = () => {
         </Stack>
       </BottomModal>
 
-      {records.length > 0 ? (
-        <ComponentFrame>
+      <ComponentFrame>
+        {records.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            등록된 공지가 없습니다
+          </Typography>
+        ) : (
           <List disablePadding>
             {records.map((record, index) => (
               <ListItem
                 key={record.id}
                 disablePadding
                 divider={index < records.length - 1}
-                sx={{ display: "block", py: 1 }}
+                sx={{ display: "block" }}
               >
-                <NoticeRecord
-                  noticeType={record.noticeType}
-                  author={record.author}
-                  recordTime={record.recordTime}
-                  title={record.title}
-                  content={record.content}
-                  onSave={(next) => updateRecord(record.id, next)}
-                  onDelete={() => deleteRecord(record.id)}
-                />
+                <ListItemButton onClick={() => setSelectedId(record.id)} sx={{ px: 0, py: 1, alignItems: "flex-start" }}>
+                  <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+                    <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", minWidth: 0 }}>
+                      {isNewNotice(record.registeredAt) ? (
+                        <Box
+                          role="img"
+                          aria-label="새 공지"
+                          sx={{
+                            width: 20,
+                            height: 20,
+                            flexShrink: 0,
+                            display: "grid",
+                            placeItems: "center",
+                            borderRadius: "50%",
+                            bgcolor: "primary.main",
+                            color: "primary.contrastText",
+                            fontSize: 12,
+                            fontWeight: 700,
+                            lineHeight: 1,
+                          }}
+                        >
+                          N
+                        </Box>
+                      ) : null}
+                      <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere", minWidth: 0 }}>{record.title}</Typography>
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary">
+                      작성일 {record.recordTime}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      작성자 {record.author}
+                    </Typography>
+                  </Stack>
+                </ListItemButton>
               </ListItem>
             ))}
           </List>
-        </ComponentFrame>
-      ) : null}
+        )}
+      </ComponentFrame>
+      <BottomModal open={selected !== null} onClose={() => setSelectedId(null)}>
+        {selected ? (
+          <NoticeRecord
+            noticeType={selected.noticeType}
+            author={selected.author}
+            recordTime={selected.recordTime}
+            title={selected.title}
+            content={selected.content}
+            onSave={(next) => updateRecord(selected.id, next)}
+            onDelete={() => deleteRecord(selected.id)}
+          />
+        ) : null}
+      </BottomModal>
     </>
   )
 }

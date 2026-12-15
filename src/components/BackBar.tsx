@@ -15,7 +15,8 @@ export const BackBar = ({ label }: BackBarProps) => {
       startIcon={<ArrowBackIcon />}
       aria-label={`${label}에서 뒤로`}
       sx={{
-        alignSelf: "flex-start",
+        alignSelf: "center",
+        flexShrink: 0,
         color: "text.primary",
         fontWeight: 700,
         fontSize: "1rem",

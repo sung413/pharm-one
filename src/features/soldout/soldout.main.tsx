@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { usePageAction } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
@@ -87,9 +88,11 @@ export const SoldoutMain = () => {
       })
     : records
 
+  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
+
   return (
     <>
-      <DefaultButton onClick={() => setOpen(true)}>품절 약 현황 등록</DefaultButton>
+      {pageAction}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
@@ -186,8 +189,16 @@ export const SoldoutMain = () => {
         />
       </ComponentFrame>
 
-      {filteredRecords.length > 0 ? (
-        <ComponentFrame>
+      <ComponentFrame>
+        {records.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            등록된 품절 약이 없습니다
+          </Typography>
+        ) : filteredRecords.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            검색된 품절 약이 없습니다
+          </Typography>
+        ) : (
           <List disablePadding>
             {filteredRecords.map((record, index) => (
               <ListItem
@@ -210,8 +221,8 @@ export const SoldoutMain = () => {
               </ListItem>
             ))}
           </List>
-        </ComponentFrame>
-      ) : null}
+        )}
+      </ComponentFrame>
     </>
   )
 }

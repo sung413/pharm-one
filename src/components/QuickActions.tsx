@@ -136,8 +136,8 @@ export const QuickActions = () => {
                   약 이름을 입력하면 품절 상태가 나옵니다.
                 </Typography>
               ) : soldoutMatches.length === 0 ? (
-                <Typography variant="body2" color="text.secondary">
-                  검색된 품절약이 없습니다.
+                <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+                  검색된 품절약이 없습니다
                 </Typography>
               ) : (
                 soldoutMatches.map((record) => (
@@ -162,8 +162,8 @@ export const QuickActions = () => {
                 약 이름을 입력하면 좌표가 나옵니다.
               </Typography>
             ) : locationMatches.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">
-                검색된 약 위치가 없습니다.
+              <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+                검색된 약 위치가 없습니다
               </Typography>
             ) : (
               locationMatches.map((record) => (

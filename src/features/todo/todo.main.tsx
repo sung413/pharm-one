@@ -3,6 +3,7 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward"
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward"
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined"
 import { Button, Chip, IconButton, List, ListItem, Stack, TextField, Typography } from "@mui/material"
+import { usePageAction } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
@@ -209,16 +210,17 @@ export const TodoMain = () => {
     })
   }
 
+  const pageAction = usePageAction(
+    !active || screen === "list" ? (
+      <DefaultButton onClick={() => setCreateOpen(true)}>만들기</DefaultButton>
+    ) : null,
+  )
+
   if (!active || screen === "list") {
     return (
       <>
-        <ComponentFrame>
-          <Typography>TODO 템플릿</Typography>
-          <Typography variant="body2" color="text.secondary">
-            출근, 퇴근처럼 여러 템플릿을 만들어 두고 골라서 사용합니다.
-          </Typography>
-          <DefaultButton onClick={() => setCreateOpen(true)}>만들기</DefaultButton>
-          <BottomModal
+        {pageAction}
+        <BottomModal
             open={createOpen}
             onClose={() => setCreateOpen(false)}
             actions={<DefaultButton onClick={createTemplate}>만들기</DefaultButton>}
@@ -283,13 +285,12 @@ export const TodoMain = () => {
                 <DefaultButton onClick={addDraftItem}>추가</DefaultButton>
               </Stack>
             </Stack>
-          </BottomModal>
-        </ComponentFrame>
+        </BottomModal>
 
         <ComponentFrame>
           {templates.length === 0 ? (
-            <Typography variant="body2" color="text.secondary">
-              등록된 TODO 템플릿이 없습니다.
+            <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+              등록된 TODO 템플릿이 없습니다
             </Typography>
           ) : (
             <List disablePadding>
@@ -349,8 +350,8 @@ export const TodoMain = () => {
         <ComponentFrame>
           <Typography>TODO 순서</Typography>
           {active.items.length === 0 ? (
-            <Typography variant="body2" color="text.secondary">
-              등록된 TODO가 없습니다.
+            <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+              등록된 TODO가 없습니다
             </Typography>
           ) : (
             <Stack spacing={1}>
@@ -413,8 +414,12 @@ export const TodoMain = () => {
         <Typography variant="body2" color="text.secondary">
           위에서부터 차례로 완료하면 해당 줄에 줄이 그어집니다.
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {active.items.length === 0 ? "TODO 없음" : `${doneCount}/${active.items.length} 완료`}
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ textAlign: active.items.length === 0 ? "center" : "left" }}
+        >
+          {active.items.length === 0 ? "등록된 TODO가 없습니다" : `${doneCount}/${active.items.length} 완료`}
         </Typography>
         <Stack direction="row" spacing={1}>
           <Button onClick={() => updateActive(resetProgress(active))}>다시 시작</Button>
@@ -425,8 +430,8 @@ export const TodoMain = () => {
 
       <ComponentFrame>
         {active.items.length === 0 ? (
-          <Typography variant="body2" color="text.secondary">
-            등록된 TODO가 없습니다.
+          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+            등록된 TODO가 없습니다
           </Typography>
         ) : (
           <List disablePadding>

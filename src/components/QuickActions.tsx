@@ -198,16 +198,16 @@ export const QuickActions = () => {
           <SheetHandle />
           <Typography sx={{ fontWeight: 700 }}>빠른 기능</Typography>
           <List disablePadding>
-            <ListItemButton onClick={() => openPanel("soldout")} sx={{ px: 1, borderRadius: 2 }}>
-              <ListItemText
-                primary="품절약 검색"
-                secondary="약 이름을 입력하면 품절 상태가 바로 나옵니다."
-              />
-            </ListItemButton>
             <ListItemButton onClick={() => openPanel("location")} sx={{ px: 1, borderRadius: 2 }}>
               <ListItemText
                 primary="약 위치 찾기"
                 secondary="약 이름을 입력하면 좌표가 바로 나옵니다."
+              />
+            </ListItemButton>
+            <ListItemButton onClick={() => openPanel("soldout")} sx={{ px: 1, borderRadius: 2 }}>
+              <ListItemText
+                primary="품절약 검색"
+                secondary="약 이름을 입력하면 품절 상태가 바로 나옵니다."
               />
             </ListItemButton>
             <ListItemButton

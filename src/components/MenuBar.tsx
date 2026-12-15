@@ -20,12 +20,11 @@ const MENUS: {
   label: string;
   path: string;
   Icon: ElementType;
-  fontSize: number;
 }[] = [
-  { label: "홈", path: "/", Icon: HomeIcon, fontSize: 34 },
-  { label: "발주관리", path: "/order", Icon: ShoppingCartIcon, fontSize: 38 },
-  { label: "인수인계", path: "/handover", Icon: HandshakeIcon, fontSize: 36 },
-  { label: "더보기", path: "/guide", Icon: MoreIcon, fontSize: 34 },
+  { label: "홈", path: "/", Icon: HomeIcon },
+  { label: "발주관리", path: "/order", Icon: ShoppingCartIcon },
+  { label: "인수인계", path: "/handover", Icon: HandshakeIcon },
+  { label: "더보기", path: "/guide", Icon: MoreIcon },
 ];
 
 export const MenuBar = () => {
@@ -39,15 +38,16 @@ export const MenuBar = () => {
 
   return (
     <BottomNavigation
+      showLabels
       value={value}
       onChange={(_, nextPath: string) => navigate(nextPath)}
     >
-      {MENUS.map(({ label, path, Icon, fontSize }) => (
+      {MENUS.map(({ label, path, Icon }) => (
         <BottomNavigationAction
           key={path}
-          aria-label={label}
+          label={label}
           value={path}
-          icon={<Icon sx={{ fontSize }} />}
+          icon={<Icon />}
         />
       ))}
     </BottomNavigation>

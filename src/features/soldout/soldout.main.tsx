@@ -4,6 +4,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { SOLDOUT_STATUSES, SoldoutRecord } from "@/components/soldout/SoldoutRecord"
+import { useAuth } from "@/features/auth/auth"
 import { useSoldouts } from "@/features/soldout/soldouts"
 import { Button, Chip, List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
 
@@ -26,6 +27,7 @@ type Wholesaler = {
 }
 
 export const SoldoutMain = () => {
+  const { profile } = useAuth()
   const [open, setOpen] = useState(false)
   const [adding, setAdding] = useState(false)
   const [wholesalerName, setWholesalerName] = useState("")
@@ -68,7 +70,7 @@ export const SoldoutMain = () => {
       status,
       wholesalers: selectedWholesalers,
       notice: notice.trim(),
-      author: "담당자",
+      author: profile?.name ?? "담당자",
       recordTime: formatRecordTime(new Date()),
     })
     setDrugName("")

@@ -36,7 +36,7 @@ export const theme = createTheme({
     borderRadius: 12,
   },
   typography: {
-    fontFamily: '"Pretendard", system-ui, sans-serif',
+    fontFamily: '"Jua", "Bodoni Moda", "Alice", sans-serif',
     button: {
       fontWeight: 600,
       letterSpacing: "-0.01em",

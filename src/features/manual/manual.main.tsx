@@ -5,6 +5,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { MANUAL_CATEGORIES, ManualRecord, type ManualCategory, type ManualRecordUpdate } from "@/components/manual/ManualRecord"
+import { useAuth } from "@/features/auth/auth"
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const
 
@@ -35,6 +36,7 @@ const sortManuals = (items: ManualEntry[]) =>
   [...items].sort((a, b) => Number(b.pinned) - Number(a.pinned))
 
 export const ManualMain = () => {
+  const { profile } = useAuth()
   const [open, setOpen] = useState(false)
   const [category, setCategory] = useState<ManualCategory>("핵심 주의사항")
   const [pinned, setPinned] = useState(false)
@@ -56,7 +58,7 @@ export const ManualMain = () => {
           id: Date.now(),
           category,
           pinned,
-          author: "담당자",
+          author: profile?.name ?? "담당자",
           recordTime: formatRecordTime(new Date()),
           title: nextTitle,
           content: nextContent,

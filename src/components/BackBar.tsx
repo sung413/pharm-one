@@ -4,14 +4,18 @@ import { useNavigate } from "react-router"
 
 type BackBarProps = {
   label: string
+  to?: string | -1
 }
 
-export const BackBar = ({ label }: BackBarProps) => {
+export const BackBar = ({ label, to = "/guide" }: BackBarProps) => {
   const navigate = useNavigate()
 
   return (
     <Button
-      onClick={() => navigate("/guide")}
+      onClick={() => {
+        if (to === -1) navigate(-1)
+        else navigate(to)
+      }}
       startIcon={<ArrowBackIcon />}
       aria-label={`${label}에서 뒤로`}
       sx={{

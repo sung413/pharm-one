@@ -15,7 +15,7 @@ const PeriodLabel = ({ children, fill }: { children: string; fill: string }) => 
     stroke="#FFF8FB"
     strokeWidth="3"
     paintOrder="stroke"
-    fontFamily="Pretendard, system-ui, sans-serif"
+    fontFamily="Jua, Bodoni Moda, Alice, sans-serif"
   >
     {children}
   </text>

@@ -18,6 +18,7 @@ export const Body = () => {
   const { pathname } = useLocation();
   const { onScroll } = useScrollActivity();
   const menu = MORE_MENUS.find((item) => item.path === pathname);
+  const pageTitle = menu?.label ?? (pathname === "/staff" ? "직원 관리" : null);
   const [pageActionSlot, setPageActionSlot] = useState<HTMLElement | null>(null);
 
   return (
@@ -35,7 +36,7 @@ export const Body = () => {
         backgroundColor: "background.default",
       }}
     >
-      {menu ? (
+      {pageTitle ? (
         <Box
           sx={{
             position: "sticky",
@@ -49,7 +50,7 @@ export const Body = () => {
           }}
         >
           <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-            <BackBar label={menu.label} />
+            <BackBar label={pageTitle} to={pathname === "/staff" ? -1 : "/guide"} />
             <Box ref={setPageActionSlot} sx={{ display: "flex", alignItems: "center", flexShrink: 0 }} />
           </Stack>
         </Box>

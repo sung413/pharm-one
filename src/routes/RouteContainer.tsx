@@ -8,6 +8,8 @@ import { NoticeMain } from '@/features/notice/notice.main';
 import { OrderMain } from '@/features/order/order.main';
 import { SoldoutMain } from '@/features/soldout/soldout.main';
 import { TodoMain } from '@/features/todo/todo.main';
+import { StaffMain } from '@/features/auth/staff.main';
+import { AuthProvider } from '@/features/auth/auth';
 import { DefaultLayout } from '@/layouts/DefaultLayout';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
@@ -31,10 +33,6 @@ const startAtHome = () => {
 startAtHome()
 
 const router = createBrowserRouter([
-  // {
-  //   path: '/auth',
-  //   element: <Login />,
-  // },
   {
     element: <DefaultLayout />,
     children: [
@@ -47,10 +45,15 @@ const router = createBrowserRouter([
       { path: 'manual', element: <ManualMain /> },
       { path: 'location', element: <LocationMain /> },
       { path: 'todo', element: <TodoMain /> },
+      { path: 'staff', element: <StaffMain /> },
     ],
   },
 ], { basename });
 
 export const RouteContainer = () => {
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 };

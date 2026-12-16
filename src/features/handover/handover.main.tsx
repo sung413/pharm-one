@@ -3,6 +3,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { HandoverRecord } from "@/components/handover/HandoverRecord"
+import { useAuth } from "@/features/auth/auth"
 import { useHandovers } from "@/features/handover/handovers"
 import { Button, Chip, List, ListItem, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
 
@@ -25,6 +26,7 @@ type HandoverCategory = {
 }
 
 export const HandoverMain = () => {
+  const { profile } = useAuth()
   const [open, setOpen] = useState(false)
   const [itemName, setItemName] = useState("")
   const [items, setItems] = useState<HandoverCategory[]>([])
@@ -56,7 +58,7 @@ export const HandoverMain = () => {
 
     addRecord({
       category: category.label,
-      author: "담당자",
+      author: profile?.name ?? "담당자",
       recordTime: formatRecordTime(new Date()),
       title: nextTitle,
       content: nextContent,

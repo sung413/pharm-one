@@ -5,6 +5,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { NOTICE_TYPES, NoticeRecord, type NoticeRecordUpdate, type NoticeType } from "@/components/notice/NoticeRecord"
+import { useAuth } from "@/features/auth/auth"
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const
 
@@ -39,6 +40,7 @@ const sortNotices = (items: NoticeEntry[]) =>
   [...items].sort((a, b) => noticeRank(a.noticeType) - noticeRank(b.noticeType))
 
 export const NoticeMain = () => {
+  const { profile } = useAuth()
   const [open, setOpen] = useState(false)
   const [noticeType, setNoticeType] = useState<NoticeType>("일반 공지")
   const [title, setTitle] = useState("")
@@ -58,7 +60,7 @@ export const NoticeMain = () => {
         {
           id: registeredAt,
           noticeType,
-          author: "담당자",
+          author: profile?.name ?? "담당자",
           recordTime: formatRecordTime(new Date(registeredAt)),
           registeredAt,
           title: nextTitle,

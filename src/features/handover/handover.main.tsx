@@ -164,8 +164,6 @@ export const HandoverMain = () => {
             />
           </Stack>
         </BottomModal>
-      </ComponentFrame>
-      <ComponentFrame>
         {records.length === 0 ? (
           <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
             등록된 인수인계가 없습니다

@@ -7,6 +7,8 @@ type DefaultButtonProps = {
   type?: "button" | "submit"
   disabled?: boolean
   fullWidth?: boolean
+  /** 기본(핑크 배경·흰 글자)과 반대로 흰 배경·핑크 글자로 표시합니다. */
+  inverted?: boolean
   "aria-label"?: string
 }
 
@@ -16,6 +18,7 @@ export const DefaultButton = ({
   type = "button",
   disabled,
   fullWidth,
+  inverted = false,
   "aria-label": ariaLabel,
 }: DefaultButtonProps) => {
   return (
@@ -27,6 +30,20 @@ export const DefaultButton = ({
       fullWidth={fullWidth}
       onClick={onClick}
       aria-label={ariaLabel}
+      sx={
+        inverted
+          ? {
+              bgcolor: "#fff",
+              color: "primary.main",
+              boxShadow: "none",
+              "&:hover": {
+                bgcolor: "primary.light",
+                color: "primary.dark",
+                boxShadow: "none",
+              },
+            }
+          : undefined
+      }
     >
       {children}
     </Button>

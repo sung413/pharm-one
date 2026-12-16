@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { Checkbox, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
 import { segmentSx } from "@/components/ui"
-import { usePageAction } from "@/components/Body"
+import { usePageCompose } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { MANUAL_CATEGORIES, ManualRecord, type ManualCategory, type ManualRecordUpdate } from "@/components/manual/ManualRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -92,11 +93,11 @@ export const ManualMain = () => {
     return categoryMatched && keywordMatched
   })
 
-  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
+  const compose = usePageCompose(<ComposeFab label="등록" onClick={() => setOpen(true)} />)
 
   return (
     <>
-      {pageAction}
+      {compose}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}

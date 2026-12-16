@@ -85,7 +85,7 @@ export const Header = () => {
               flexShrink: 0,
             }}
           >
-            {period === "morning" ? "오전 발주" : "오후 발주"}
+            {period === "morning" ? "오전 발주" : "오후 발주"} 시간대
           </Box>
         )}
         <IconButton

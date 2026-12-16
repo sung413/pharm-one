@@ -1,7 +1,8 @@
 import { useState } from "react"
-import { usePageAction } from "@/components/Body"
+import { usePageCompose } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { SOLDOUT_STATUSES, SoldoutRecord } from "@/components/soldout/SoldoutRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -90,11 +91,11 @@ export const SoldoutMain = () => {
       })
     : records
 
-  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
+  const compose = usePageCompose(<ComposeFab label="등록" onClick={() => setOpen(true)} />)
 
   return (
     <>
-      {pageAction}
+      {compose}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}

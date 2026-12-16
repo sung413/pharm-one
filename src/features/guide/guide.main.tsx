@@ -1,6 +1,7 @@
 import ChevronRightIcon from "@mui/icons-material/ChevronRight"
 import CampaignOutlinedIcon from "@mui/icons-material/CampaignOutlined"
 import ChecklistOutlinedIcon from "@mui/icons-material/ChecklistOutlined"
+import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlined"
 import MedicationOutlinedIcon from "@mui/icons-material/MedicationOutlined"
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined"
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined"
@@ -12,6 +13,7 @@ import { MORE_MENUS } from "@/features/guide/menus"
 
 const MENU_META: Record<(typeof MORE_MENUS)[number]["path"], { caption: string; Icon: ElementType }> = {
   "/notice": { caption: "약국에 공유할 소식을 확인해요", Icon: CampaignOutlinedIcon },
+  "/schedule": { caption: "달력으로 일정을 등록하고 공유해요", Icon: EventAvailableOutlinedIcon },
   "/manual": { caption: "조제와 운영 기준을 모아 두어요", Icon: MenuBookOutlinedIcon },
   "/location": { caption: "약 이름으로 위치를 찾아요", Icon: PlaceOutlinedIcon },
   "/soldout": { caption: "품절과 대체 안내를 확인해요", Icon: MedicationOutlinedIcon },

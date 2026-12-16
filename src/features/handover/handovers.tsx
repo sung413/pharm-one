@@ -21,11 +21,6 @@ type HandoversContextValue = {
 
 const HandoversContext = createContext<HandoversContextValue | null>(null)
 
-const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
-
-/** 오늘 0시 이전에 등록된 인수인계. 오늘 등록분은 제외한다. */
-export const registeredThroughYesterday = (registeredAt: number, now: Date) => registeredAt < startOfDay(now)
-
 export const HandoversProvider = ({ children }: { children: ReactNode }) => {
   const [records, setRecords] = useState<HandoverEntry[]>([])
 

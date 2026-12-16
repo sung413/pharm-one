@@ -2,9 +2,10 @@ import { useEffect, useState } from "react"
 import { Box, Chip, List, ListItem, Stack, Typography } from "@mui/material"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { useAuth } from "@/features/auth/auth"
-import { registeredThroughYesterday, useHandovers } from "@/features/handover/handovers"
+import { useHandovers } from "@/features/handover/handovers"
 import { orderArrival } from "@/features/order/arrival"
 import { useOrders, type PharmacyOrder } from "@/features/order/orders"
+import { useSchedules } from "@/features/schedule/schedules"
 
 type ArrivalGroup = {
   key: string
@@ -65,6 +66,7 @@ export const HomeMain = () => {
   const { profile } = useAuth()
   const { orders } = useOrders()
   const { records } = useHandovers()
+  const { forDate } = useSchedules()
   const [now, setNow] = useState(() => new Date())
 
   useEffect(() => {
@@ -73,7 +75,8 @@ export const HomeMain = () => {
   }, [])
 
   const groups = groupOrders(orders, now)
-  const handovers = records.filter((record) => registeredThroughYesterday(record.registeredAt, now))
+  const handovers = [...records].toSorted((a, b) => b.registeredAt - a.registeredAt)
+  const todaySchedules = forDate(now)
   const waitingCount = groups.reduce((sum, group) => sum + group.orders.length, 0)
 
   return (
@@ -136,7 +139,7 @@ export const HomeMain = () => {
         <Typography>인수인계</Typography>
         {handovers.length === 0 ? (
           <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
-            어제까지 등록된 인수인계가 없습니다
+            등록된 인수인계가 없습니다
           </Typography>
         ) : (
           <List disablePadding>
@@ -159,6 +162,38 @@ export const HomeMain = () => {
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
                     {record.recordTime}
+                  </Typography>
+                </Stack>
+              </ListItem>
+            ))}
+          </List>
+        )}
+      </ComponentFrame>
+      <ComponentFrame>
+        <Typography>오늘 일정</Typography>
+        {todaySchedules.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+            오늘 등록된 일정이 없습니다
+          </Typography>
+        ) : (
+          <List disablePadding>
+            {todaySchedules.map((record, index) => (
+              <ListItem
+                key={record.id}
+                disablePadding
+                divider={index < todaySchedules.length - 1}
+                sx={{ display: "block", py: 1.25 }}
+              >
+                <Stack spacing={0.35}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                    <Chip size="small" label={record.allDay ? "종일" : record.time || "시간 미정"} />
+                    <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 700 }}>
+                      {record.title}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="caption" color="text.secondary">
+                    {record.author}
+                    {record.content ? ` · ${record.content}` : ""}
                   </Typography>
                 </Stack>
               </ListItem>

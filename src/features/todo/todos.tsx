@@ -14,7 +14,7 @@ export type TodoTemplate = {
 
 type TodosContextValue = {
   templates: TodoTemplate[]
-  addTemplate: (template: Omit<TodoTemplate, "id">) => void
+  addTemplate: (template: Omit<TodoTemplate, "id">) => number
   updateTemplate: (next: TodoTemplate) => void
   deleteTemplate: (id: number) => void
   completeNext: (id: number) => void
@@ -33,7 +33,9 @@ export const TodosProvider = ({ children }: { children: ReactNode }) => {
   const [templates, setTemplates] = useState<TodoTemplate[]>([])
 
   const addTemplate = (template: Omit<TodoTemplate, "id">) => {
-    setTemplates((current) => [...current, { ...template, id: Date.now() }])
+    const id = Date.now()
+    setTemplates((current) => [...current, { ...template, id }])
+    return id
   }
 
   const updateTemplate = (next: TodoTemplate) => {

@@ -303,8 +303,10 @@ export const InviteScreen = ({ invite, onCancel }: { invite: InvitePayload; onCa
   const [pin, setPin] = useState("")
   const [error, setError] = useState("")
   const [pending, setPending] = useState(false)
+  const ownerInvite = invite.role === "owner"
 
   const submit = async (nextPin: string) => {
+    if (ownerInvite) return
     setPending(true)
     const result = await acceptInvite(invite, nextPin)
     if (result === "ok") return
@@ -314,21 +316,30 @@ export const InviteScreen = ({ invite, onCancel }: { invite: InvitePayload; onCa
   }
 
   return (
-    <AuthShell title="PIN으로 접속" caption={`약국코드 ${invite.code}`}>
+    <AuthShell
+      title="PIN으로 접속"
+      caption={ownerInvite ? "약국장 계정은 초대 링크로 접속할 수 없습니다." : `약국코드 ${invite.code}`}
+    >
       <Typography sx={{ fontWeight: 700, textAlign: "center" }}>{invite.name}</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
-        {invite.role === "owner" ? "약국장" : "직원"}
+        {ownerInvite ? "약국장" : "직원"}
       </Typography>
-      <PinKeypad
-        value={pin}
-        disabled={pending}
-        error={error}
-        onChange={(next) => {
-          setPin(next)
-          if (next.length < 4) setError("")
-        }}
-        onComplete={(next) => void submit(next)}
-      />
+      {ownerInvite ? (
+        <Typography variant="body2" color="error" role="alert" sx={{ textAlign: "center" }}>
+          약국장은 아이디·비밀번호로만 로그인할 수 있습니다.
+        </Typography>
+      ) : (
+        <PinKeypad
+          value={pin}
+          disabled={pending}
+          error={error}
+          onChange={(next) => {
+            setPin(next)
+            if (next.length < 4) setError("")
+          }}
+          onComplete={(next) => void submit(next)}
+        />
+      )}
       <Button type="button" color="inherit" onClick={onCancel} sx={{ color: "text.secondary" }}>
         취소
       </Button>

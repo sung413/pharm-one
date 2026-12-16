@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from "@mui/material/styles"
+import type { SystemStyleObject } from "@mui/system"
 
 export const segmentSx: SxProps<Theme> = {
   ml: 0,
@@ -23,4 +24,57 @@ export const segmentSx: SxProps<Theme> = {
       color: "primary.contrastText",
     },
   },
+}
+
+/** 카드/프레임 안 섹션 제목 */
+export const sectionTitleSx: SystemStyleObject<Theme> = {
+  fontSize: "1.05rem",
+  fontWeight: 800,
+  letterSpacing: "-0.035em",
+  lineHeight: 1.3,
+}
+
+/** 모달·시트 상단 제목 */
+export const modalTitleSx: SystemStyleObject<Theme> = {
+  fontSize: "1rem",
+  fontWeight: 800,
+  letterSpacing: "-0.03em",
+  lineHeight: 1.3,
+}
+
+/** 리스트 행 제목(약품명, 공지 제목 등) */
+export const recordTitleSx: SystemStyleObject<Theme> = {
+  fontSize: "0.975rem",
+  fontWeight: 700,
+  letterSpacing: "-0.028em",
+  lineHeight: 1.35,
+  overflowWrap: "anywhere",
+}
+
+/** 리스트 본문·설명 */
+export const recordBodySx: SystemStyleObject<Theme> = {
+  fontSize: "0.8125rem",
+  fontWeight: 500,
+  lineHeight: 1.6,
+  letterSpacing: "-0.01em",
+  color: "text.secondary",
+  overflowWrap: "anywhere",
+}
+
+/** 작성자·시각 메타 */
+export const recordMetaSx: SystemStyleObject<Theme> = {
+  fontSize: "0.6875rem",
+  fontWeight: 600,
+  letterSpacing: "0.01em",
+  lineHeight: 1.45,
+  color: "text.secondary",
+}
+
+/** 빈 목록 안내 */
+export const emptyStateSx: SystemStyleObject<Theme> = {
+  py: 2.5,
+  textAlign: "center",
+  fontWeight: 500,
+  letterSpacing: "-0.01em",
+  color: "text.secondary",
 }

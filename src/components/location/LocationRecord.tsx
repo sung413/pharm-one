@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Stack, TextField, Typography } from "@mui/material"
+import { recordTitleSx } from "@/components/ui"
 import { parseLocation } from "@/features/location/location.excel"
 
 type LocationRecordProps = {
@@ -68,7 +69,7 @@ export const LocationRecord = ({ name, location, onSave, onDelete }: LocationRec
         </Stack>
       ) : (
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 800, letterSpacing: "-0.03em" }}>
+          <Typography sx={[recordTitleSx, { flex: 1, minWidth: 0 }]}>
             {name}
           </Typography>
           <Typography
@@ -79,8 +80,10 @@ export const LocationRecord = ({ name, location, onSave, onDelete }: LocationRec
               borderRadius: "10px",
               bgcolor: "primary.light",
               color: "primary.dark",
+              fontSize: "0.8125rem",
               fontWeight: 800,
               letterSpacing: "-0.02em",
+              lineHeight: 1.2,
             }}
           >
             {location}

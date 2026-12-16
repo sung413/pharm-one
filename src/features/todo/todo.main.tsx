@@ -9,6 +9,8 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
+import { emptyStateSx, modalTitleSx, recordBodySx, recordTitleSx, sectionTitleSx } from "@/components/ui"
 import { useTodos, type TodoItem, type TodoTemplate } from "@/features/todo/todos"
 
 type Editor =
@@ -125,7 +127,7 @@ export const TodoMain = () => {
       actions={<DefaultButton onClick={saveEditor}>{editor?.mode === "create" ? "만들기" : "저장"}</DefaultButton>}
     >
       <Stack spacing={1.25}>
-        <Typography sx={{ fontWeight: 800 }}>{editor?.mode === "edit" ? "템플릿 편집" : "템플릿 만들기"}</Typography>
+        <Typography sx={modalTitleSx}>{editor?.mode === "edit" ? "템플릿 편집" : "템플릿 만들기"}</Typography>
         <TextField
           size="small"
           placeholder="이름 (예: 출근 체크)"
@@ -137,7 +139,7 @@ export const TodoMain = () => {
             setTitleError("")
           }}
         />
-        <Typography sx={{ fontWeight: 700 }}>할 일</Typography>
+        <Typography sx={sectionTitleSx}>할 일</Typography>
         {draftItems.map((item, index) => (
           <Stack key={item.id} direction="row" spacing={1} sx={{ alignItems: "center" }}>
             <Typography sx={{ width: 24, flexShrink: 0 }}>{index + 1}</Typography>
@@ -197,10 +199,10 @@ export const TodoMain = () => {
             <ArrowBackIcon />
           </IconButton>
           <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
-            <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+            <Typography sx={recordTitleSx}>
               {active.title || "TODO"}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={recordBodySx}>
               {active.items.length === 0 ? "할 일이 없습니다" : `${doneCount}/${active.items.length} 완료`}
             </Typography>
           </Stack>
@@ -211,7 +213,7 @@ export const TodoMain = () => {
 
         <ComponentFrame>
           {active.items.length === 0 ? (
-            <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+            <Typography variant="body2" sx={emptyStateSx}>
               할 일이 없습니다. 편집에서 추가해 주세요.
             </Typography>
           ) : (
@@ -225,14 +227,16 @@ export const TodoMain = () => {
                       <RadioButtonUncheckedOutlinedIcon sx={{ color: "text.disabled" }} />
                     )}
                     <Typography
-                      sx={{
-                        flex: 1,
-                        minWidth: 0,
-                        overflowWrap: "anywhere",
-                        textDecoration: item.done ? "line-through" : "none",
-                        color: item.done ? "text.disabled" : "text.primary",
-                        fontWeight: item.done ? 500 : 700,
-                      }}
+                      sx={[
+                        recordTitleSx,
+                        {
+                          flex: 1,
+                          minWidth: 0,
+                          fontWeight: item.done ? 500 : 700,
+                          textDecoration: item.done ? "line-through" : "none",
+                          color: item.done ? "text.disabled" : "text.primary",
+                        },
+                      ]}
                     >
                       {item.text}
                     </Typography>
@@ -258,13 +262,10 @@ export const TodoMain = () => {
     <>
       {compose}
       {editorSheet}
+      <PageHeading title="TODO" caption="반복되는 일을 템플릿으로 체크해요." />
       <ComponentFrame>
-        <Typography>TODO</Typography>
-        <Typography variant="body2" color="text.secondary">
-          템플릿을 눌러 바로 체크하고, 필요할 때만 편집하세요.
-        </Typography>
         {templates.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             아직 템플릿이 없습니다. 아래에서 만들어 보세요.
           </Typography>
         ) : (
@@ -290,10 +291,10 @@ export const TodoMain = () => {
                     sx={{ px: 0.5, py: 1.5, pr: 8, borderRadius: 2, alignItems: "flex-start" }}
                   >
                     <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
-                      <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+                      <Typography sx={recordTitleSx}>
                         {template.title || "이름 없음"}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+                      <Typography variant="body2" sx={recordBodySx}>
                         {total === 0 ? "할 일 없음" : `${doneCount}/${total} 완료`}
                         {preview ? ` · ${preview}` : ""}
                         {total > 1 ? " 외" : ""}

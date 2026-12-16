@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from "@mui/material"
+import { recordBodySx, recordMetaSx, recordTitleSx } from "@/components/ui"
 
 export type ScheduleRecordUpdate = {
   title: string
@@ -66,10 +67,10 @@ export const ScheduleRecord = ({
         <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
           {editing ? null : (
             <>
-              <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+              <Typography sx={recordTitleSx}>
                 {title}
               </Typography>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={recordMetaSx}>
                 {allDay ? "하루 종일" : time || "시간 미정"} · {author}
               </Typography>
             </>
@@ -124,7 +125,7 @@ export const ScheduleRecord = ({
           />
         </Stack>
       ) : content ? (
-        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+        <Typography variant="body2" sx={recordBodySx}>
           {content}
         </Typography>
       ) : null}

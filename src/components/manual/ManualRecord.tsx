@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Checkbox, Chip, FormControlLabel, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { recordBodySx, recordMetaSx, recordTitleSx } from "@/components/ui"
 
 export const MANUAL_CATEGORIES = [
   "핵심 주의사항",
@@ -106,7 +107,7 @@ export const ManualRecord = ({
           onChange={(event) => setDraftTitle(event.target.value)}
         />
       ) : (
-        <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>{title}</Typography>
+        <Typography sx={recordTitleSx}>{title}</Typography>
       )}
       {editing ? (
         <TextField
@@ -118,11 +119,11 @@ export const ManualRecord = ({
           onChange={(event) => setDraftContent(event.target.value)}
         />
       ) : (
-        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
+        <Typography variant="body2" sx={[recordBodySx, { whiteSpace: "pre-wrap" }]}>
           {content}
         </Typography>
       )}
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={recordMetaSx}>
         {author} · {recordTime}
       </Typography>
     </Stack>

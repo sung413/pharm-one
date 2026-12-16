@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Chip, Stack, TextField, Typography } from "@mui/material"
+import { recordBodySx, recordMetaSx, recordTitleSx } from "@/components/ui"
 
 export type HandoverRecordUpdate = {
   content: string
@@ -58,7 +59,7 @@ export const HandoverRecord = ({
           </Button>
         </Stack>
       </Stack>
-      <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>{title}</Typography>
+      <Typography sx={recordTitleSx}>{title}</Typography>
       {editing ? (
         <Stack spacing={1}>
           <TextField
@@ -78,11 +79,11 @@ export const HandoverRecord = ({
           />
         </Stack>
       ) : (
-        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
+        <Typography variant="body2" sx={[recordBodySx, { whiteSpace: "pre-wrap" }]}>
           {content}
         </Typography>
       )}
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={recordMetaSx}>
         {author} · {recordTime}
       </Typography>
     </Stack>

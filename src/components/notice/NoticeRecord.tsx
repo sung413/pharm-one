@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Chip, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { recordBodySx, recordMetaSx, recordTitleSx } from "@/components/ui"
 
 export const NOTICE_TYPES = ["일반 공지", "필독 공지"] as const
 
@@ -89,7 +90,7 @@ export const NoticeRecord = ({
           onChange={(event) => setDraftTitle(event.target.value)}
         />
       ) : (
-        <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>{title}</Typography>
+        <Typography sx={recordTitleSx}>{title}</Typography>
       )}
       {editing ? (
         <TextField
@@ -101,11 +102,11 @@ export const NoticeRecord = ({
           onChange={(event) => setDraftContent(event.target.value)}
         />
       ) : (
-        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
+        <Typography variant="body2" sx={[recordBodySx, { whiteSpace: "pre-wrap" }]}>
           {content}
         </Typography>
       )}
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={recordMetaSx}>
         {author} · {recordTime}
       </Typography>
     </Stack>

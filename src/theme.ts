@@ -41,24 +41,64 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
-    button: {
+    h4: {
+      fontSize: "1.625rem",
+      fontWeight: 800,
+      letterSpacing: "-0.045em",
+      lineHeight: 1.22,
+    },
+    h5: {
+      fontSize: "1.25rem",
+      fontWeight: 800,
+      letterSpacing: "-0.04em",
+      lineHeight: 1.28,
+    },
+    h6: {
+      fontSize: "1.0625rem",
+      fontWeight: 800,
+      letterSpacing: "-0.035em",
+      lineHeight: 1.32,
+    },
+    subtitle1: {
+      fontSize: "0.975rem",
       fontWeight: 700,
-      letterSpacing: "-0.02em",
+      letterSpacing: "-0.028em",
+      lineHeight: 1.35,
+    },
+    subtitle2: {
+      fontSize: "0.875rem",
+      fontWeight: 700,
+      letterSpacing: "-0.022em",
+      lineHeight: 1.4,
     },
     body1: {
       fontSize: "0.9375rem",
-      lineHeight: 1.5,
-      letterSpacing: "-0.02em",
+      fontWeight: 500,
+      lineHeight: 1.55,
+      letterSpacing: "-0.015em",
     },
     body2: {
       fontSize: "0.8125rem",
-      lineHeight: 1.5,
+      fontWeight: 500,
+      lineHeight: 1.6,
       letterSpacing: "-0.01em",
     },
     caption: {
-      fontSize: "0.75rem",
+      fontSize: "0.6875rem",
+      fontWeight: 600,
+      lineHeight: 1.45,
+      letterSpacing: "0.01em",
+    },
+    overline: {
+      fontSize: "0.6875rem",
+      fontWeight: 700,
+      letterSpacing: "0.04em",
       lineHeight: 1.4,
-      letterSpacing: "-0.01em",
+      textTransform: "none",
+    },
+    button: {
+      fontWeight: 700,
+      letterSpacing: "-0.02em",
     },
   },
   components: {

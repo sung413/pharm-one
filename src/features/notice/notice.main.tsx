@@ -5,6 +5,8 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
+import { emptyStateSx, modalTitleSx, recordMetaSx, recordTitleSx } from "@/components/ui"
 import { NOTICE_TYPES, NoticeRecord, type NoticeRecordUpdate, type NoticeType } from "@/components/notice/NoticeRecord"
 import { useAuth } from "@/features/auth/auth"
 
@@ -92,13 +94,14 @@ export const NoticeMain = () => {
   return (
     <>
       {compose}
+      <PageHeading title="공지사항" caption="약국 공지와 필독 안내를 남겨 두세요." />
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
         actions={<DefaultButton onClick={register}>등록</DefaultButton>}
       >
         <Stack spacing={1}>
-          <Typography>새 공지사항 등록</Typography>
+          <Typography sx={modalTitleSx}>새 공지사항 등록</Typography>
           <Select
             size="small"
             value={noticeType}
@@ -129,7 +132,7 @@ export const NoticeMain = () => {
 
       <ComponentFrame>
         {records.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             등록된 공지가 없습니다
           </Typography>
         ) : (
@@ -141,8 +144,8 @@ export const NoticeMain = () => {
                 divider={index < records.length - 1}
                 sx={{ display: "block" }}
               >
-                <ListItemButton onClick={() => setSelectedId(record.id)} sx={{ px: 0, py: 1, alignItems: "flex-start" }}>
-                  <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+                <ListItemButton onClick={() => setSelectedId(record.id)} sx={{ px: 0, py: 1.25, alignItems: "flex-start" }}>
+                  <Stack spacing={0.5} sx={{ minWidth: 0 }}>
                     <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", minWidth: 0 }}>
                       {isNewNotice(record.registeredAt) ? (
                         <Box
@@ -157,21 +160,19 @@ export const NoticeMain = () => {
                             borderRadius: "50%",
                             bgcolor: "primary.main",
                             color: "primary.contrastText",
-                            fontSize: 12,
-                            fontWeight: 700,
+                            fontSize: 11,
+                            fontWeight: 800,
+                            letterSpacing: "-0.02em",
                             lineHeight: 1,
                           }}
                         >
                           N
                         </Box>
                       ) : null}
-                      <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere", minWidth: 0 }}>{record.title}</Typography>
+                      <Typography sx={[recordTitleSx, { minWidth: 0 }]}>{record.title}</Typography>
                     </Stack>
-                    <Typography variant="body2" color="text.secondary">
-                      작성일 {record.recordTime}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      작성자 {record.author}
+                    <Typography variant="caption" sx={recordMetaSx}>
+                      {record.author} · {record.recordTime}
                     </Typography>
                   </Stack>
                 </ListItemButton>

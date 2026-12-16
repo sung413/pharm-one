@@ -1,5 +1,6 @@
 import CloseIcon from "@mui/icons-material/Close"
 import { IconButton, Stack, Typography } from "@mui/material"
+import { recordMetaSx, recordTitleSx } from "@/components/ui"
 
 type EasyOrderRecordProps = {
   recordTime: string;
@@ -12,8 +13,8 @@ export const EasyOrderRecord = ({ recordTime, who, summary, onDelete }: EasyOrde
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: "center", py: 1.25 }}>
       <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
-        <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{summary}</Typography>
-        <Typography variant="caption" color="text.secondary">
+        <Typography sx={recordTitleSx}>{summary}</Typography>
+        <Typography variant="caption" sx={recordMetaSx}>
           {recordTime} · {who}
         </Typography>
       </Stack>

@@ -6,7 +6,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
-import { segmentSx } from "@/components/ui"
+import { emptyStateSx, modalTitleSx, recordTitleSx, sectionTitleSx, segmentSx } from "@/components/ui"
 import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
 import { OrderRecord, type OrderPeriod } from "@/components/order/OrderRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -173,8 +173,8 @@ export const OrderMain = () => {
             <EditOutlinedIcon fontSize="small" />
           </Box>
           <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
-            <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>손글씨 메모</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography sx={recordTitleSx}>손글씨 메모</Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, lineHeight: 1.55 }}>
               {memoMessage || "사진을 올리면 약품명과 수량을 채워 줘요."}
             </Typography>
           </Stack>
@@ -242,7 +242,7 @@ export const OrderMain = () => {
     
       <ComponentFrame>
         <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-          <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>간편 발주</Typography>
+          <Typography sx={sectionTitleSx}>간편 발주</Typography>
           <Button variant="outlined" size="small" onClick={() => setHistoryOpen(true)} sx={{ minHeight: 36 }}>
             기록
           </Button>
@@ -253,7 +253,7 @@ export const OrderMain = () => {
           actions={<DefaultButton onClick={handleRecord}>기록</DefaultButton>}
         >
           <Stack spacing={1}>
-            <Typography>간편 발주 기록</Typography>
+            <Typography sx={modalTitleSx}>간편 발주 기록</Typography>
             <Chip label={formatKoreanTime(now)} sx={{ alignSelf: "flex-start" }} />
             <TextField
               size="small"
@@ -264,7 +264,7 @@ export const OrderMain = () => {
           </Stack>
         </BottomModal>
         {records.length === 0 ? (
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={emptyStateSx}>
             아직 남긴 발주 메모가 없습니다
           </Typography>
         ) : (
@@ -296,8 +296,8 @@ export const OrderMain = () => {
           actions={<DefaultButton onClick={handleRegisterOrder}>등록</DefaultButton>}
         >
           <Stack spacing={1}>
-            <Typography>직접 발주 등록</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography sx={modalTitleSx}>직접 발주 등록</Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, lineHeight: 1.55 }}>
               4일 경과 완료 내역 자동 정리
             </Typography>
             <TextField
@@ -354,7 +354,7 @@ export const OrderMain = () => {
       </Stack>
 
       {visibleOrders.length === 0 ? (
-        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+        <Typography variant="body2" sx={emptyStateSx}>
           등록된 발주가 없습니다
         </Typography>
       ) : null}

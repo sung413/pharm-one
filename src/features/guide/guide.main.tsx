@@ -9,6 +9,8 @@ import { Box, Stack, Typography } from "@mui/material"
 import type { ElementType } from "react"
 import { useNavigate } from "react-router"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { PageHeading } from "@/components/PageHeading"
+import { recordBodySx, recordTitleSx } from "@/components/ui"
 import { MORE_MENUS } from "@/features/guide/menus"
 
 const MENU_META: Record<(typeof MORE_MENUS)[number]["path"], { caption: string; Icon: ElementType }> = {
@@ -25,14 +27,7 @@ export const GuideMain = () => {
 
   return (
     <>
-      <Stack spacing={0.5} sx={{ px: 0.5, pt: 0.5 }}>
-        <Typography sx={{ fontSize: 24, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.25 }}>
-          더보기
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          약국 운영에 필요한 자료를 여기서 관리해요
-        </Typography>
-      </Stack>
+      <PageHeading title="더보기" caption="약국 운영에 필요한 자료를 여기서 관리해요." />
       <ComponentFrame>
         <Stack spacing={0.5}>
           {MORE_MENUS.map((link) => {
@@ -51,7 +46,7 @@ export const GuideMain = () => {
                   alignItems: "center",
                   gap: 1.5,
                   px: 0.5,
-                  py: 1.25,
+                  py: 1.35,
                   border: 0,
                   borderRadius: "14px",
                   bgcolor: "transparent",
@@ -77,8 +72,8 @@ export const GuideMain = () => {
                   <Icon fontSize="small" />
                 </Box>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>{link.label}</Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography sx={recordTitleSx}>{link.label}</Typography>
+                  <Typography variant="body2" sx={[recordBodySx, { mt: 0.15 }]}>
                     {meta.caption}
                   </Typography>
                 </Box>

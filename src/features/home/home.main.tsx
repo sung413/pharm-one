@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Box, Chip, List, ListItem, Stack, Typography } from "@mui/material"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { emptyStateSx, recordBodySx, recordMetaSx, recordTitleSx, sectionTitleSx } from "@/components/ui"
 import { useAuth } from "@/features/auth/auth"
 import { useHandovers } from "@/features/handover/handovers"
 import { orderArrival } from "@/features/order/arrival"
@@ -56,8 +57,19 @@ const Metric = ({ label, value }: { label: string; value: number }) => (
       border: "1px solid rgba(255,255,255,0.7)",
     }}
   >
-    <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#9B5B6A" }}>{label}</Typography>
-    <Typography sx={{ mt: 0.25, fontSize: 22, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.2, color: "#5A3340" }}>
+    <Typography sx={{ fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.02em", color: "#9B5B6A" }}>
+      {label}
+    </Typography>
+    <Typography
+      sx={{
+        mt: 0.35,
+        fontSize: "1.375rem",
+        fontWeight: 800,
+        letterSpacing: "-0.04em",
+        lineHeight: 1.15,
+        color: "#5A3340",
+      }}
+    >
       {value}
     </Typography>
   </Box>
@@ -95,8 +107,20 @@ export const HomeMain = () => {
           border: "1px solid rgba(255,255,255,0.55)",
         }}
       >
-        <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#9B5B6A" }}>{formatToday(now)}</Typography>
-        <Typography sx={{ mt: 0.75, fontSize: 24, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.3 }}>
+        <Typography
+          sx={{ fontSize: "0.8125rem", fontWeight: 700, letterSpacing: "-0.01em", color: "#9B5B6A" }}
+        >
+          {formatToday(now)}
+        </Typography>
+        <Typography
+          sx={{
+            mt: 0.75,
+            fontSize: "1.5rem",
+            fontWeight: 800,
+            letterSpacing: "-0.045em",
+            lineHeight: 1.28,
+          }}
+        >
           {greetingFor(now)}
           {profile ? `, ${profile.name}님` : ""}
         </Typography>
@@ -107,15 +131,15 @@ export const HomeMain = () => {
       </Box>
       {groups.length === 0 ? (
         <ComponentFrame>
-          <Typography>도착 예정</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+          <Typography sx={sectionTitleSx}>도착 예정</Typography>
+          <Typography variant="body2" sx={emptyStateSx}>
             도착 예정인 발주가 없습니다
           </Typography>
         </ComponentFrame>
       ) : (
         groups.map((group) => (
           <ComponentFrame key={group.key}>
-            <Typography>{group.title}</Typography>
+            <Typography sx={sectionTitleSx}>{group.title}</Typography>
             <List disablePadding>
               {group.orders.map((order, index) => (
                 <ListItem
@@ -126,11 +150,21 @@ export const HomeMain = () => {
                 >
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     {order.urgent ? <Chip size="small" color="error" label="긴급" /> : null}
-                    <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 700 }}>
+                    <Typography sx={[recordTitleSx, { flex: 1, minWidth: 0 }]}>
                       {order.name}
                     </Typography>
                     {order.quantity ? (
-                      <Typography sx={{ flexShrink: 0, fontWeight: 800, color: "primary.dark" }}>{order.quantity}</Typography>
+                      <Typography
+                        sx={{
+                          flexShrink: 0,
+                          fontSize: "0.9375rem",
+                          fontWeight: 800,
+                          letterSpacing: "-0.03em",
+                          color: "primary.dark",
+                        }}
+                      >
+                        {order.quantity}
+                      </Typography>
                     ) : null}
                   </Stack>
                 </ListItem>
@@ -140,9 +174,9 @@ export const HomeMain = () => {
         ))
       )}
       <ComponentFrame>
-        <Typography>인수인계</Typography>
+        <Typography sx={sectionTitleSx}>인수인계</Typography>
         {handovers.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             등록된 인수인계가 없습니다
           </Typography>
         ) : (
@@ -154,17 +188,17 @@ export const HomeMain = () => {
                 divider={index < handovers.length - 1}
                 sx={{ display: "block", py: 1.25 }}
               >
-                <Stack spacing={0.5}>
+                <Stack spacing={0.65}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     <Chip size="small" label={record.category} />
-                    <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 700 }}>
+                    <Typography sx={[recordTitleSx, { flex: 1, minWidth: 0 }]}>
                       {record.title}
                     </Typography>
                   </Stack>
-                  <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+                  <Typography variant="body2" sx={recordBodySx}>
                     {record.content}
                   </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={recordMetaSx}>
                     {record.recordTime}
                   </Typography>
                 </Stack>
@@ -174,9 +208,9 @@ export const HomeMain = () => {
         )}
       </ComponentFrame>
       <ComponentFrame>
-        <Typography>오늘 일정</Typography>
+        <Typography sx={sectionTitleSx}>오늘 일정</Typography>
         {todaySchedules.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             오늘 등록된 일정이 없습니다
           </Typography>
         ) : (
@@ -188,14 +222,14 @@ export const HomeMain = () => {
                 divider={index < todaySchedules.length - 1}
                 sx={{ display: "block", py: 1.25 }}
               >
-                <Stack spacing={0.35}>
+                <Stack spacing={0.45}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     <Chip size="small" label={record.allDay ? "종일" : record.time || "시간 미정"} />
-                    <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 700 }}>
+                    <Typography sx={[recordTitleSx, { flex: 1, minWidth: 0 }]}>
                       {record.title}
                     </Typography>
                   </Stack>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={recordMetaSx}>
                     {record.author}
                     {record.content ? ` · ${record.content}` : ""}
                   </Typography>

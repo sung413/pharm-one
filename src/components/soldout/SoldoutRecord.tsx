@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Chip, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { recordBodySx, recordMetaSx, recordTitleSx } from "@/components/ui"
 
 export const SOLDOUT_STATUSES = ["장기품절", "일시품절/재입고대기", "소량입고/제한출하"] as const
 
@@ -73,7 +74,7 @@ export const SoldoutRecord = ({
     <Stack spacing={1.25} sx={{ py: 1.25 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
         <Stack spacing={0.75} sx={{ minWidth: 0 }}>
-          <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+          <Typography sx={recordTitleSx}>
             {editing ? "품절 기록 수정" : drugName}
           </Typography>
           {editing ? null : <Chip size="small" label={status} sx={{ alignSelf: "flex-start" }} />}
@@ -139,13 +140,13 @@ export const SoldoutRecord = ({
             ))}
           </Stack>
           {notice ? (
-            <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+            <Typography variant="body2" sx={recordBodySx}>
               {notice}
             </Typography>
           ) : null}
         </>
       )}
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={recordMetaSx}>
         {author} · {recordTime}
       </Typography>
     </Stack>

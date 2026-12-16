@@ -3,6 +3,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
+import { emptyStateSx, modalTitleSx } from "@/components/ui"
 import { HandoverRecord } from "@/components/handover/HandoverRecord"
 import { useAuth } from "@/features/auth/auth"
 import { useHandovers } from "@/features/handover/handovers"
@@ -99,7 +100,7 @@ export const HandoverMain = () => {
         >
           <Stack spacing={1}>
             <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-              <Typography>인수인계 등록</Typography>
+              <Typography sx={modalTitleSx}>인수인계 등록</Typography>
               <Button onClick={() => setEditing((current) => !current)}>구분 항목 편집</Button>
             </Stack>
             {editing ? (
@@ -165,7 +166,7 @@ export const HandoverMain = () => {
           </Stack>
         </BottomModal>
         {records.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             등록된 인수인계가 없습니다
           </Typography>
         ) : (

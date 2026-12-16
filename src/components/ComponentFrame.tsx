@@ -16,11 +16,11 @@ export const ComponentFrame = ({ children }: ComponentFrameProps) => {
         borderColor: "divider",
         boxShadow: "0 8px 24px rgba(232, 145, 165, 0.08)",
         p: 2,
-        "& > .MuiTypography-body1:first-child": {
+        "& > .MuiTypography-body1:first-of-type": {
+          fontSize: "1.05rem",
           fontWeight: 800,
-          fontSize: "1.02rem",
-          letterSpacing: "-0.03em",
-          lineHeight: 1.35,
+          letterSpacing: "-0.035em",
+          lineHeight: 1.3,
         },
       }}
     >

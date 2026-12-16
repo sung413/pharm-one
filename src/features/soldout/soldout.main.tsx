@@ -4,6 +4,8 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
+import { emptyStateSx, modalTitleSx, sectionTitleSx } from "@/components/ui"
 import { SOLDOUT_STATUSES, SoldoutRecord } from "@/components/soldout/SoldoutRecord"
 import { useAuth } from "@/features/auth/auth"
 import { useSoldouts } from "@/features/soldout/soldouts"
@@ -96,6 +98,7 @@ export const SoldoutMain = () => {
   return (
     <>
       {compose}
+      <PageHeading title="품절 약" caption="품절·제한 출하 약품과 대체 안내를 모아 두세요." />
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
@@ -103,7 +106,7 @@ export const SoldoutMain = () => {
       >
         <Stack spacing={1}>
           <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-            <Typography>품절 약 현황 등록</Typography>
+            <Typography sx={modalTitleSx}>품절 약 현황 등록</Typography>
             <Button onClick={() => setAdding((current) => !current)}>도매상 추가</Button>
           </Stack>
           {adding ? (
@@ -183,7 +186,7 @@ export const SoldoutMain = () => {
       </BottomModal>
 
       <ComponentFrame>
-        <Typography>품절 목록 검색</Typography>
+        <Typography sx={sectionTitleSx}>품절 목록 검색</Typography>
         <TextField
           size="small"
           placeholder="품절약 또는 도매상"
@@ -194,11 +197,11 @@ export const SoldoutMain = () => {
 
       <ComponentFrame>
         {records.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             등록된 품절 약이 없습니다
           </Typography>
         ) : filteredRecords.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             검색된 품절 약이 없습니다
           </Typography>
         ) : (

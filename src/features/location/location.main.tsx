@@ -6,6 +6,8 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
+import { emptyStateSx, modalTitleSx, sectionTitleSx } from "@/components/ui"
 import { LocationRecord } from "@/components/location/LocationRecord"
 import { exportLocations, importLocations, parseLocation } from "@/features/location/location.excel"
 import { useLocations } from "@/features/location/locations"
@@ -104,13 +106,14 @@ export const LocationMain = () => {
     <>
       {pageAction}
       {compose}
+      <PageHeading title="약 위치" caption="약 이름으로 위치를 찾고 엑셀로 관리해요." />
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
         actions={<DefaultButton onClick={register}>등록</DefaultButton>}
       >
         <Stack spacing={1}>
-          <Typography>약 위치 등록</Typography>
+          <Typography sx={modalTitleSx}>약 위치 등록</Typography>
           <TextField
             size="small"
             placeholder="약 이름"
@@ -137,7 +140,7 @@ export const LocationMain = () => {
       </BottomModal>
 
       <ComponentFrame>
-        <Typography>약 이름 검색</Typography>
+        <Typography sx={sectionTitleSx}>약 이름 검색</Typography>
         <TextField
           size="small"
           placeholder="약 이름"
@@ -165,7 +168,7 @@ export const LocationMain = () => {
 
       <ComponentFrame>
         {visibleRecords.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             {emptyText}
           </Typography>
         ) : (

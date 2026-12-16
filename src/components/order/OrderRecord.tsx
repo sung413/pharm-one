@@ -1,5 +1,6 @@
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined"
 import { Button, Chip, IconButton, Stack, Typography } from "@mui/material"
+import { recordMetaSx, recordTitleSx } from "@/components/ui"
 
 export type OrderPeriod = "auto" | "morning" | "afternoon"
 export type OrderStatus = "waiting" | "done"
@@ -52,22 +53,31 @@ export const OrderRecord = ({
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
             {urgent ? <Chip size="small" color="error" label="긴급" /> : null}
             <Typography
-              sx={{
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
-                overflowWrap: "anywhere",
-                textDecoration: completed ? "line-through" : "none",
-              }}
+              sx={[
+                recordTitleSx,
+                {
+                  textDecoration: completed ? "line-through" : "none",
+                  color: completed ? "text.secondary" : "text.primary",
+                },
+              ]}
             >
               {name}
             </Typography>
           </Stack>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={recordMetaSx}>
             {PERIOD_LABEL[displayPeriod]} · {recordTime} · {who}
           </Typography>
         </Stack>
         {quantity ? (
-          <Typography sx={{ flexShrink: 0, fontWeight: 800, color: completed ? "text.disabled" : "primary.dark" }}>
+          <Typography
+            sx={{
+              flexShrink: 0,
+              fontSize: "0.975rem",
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: completed ? "text.disabled" : "primary.dark",
+            }}
+          >
             {quantity}
           </Typography>
         ) : null}

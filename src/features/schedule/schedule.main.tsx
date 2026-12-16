@@ -17,6 +17,8 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
+import { emptyStateSx, modalTitleSx, sectionTitleSx } from "@/components/ui"
 import { ScheduleRecord } from "@/components/schedule/ScheduleRecord"
 import { useAuth } from "@/features/auth/auth"
 import {
@@ -112,6 +114,7 @@ export const ScheduleMain = () => {
   return (
     <>
       {compose}
+      <PageHeading title="일정관리" caption="달력으로 일정을 등록하고 약국에 공유해요." />
       <BottomModal
         open={open}
         onClose={() => {
@@ -121,8 +124,8 @@ export const ScheduleMain = () => {
         actions={<DefaultButton onClick={register}>등록</DefaultButton>}
       >
         <Stack spacing={1.25}>
-          <Typography sx={{ fontWeight: 800 }}>일정 등록</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography sx={modalTitleSx}>일정 등록</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, lineHeight: 1.55 }}>
             {formatSelectedLabel(selectedKey)} · 등록하면 약국 전원에게 공유됩니다
           </Typography>
           <TextField
@@ -169,7 +172,7 @@ export const ScheduleMain = () => {
           <IconButton aria-label="이전 달" onClick={() => shiftMonth(-1)}>
             <ChevronLeftIcon />
           </IconButton>
-          <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>{formatMonthTitle(cursor)}</Typography>
+          <Typography sx={sectionTitleSx}>{formatMonthTitle(cursor)}</Typography>
           <IconButton aria-label="다음 달" onClick={() => shiftMonth(1)}>
             <ChevronRightIcon />
           </IconButton>
@@ -287,7 +290,7 @@ export const ScheduleMain = () => {
 
       <ComponentFrame>
         <Stack spacing={0.5}>
-          <Typography>{formatSelectedLabel(selectedKey)}</Typography>
+          <Typography sx={sectionTitleSx}>{formatSelectedLabel(selectedKey)}</Typography>
           {selectedHoliday ? (
             <Typography variant="body2" color="error.main" sx={{ fontWeight: 700 }}>
               공휴일 · {selectedHoliday}
@@ -295,7 +298,7 @@ export const ScheduleMain = () => {
           ) : null}
         </Stack>
         {selectedSchedules.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             이 날의 일정이 없습니다
           </Typography>
         ) : (

@@ -4,6 +4,7 @@ export type HandoverEntry = {
   id: number
   category: string
   author: string
+  date: string
   recordTime: string
   registeredAt: number
   title: string
@@ -12,25 +13,36 @@ export type HandoverEntry = {
 
 type HandoverInput = Omit<HandoverEntry, "id" | "registeredAt">
 
+type HandoverUpdate = {
+  content: string
+  date: string
+  recordTime: string
+}
+
 type HandoversContextValue = {
   records: HandoverEntry[]
   addRecord: (record: HandoverInput) => void
-  updateRecord: (id: number, content: string) => void
+  updateRecord: (id: number, next: HandoverUpdate) => void
   deleteRecord: (id: number) => void
 }
 
 const HandoversContext = createContext<HandoversContextValue | null>(null)
+
+const sortRecords = (items: HandoverEntry[]) =>
+  [...items].sort((a, b) => b.date.localeCompare(a.date) || b.registeredAt - a.registeredAt)
 
 export const HandoversProvider = ({ children }: { children: ReactNode }) => {
   const [records, setRecords] = useState<HandoverEntry[]>([])
 
   const addRecord = (record: HandoverInput) => {
     const registeredAt = Date.now()
-    setRecords((current) => [...current, { ...record, id: registeredAt, registeredAt }])
+    setRecords((current) => sortRecords([...current, { ...record, id: registeredAt, registeredAt }]))
   }
 
-  const updateRecord = (id: number, content: string) => {
-    setRecords((current) => current.map((record) => (record.id === id ? { ...record, content } : record)))
+  const updateRecord = (id: number, next: HandoverUpdate) => {
+    setRecords((current) =>
+      sortRecords(current.map((record) => (record.id === id ? { ...record, ...next } : record))),
+    )
   }
 
   const deleteRecord = (id: number) => {

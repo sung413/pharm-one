@@ -75,7 +75,9 @@ export const HomeMain = () => {
   }, [])
 
   const groups = groupOrders(orders, now)
-  const handovers = [...records].toSorted((a, b) => b.registeredAt - a.registeredAt)
+  const handovers = [...records].toSorted(
+    (a, b) => b.date.localeCompare(a.date) || b.registeredAt - a.registeredAt,
+  )
   const todaySchedules = forDate(now)
   const waitingCount = groups.reduce((sum, group) => sum + group.orders.length, 0)
 

@@ -71,7 +71,7 @@ export const SoldoutMain = () => {
       status,
       wholesalers: selectedWholesalers,
       notice: notice.trim(),
-      author: profile?.name ?? "담당자",
+      author: profile?.name?.trim() || "",
       recordTime: formatRecordTime(new Date()),
     })
     setDrugName("")

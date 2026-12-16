@@ -60,7 +60,7 @@ export const ManualMain = () => {
           id: Date.now(),
           category,
           pinned,
-          author: profile?.name ?? "담당자",
+          author: profile?.name?.trim() || "",
           recordTime: formatRecordTime(new Date()),
           title: nextTitle,
           content: nextContent,

@@ -9,6 +9,7 @@ import { PageHeading } from "@/components/PageHeading"
 import { segmentSx } from "@/components/ui"
 import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
 import { OrderRecord, type OrderPeriod } from "@/components/order/OrderRecord"
+import { useAuth } from "@/features/auth/auth"
 import { recognizeMemo } from "@/features/order/memo-ocr"
 import { useOrders, type PharmacyOrder } from "@/features/order/orders"
 
@@ -41,6 +42,7 @@ const formatKoreanTime = (date: Date) => {
 }
 
 export const OrderMain = () => {
+  const { profile } = useAuth()
   const cameraInputRef = useRef<HTMLInputElement>(null)
   const libraryInputRef = useRef<HTMLInputElement>(null)
   const [now, setNow] = useState(() => new Date())
@@ -58,6 +60,7 @@ export const OrderMain = () => {
   const [orderPeriod, setOrderPeriod] = useState<OrderPeriod>("auto")
   const [urgent, setUrgent] = useState(false)
   const { orders, registerOrder, deleteOrder, toggleOrderStatus } = useOrders()
+  const authorName = profile?.name?.trim() || ""
   const [orderFilter, setOrderFilter] = useState("all")
   const [statusFilter, setStatusFilter] = useState("all")
 
@@ -78,7 +81,7 @@ export const OrderMain = () => {
       {
         id: Date.now(),
         recordTime: formatKoreanTime(now),
-        who: "담당자",
+        who: authorName,
         summary: content,
       },
     ])
@@ -132,6 +135,7 @@ export const OrderMain = () => {
       quantity: quantity.trim(),
       period: orderPeriod,
       urgent,
+      who: authorName,
       recordTime: formatClockTime(now),
       registeredAt: now.getTime(),
     })

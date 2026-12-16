@@ -66,7 +66,7 @@ export const HandoverMain = () => {
 
     addRecord({
       category: category.label,
-      author: profile?.name ?? "담당자",
+      author: profile?.name?.trim() || "알 수 없음",
       date,
       recordTime: formatRecordTime(date),
       title: nextTitle,

@@ -61,7 +61,7 @@ export const NoticeMain = () => {
         {
           id: registeredAt,
           noticeType,
-          author: profile?.name ?? "담당자",
+          author: profile?.name?.trim() || "알 수 없음",
           recordTime: formatRecordTime(new Date(registeredAt)),
           registeredAt,
           title: nextTitle,

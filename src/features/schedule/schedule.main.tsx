@@ -98,7 +98,7 @@ export const ScheduleMain = () => {
       date: selectedKey,
       title: nextTitle,
       content: content.trim(),
-      author: profile?.name ?? "담당자",
+      author: profile?.name?.trim() || "알 수 없음",
       authorId: profile?.id ?? "",
       time: allDay ? "" : time,
       allDay,

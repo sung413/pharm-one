@@ -18,6 +18,7 @@ type RegisterOrderInput = {
   quantity: string
   period: OrderPeriod
   urgent: boolean
+  who: string
   recordTime: string
   registeredAt: number
 }
@@ -41,7 +42,6 @@ export const OrdersProvider = ({ children }: { children: ReactNode }) => {
         ...input,
         id: Date.now(),
         status: "waiting",
-        who: "담당자",
       },
     ])
   }

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Box } from "@mui/material";
 import { useSearchParams } from "react-router";
-import { Body } from "@/components/Body";
+import { Body, PageActionProvider } from "@/components/Body";
 import { Header } from "@/components/Header";
 import { MenuBar } from "@/components/MenuBar";
 import { QuickActions } from "@/components/QuickActions";
@@ -55,10 +55,12 @@ export const DefaultLayout = () => {
                       flexDirection: "column",
                     }}
                   >
-                    <Header />
-                    <Body />
-                    <QuickActions />
-                    <MenuBar />
+                    <PageActionProvider>
+                      <Header />
+                      <Body />
+                      <QuickActions />
+                      <MenuBar />
+                    </PageActionProvider>
                   </Box>
                   {showApp ? null : pendingInvite ? (
                     <InviteScreen

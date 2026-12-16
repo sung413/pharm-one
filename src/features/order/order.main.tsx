@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react"
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined"
 import PhotoCameraOutlinedIcon from "@mui/icons-material/PhotoCameraOutlined"
-import { Box, Checkbox, Chip, FormControlLabel, List, ListItem, Menu, MenuItem, Radio, RadioGroup, Select, Snackbar, Stack, TextField, Typography } from "@mui/material"
+import { Box, Button, Checkbox, Chip, FormControlLabel, List, ListItem, Menu, MenuItem, Radio, RadioGroup, Select, Snackbar, Stack, TextField, Typography } from "@mui/material"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
+import { segmentSx } from "@/components/ui"
 import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
 import { OrderRecord, type OrderPeriod } from "@/components/order/OrderRecord"
 import { recognizeMemo } from "@/features/order/memo-ocr"
@@ -15,20 +17,6 @@ type EasyOrderItem = {
   recordTime: string
   who: string
   summary: string
-}
-
-const orderFilterLabelSx = {
-  ml: 0,
-  width: "fit-content",
-  px: 1,
-  py: 0.25,
-  borderRadius: 1,
-  "& .MuiFormControlLabel-label": {
-    fontSize: "0.8125rem",
-  },
-  "&:has(.Mui-checked)": {
-    bgcolor: "action.selected",
-  },
 }
 
 const orderPeriodOf = (order: PharmacyOrder) => {
@@ -163,47 +151,41 @@ export const OrderMain = () => {
 
   return (
     <>
+      <PageHeading title="발주" caption="손글씨를 찍거나, 직접 약품을 등록해요." />
       <ComponentFrame>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "stretch" }}>
-          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-              <Box
-                sx={{
-                  width: 40,
-                  height: 40,
-                  flexShrink: 0,
-                  display: "grid",
-                  placeItems: "center",
-                  borderRadius: 2,
-                  bgcolor: "primary.light",
-                  color: "primary.main",
-                }}
-              >
-                <EditOutlinedIcon fontSize="small" />
-              </Box>
-              <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-                <Typography variant="body2" color="text.secondary">
-                  AI 메모 인식
-                </Typography>
-                <Typography sx={{ fontWeight: 700, fontSize: "1.125rem", lineHeight: 1.3 }}>
-                  손글씨 메모 등록
-                </Typography>
-              </Stack>
-            </Stack>
-            <Typography>
-              {memoMessage || "사진을 촬영하거나 가져오면 약품명과 수량을 자동으로 입력해요."}
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          <Box
+            sx={{
+              width: 40,
+              height: 40,
+              flexShrink: 0,
+              display: "grid",
+              placeItems: "center",
+              borderRadius: "12px",
+              bgcolor: "primary.light",
+              color: "primary.main",
+            }}
+          >
+            <EditOutlinedIcon fontSize="small" />
+          </Box>
+          <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
+            <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>손글씨 메모</Typography>
+            <Typography variant="body2" color="text.secondary">
+              {memoMessage || "사진을 올리면 약품명과 수량을 채워 줘요."}
             </Typography>
           </Stack>
-          <Box sx={{ display: "flex", flexShrink: 0, "& .MuiButton-root": { height: "100%", minWidth: 72, px: 0 } }}>
-            <DefaultButton
-              aria-label="메모 사진 선택"
-              onClick={(event) => {
-                if (reading) return
-                setSourceMenu(event.currentTarget)
-              }}
-            >
-              <PhotoCameraOutlinedIcon sx={{ fontSize: 40 }} />
-            </DefaultButton>
+        </Stack>
+        <DefaultButton
+          fullWidth
+          aria-label="메모 사진 선택"
+          onClick={(event) => {
+            if (reading) return
+            setSourceMenu(event.currentTarget)
+          }}
+        >
+          <PhotoCameraOutlinedIcon sx={{ fontSize: 18, mr: 0.75 }} />
+          사진으로 등록
+        </DefaultButton>
             <Menu
               anchorEl={sourceMenu}
               open={sourceMenu !== null}
@@ -228,8 +210,6 @@ export const OrderMain = () => {
                 사진 가져오기
               </MenuItem>
             </Menu>
-          </Box>
-        </Stack>
         <input
           ref={cameraInputRef}
           type="file"
@@ -256,9 +236,13 @@ export const OrderMain = () => {
         sx={{ "&.MuiSnackbar-root": { bottom: "80px" } }}
       />
     
-      <ComponentFrame >
-        <Typography variant="button">간편 발주 히스토리</Typography>
-        <DefaultButton onClick={() => setHistoryOpen(true)}>기록</DefaultButton>
+      <ComponentFrame>
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+          <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>간편 발주</Typography>
+          <Button variant="outlined" size="small" onClick={() => setHistoryOpen(true)} sx={{ minHeight: 36 }}>
+            기록
+          </Button>
+        </Stack>
         <BottomModal
           open={historyOpen}
           onClose={() => setHistoryOpen(false)}
@@ -275,6 +259,11 @@ export const OrderMain = () => {
             />
           </Stack>
         </BottomModal>
+        {records.length === 0 ? (
+          <Typography variant="body2" color="text.secondary">
+            아직 남긴 발주 메모가 없습니다
+          </Typography>
+        ) : (
         <List disablePadding>
           {records.map((record, index) => (
             <ListItem
@@ -292,10 +281,11 @@ export const OrderMain = () => {
             </ListItem>
           ))}
         </List>
+        )}
       </ComponentFrame>
 
       <ComponentFrame>
-        <DefaultButton onClick={() => setOrderOpen(true)}>직접 발주 등록</DefaultButton>
+        <DefaultButton fullWidth onClick={() => setOrderOpen(true)}>직접 발주 등록</DefaultButton>
         <BottomModal
           open={orderOpen}
           onClose={() => setOrderOpen(false)}
@@ -334,27 +324,28 @@ export const OrderMain = () => {
           </Stack>
         </BottomModal>
 
-        <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+        <Stack spacing={1}>
         <RadioGroup
           row
           name="order-period"
           value={orderFilter}
           onChange={(event) => setOrderFilter(event.target.value)}
+          sx={{ gap: 0.75 }}
         >
-          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="전체" sx={orderFilterLabelSx} />
-          <FormControlLabel value="morning" control={<Radio sx={{ display: "none" }} />} label="오전 발주" sx={orderFilterLabelSx} />
-          <FormControlLabel value="afternoon" control={<Radio sx={{ display: "none" }} />} label="오후 발주" sx={orderFilterLabelSx} />
+          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="전체" sx={segmentSx} />
+          <FormControlLabel value="morning" control={<Radio sx={{ display: "none" }} />} label="오전" sx={segmentSx} />
+          <FormControlLabel value="afternoon" control={<Radio sx={{ display: "none" }} />} label="오후" sx={segmentSx} />
         </RadioGroup>
         <RadioGroup
           row
           name="order-status"
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value)}
-          sx={{ gap: 1 }}
+          sx={{ gap: 0.75 }}
         >
-          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="모두" sx={orderFilterLabelSx} />
-          <FormControlLabel value="waiting" control={<Radio sx={{ display: "none" }} />} label="발주대기" sx={orderFilterLabelSx} />
-          <FormControlLabel value="done" control={<Radio sx={{ display: "none" }} />} label="완료" sx={orderFilterLabelSx} />
+          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="모두" sx={segmentSx} />
+          <FormControlLabel value="waiting" control={<Radio sx={{ display: "none" }} />} label="대기" sx={segmentSx} />
+          <FormControlLabel value="done" control={<Radio sx={{ display: "none" }} />} label="완료" sx={segmentSx} />
         </RadioGroup>
       </Stack>
 

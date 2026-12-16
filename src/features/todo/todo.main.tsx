@@ -293,7 +293,7 @@ export const TodoMain = () => {
                   >
                     <Stack spacing={1}>
                       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                        <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+                        <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 800, letterSpacing: "-0.03em" }}>
                           {template.title}
                         </Typography>
                         <Typography variant="body2" color="text.secondary" sx={{ flexShrink: 0 }}>
@@ -431,7 +431,7 @@ export const TodoMain = () => {
                   key={item.id}
                   disablePadding
                   divider={index < active.items.length - 1}
-                  sx={{ display: "block", py: 1, bgcolor: isNext ? "action.selected" : "transparent" }}
+                  sx={{ display: "block", py: 1.25, px: 1, borderRadius: "12px", bgcolor: isNext ? "primary.light" : "transparent" }}
                 >
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1 }}>
                     <Typography sx={{ width: 28, flexShrink: 0 }}>{index + 1}</Typography>

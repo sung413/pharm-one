@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, Stack, TextField, Typography } from "@mui/material"
+import { Button, Chip, Stack, TextField, Typography } from "@mui/material"
 
 type HandoverRecordProps = {
   category: string
@@ -38,16 +38,14 @@ export const HandoverRecord = ({
 
   return (
     <Stack spacing={1}>
-      <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-        <Typography>구분 항목 {category}</Typography>
-        <Stack direction="row" spacing={1}>
-          <Button onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
-          <Button onClick={onDelete}>삭제</Button>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+        <Chip size="small" label={category} />
+        <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+          <Button size="small" onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
+          <Button size="small" color="inherit" onClick={onDelete}>삭제</Button>
         </Stack>
       </Stack>
-      <Typography>작성자 {author}</Typography>
-      <Typography>작성일/시간 {recordTime}</Typography>
-      <Typography>제목 {title}</Typography>
+      <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>{title}</Typography>
       {editing ? (
         <TextField
           size="small"
@@ -57,8 +55,13 @@ export const HandoverRecord = ({
           onChange={(event) => setDraft(event.target.value)}
         />
       ) : (
-        <Typography>내용 {content}</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
+          {content}
+        </Typography>
       )}
+      <Typography variant="caption" color="text.secondary">
+        {author} · {recordTime}
+      </Typography>
     </Stack>
   )
 }

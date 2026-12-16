@@ -194,7 +194,7 @@ export const StaffMain = () => {
 
       <ComponentFrame>
         <Typography>약국코드</Typography>
-        <Typography sx={{ fontWeight: 700, letterSpacing: "0.18em", fontSize: "1.35rem" }}>{pharmacyCode}</Typography>
+        <Typography sx={{ fontWeight: 800, letterSpacing: "0.22em", fontSize: "1.6rem", color: "primary.main" }}>{pharmacyCode}</Typography>
         <Typography variant="body2" color="text.secondary">
           초대 링크에 이 코드와 계정 정보가 담깁니다
         </Typography>

@@ -2,7 +2,8 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    # Pages 주소는 하나다. 이 브랜치 배포는 공개 사이트를 시안으로 바꾼다.
+    branches: [main, design/ui-renewal]
   workflow_dispatch:
 
 permissions:

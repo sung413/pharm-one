@@ -6,6 +6,7 @@ type DefaultButtonProps = {
   onClick?: MouseEventHandler<HTMLButtonElement>
   type?: "button" | "submit"
   disabled?: boolean
+  fullWidth?: boolean
   "aria-label"?: string
 }
 
@@ -14,10 +15,19 @@ export const DefaultButton = ({
   onClick,
   type = "button",
   disabled,
+  fullWidth,
   "aria-label": ariaLabel,
 }: DefaultButtonProps) => {
   return (
-    <Button variant="contained" color="primary" type={type} disabled={disabled} onClick={onClick} aria-label={ariaLabel}>
+    <Button
+      variant="contained"
+      color="primary"
+      type={type}
+      disabled={disabled}
+      fullWidth={fullWidth}
+      onClick={onClick}
+      aria-label={ariaLabel}
+    >
       {children}
     </Button>
   )

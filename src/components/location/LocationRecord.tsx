@@ -68,13 +68,28 @@ export const LocationRecord = ({ name, location, onSave, onDelete }: LocationRec
         </Stack>
       ) : (
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{name}</Typography>
-          <Typography sx={{ fontWeight: 700 }}>{location}</Typography>
+          <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 800, letterSpacing: "-0.03em" }}>
+            {name}
+          </Typography>
+          <Typography
+            sx={{
+              flexShrink: 0,
+              px: 1.25,
+              py: 0.5,
+              borderRadius: "10px",
+              bgcolor: "primary.light",
+              color: "primary.dark",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            {location}
+          </Typography>
         </Stack>
       )}
-      <Stack direction="row" spacing={1}>
-        <Button onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
-        <Button onClick={onDelete}>삭제</Button>
+      <Stack direction="row" spacing={0.5}>
+        <Button size="small" onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
+        <Button size="small" color="inherit" onClick={onDelete}>삭제</Button>
       </Stack>
     </Stack>
   )

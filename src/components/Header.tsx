@@ -63,9 +63,15 @@ export const Header = () => {
           </Box>
         )}
         {pageTitle ? <Box sx={{ flex: 1 }} /> : null}
-        {pageTitle ? (
-          <Box ref={setPageAction} sx={{ display: "flex", alignItems: "center", flexShrink: 0 }} />
-        ) : (
+        <Box
+          ref={setPageAction}
+          sx={{
+            display: pageTitle ? "flex" : "none",
+            alignItems: "center",
+            flexShrink: 0,
+          }}
+        />
+        {pageTitle ? null : (
           <Box
             sx={{
               px: 1.25,

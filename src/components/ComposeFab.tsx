@@ -23,7 +23,12 @@ export const ComposeFab = ({ label, onClick }: ComposeFabProps) => {
         minHeight: 48,
         px: 2.25,
         borderRadius: 999,
-        boxShadow: "0 10px 24px rgba(244, 114, 182, 0.38)",
+        color: "primary.contrastText",
+        boxShadow: "0 12px 28px rgba(232, 145, 165, 0.35)",
+        "&:hover": {
+          bgcolor: "primary.dark",
+          color: "#fff",
+        },
         opacity: hidden ? 0 : 1,
         transform: hidden ? "translateY(12px)" : "none",
         pointerEvents: hidden ? "none" : "auto",

@@ -51,12 +51,13 @@ const Metric = ({ label, value }: { label: string; value: number }) => (
       minWidth: 0,
       px: 1.5,
       py: 1.25,
-      borderRadius: "14px",
-      bgcolor: "rgba(255,255,255,0.22)",
+      borderRadius: "16px",
+      bgcolor: "rgba(255,255,255,0.55)",
+      border: "1px solid rgba(255,255,255,0.7)",
     }}
   >
-    <Typography sx={{ fontSize: 12, fontWeight: 700, opacity: 0.92 }}>{label}</Typography>
-    <Typography sx={{ mt: 0.25, fontSize: 22, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.2 }}>
+    <Typography sx={{ fontSize: 12, fontWeight: 700, color: "#9B5B6A" }}>{label}</Typography>
+    <Typography sx={{ mt: 0.25, fontSize: 22, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.2, color: "#5A3340" }}>
       {value}
     </Typography>
   </Box>
@@ -85,15 +86,16 @@ export const HomeMain = () => {
     <>
       <Box
         sx={{
-          borderRadius: "22px",
+          borderRadius: "24px",
           px: 2.25,
           py: 2.5,
-          color: "#fff",
-          background: "linear-gradient(145deg, #F472B6 0%, #FB7185 58%, #F9A8D4 100%)",
-          boxShadow: "0 12px 28px rgba(244, 114, 182, 0.28)",
+          color: "#5A3340",
+          background: "linear-gradient(150deg, #FFD6DF 0%, #FFB7C5 48%, #FFC9D4 100%)",
+          boxShadow: "0 14px 32px rgba(232, 145, 165, 0.28)",
+          border: "1px solid rgba(255,255,255,0.55)",
         }}
       >
-        <Typography sx={{ fontSize: 13, fontWeight: 700, opacity: 0.92 }}>{formatToday(now)}</Typography>
+        <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#9B5B6A" }}>{formatToday(now)}</Typography>
         <Typography sx={{ mt: 0.75, fontSize: 24, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.3 }}>
           {greetingFor(now)}
           {profile ? `, ${profile.name}님` : ""}
@@ -128,7 +130,7 @@ export const HomeMain = () => {
                       {order.name}
                     </Typography>
                     {order.quantity ? (
-                      <Typography sx={{ flexShrink: 0, fontWeight: 800, color: "primary.main" }}>{order.quantity}</Typography>
+                      <Typography sx={{ flexShrink: 0, fontWeight: 800, color: "primary.dark" }}>{order.quantity}</Typography>
                     ) : null}
                   </Stack>
                 </ListItem>

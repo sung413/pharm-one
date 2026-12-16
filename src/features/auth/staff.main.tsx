@@ -194,7 +194,7 @@ export const StaffMain = () => {
 
       <ComponentFrame>
         <Typography>약국코드</Typography>
-        <Typography sx={{ fontWeight: 800, letterSpacing: "0.22em", fontSize: "1.6rem", color: "primary.main" }}>{pharmacyCode}</Typography>
+        <Typography sx={{ fontWeight: 800, letterSpacing: "0.22em", fontSize: "1.6rem", color: "primary.dark" }}>{pharmacyCode}</Typography>
         <Typography variant="body2" color="text.secondary">
           직원 초대 링크에 이 코드와 직원 계정 정보가 담깁니다. 약국장은 링크로 공유할 수 없습니다.
         </Typography>

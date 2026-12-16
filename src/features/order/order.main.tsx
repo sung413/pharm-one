@@ -163,7 +163,7 @@ export const OrderMain = () => {
               placeItems: "center",
               borderRadius: "12px",
               bgcolor: "primary.light",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             <EditOutlinedIcon fontSize="small" />

@@ -189,7 +189,7 @@ export const ScheduleMain = () => {
                 textAlign: "center",
                 fontSize: 12,
                 fontWeight: 800,
-                color: index === 0 ? "error.main" : index === 6 ? "#2563EB" : "text.secondary",
+                color: index === 0 ? "error.main" : index === 6 ? "#7A9EC8" : "text.secondary",
                 py: 0.5,
               }}
             >
@@ -205,7 +205,7 @@ export const ScheduleMain = () => {
             const count = counts.get(key) ?? 0
             const sunday = isSunday(date)
             const saturday = isSaturday(date)
-            const accent = holiday || sunday ? "error.main" : saturday ? "#2563EB" : "text.primary"
+            const accent = holiday || sunday ? "error.main" : saturday ? "#7A9EC8" : "text.primary"
 
             return (
               <Box
@@ -276,10 +276,10 @@ export const ScheduleMain = () => {
           <Typography variant="caption" color="error.main" sx={{ fontWeight: 700 }}>
             일요일·공휴일
           </Typography>
-          <Typography variant="caption" sx={{ fontWeight: 700, color: "#2563EB" }}>
+          <Typography variant="caption" sx={{ fontWeight: 700, color: "#7A9EC8" }}>
             토요일
           </Typography>
-          <Typography variant="caption" color="primary.main" sx={{ fontWeight: 700 }}>
+          <Typography variant="caption" color="primary.dark" sx={{ fontWeight: 700 }}>
             ● 등록 일정
           </Typography>
         </Stack>

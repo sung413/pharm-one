@@ -71,7 +71,7 @@ export const GuideMain = () => {
                     placeItems: "center",
                     borderRadius: "12px",
                     bgcolor: "primary.light",
-                    color: "primary.main",
+                    color: "primary.dark",
                   }}
                 >
                   <Icon fontSize="small" />
@@ -82,7 +82,7 @@ export const GuideMain = () => {
                     {meta.caption}
                   </Typography>
                 </Box>
-                <ChevronRightIcon sx={{ color: "#B0B8C1" }} />
+                <ChevronRightIcon sx={{ color: "#C4B4B8" }} />
               </Box>
             )
           })}

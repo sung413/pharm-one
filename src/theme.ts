@@ -1,22 +1,25 @@
 import { createTheme } from "@mui/material/styles";
 
-const main = "#F472B6";
-const ink = "#191F28";
+const main = "#FFB7C5";
+const dark = "#E891A5";
+const light = "#FFF3F6";
+const ink = "#3A2E33";
 const paper = "#FFFFFF";
-const canvas = "#F4F5F7";
-const line = "#EEF0F3";
-const mute = "#6B7684";
+const canvas = "#FBF6F7";
+const line = "#F0E6E9";
+const mute = "#8B7A80";
+const blush = "rgba(255, 183, 197, 0.28)";
 
 export const theme = createTheme({
   palette: {
     primary: {
       main,
-      dark: "#DB2777",
-      light: "#FFF0F6",
-      contrastText: "#FFFFFF",
+      dark,
+      light,
+      contrastText: "#5A3340",
     },
     error: {
-      main: "#E11D48",
+      main: "#E25B6E",
     },
     background: {
       default: canvas,
@@ -29,12 +32,12 @@ export const theme = createTheme({
     divider: line,
     action: {
       active: mute,
-      hover: "rgba(25, 31, 40, 0.04)",
-      selected: "rgba(244, 114, 182, 0.14)",
+      hover: "rgba(255, 183, 197, 0.12)",
+      selected: blush,
     },
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 14,
   },
   typography: {
     fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
@@ -66,7 +69,7 @@ export const theme = createTheme({
           color: ink,
           fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
           "@media (min-width: 520px)": {
-            backgroundColor: "#E6E9ED",
+            backgroundColor: "#F0E4E8",
           },
         },
       },
@@ -79,10 +82,11 @@ export const theme = createTheme({
         root: {
           textTransform: "none",
           fontWeight: 700,
-          borderRadius: 12,
+          borderRadius: 14,
           letterSpacing: "-0.02em",
           "&.MuiButton-containedPrimary:hover": {
-            backgroundColor: "#E85AA3",
+            backgroundColor: dark,
+            color: "#FFFFFF",
           },
         },
         contained: {
@@ -94,12 +98,18 @@ export const theme = createTheme({
           minHeight: 44,
           borderColor: line,
           backgroundColor: paper,
+          color: ink,
+          "&:hover": {
+            borderColor: main,
+            backgroundColor: light,
+          },
         },
         text: {
           fontWeight: 700,
           minWidth: 0,
           padding: "6px 8px",
-          borderRadius: 8,
+          borderRadius: 10,
+          color: dark,
         },
       },
     },
@@ -107,6 +117,10 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           color: mute,
+          "&:hover": {
+            backgroundColor: blush,
+            color: dark,
+          },
         },
       },
     },
@@ -119,15 +133,15 @@ export const theme = createTheme({
         },
         filled: ({ ownerState }) =>
           ownerState.color === "default"
-            ? { backgroundColor: "#FFF0F6", color: "#DB2777" }
+            ? { backgroundColor: light, color: dark }
             : {},
         outlined: ({ ownerState }) =>
           ownerState.color === "default"
             ? { borderColor: line, color: mute, backgroundColor: paper }
             : {},
         colorError: {
-          backgroundColor: "#FFF1F2",
-          color: "#E11D48",
+          backgroundColor: "#FFE8EC",
+          color: "#D45063",
         },
       },
     },
@@ -144,11 +158,11 @@ export const theme = createTheme({
     MuiBottomNavigationAction: {
       styleOverrides: {
         root: {
-          color: "#B0B8C1",
+          color: "#C4B4B8",
           minWidth: 0,
           paddingTop: 8,
           "&.Mui-selected": {
-            color: main,
+            color: dark,
           },
         },
         label: {
@@ -165,16 +179,16 @@ export const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          backgroundColor: paper,
-          borderRadius: 12,
+          backgroundColor: "#FFFCFD",
+          borderRadius: 14,
           "& .MuiOutlinedInput-notchedOutline": {
             borderColor: line,
           },
           "&:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#D1D6DB",
+            borderColor: "#E5D0D5",
           },
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-            borderColor: main,
+            borderColor: dark,
             borderWidth: 1.5,
           },
         },
@@ -199,9 +213,9 @@ export const theme = createTheme({
     MuiMenu: {
       styleOverrides: {
         paper: {
-          borderRadius: 16,
+          borderRadius: 18,
           border: `1px solid ${line}`,
-          boxShadow: "0 12px 40px rgba(25, 31, 40, 0.12)",
+          boxShadow: "0 14px 36px rgba(90, 51, 64, 0.12)",
         },
       },
     },
@@ -213,7 +227,13 @@ export const theme = createTheme({
           minHeight: 44,
           marginLeft: 6,
           marginRight: 6,
-          borderRadius: 10,
+          borderRadius: 12,
+          "&.Mui-selected": {
+            backgroundColor: blush,
+          },
+          "&.Mui-selected:hover": {
+            backgroundColor: "rgba(255, 183, 197, 0.36)",
+          },
         },
       },
     },
@@ -236,7 +256,12 @@ export const theme = createTheme({
     MuiFab: {
       styleOverrides: {
         primary: {
-          boxShadow: "0 10px 24px rgba(244, 114, 182, 0.38)",
+          color: "#5A3340",
+          boxShadow: "0 12px 28px rgba(255, 183, 197, 0.55)",
+          "&:hover": {
+            backgroundColor: dark,
+            color: "#FFFFFF",
+          },
         },
       },
     },
@@ -244,7 +269,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: ink,
-          borderRadius: 14,
+          borderRadius: 16,
           fontWeight: 600,
         },
       },

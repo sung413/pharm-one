@@ -11,8 +11,10 @@ export const ComponentFrame = ({ children }: ComponentFrameProps) => {
       spacing={1.5}
       sx={{
         backgroundColor: "background.paper",
-        borderRadius: "20px",
-        boxShadow: "0 1px 2px rgba(25, 31, 40, 0.04)",
+        borderRadius: "22px",
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: "0 8px 24px rgba(232, 145, 165, 0.08)",
         p: 2,
         "& > .MuiTypography-body1:first-child": {
           fontWeight: 800,

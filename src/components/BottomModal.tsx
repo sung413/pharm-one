@@ -32,7 +32,7 @@ export const BottomModal = ({ open, onClose, children, actions }: BottomModalPro
       }}
     >
       <Stack sx={{ alignItems: "center", pt: 1.25, pb: 0.5, flexShrink: 0 }}>
-        <Box sx={{ width: 36, height: 4, borderRadius: 999, bgcolor: "#E5E8EB" }} />
+        <Box sx={{ width: 36, height: 4, borderRadius: 999, bgcolor: "#EAD6DB" }} />
       </Stack>
       <Stack
         sx={{

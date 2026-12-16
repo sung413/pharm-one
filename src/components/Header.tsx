@@ -38,10 +38,11 @@ export const Header = () => {
       elevation={0}
       color="inherit"
       sx={{
-        bgcolor: "background.paper",
+        bgcolor: "rgba(255,252,253,0.96)",
         color: "text.primary",
         borderBottom: 1,
         borderColor: "divider",
+        backdropFilter: "blur(8px)",
       }}
     >
       <Toolbar disableGutters sx={{ minHeight: 56, px: 1.5, gap: 0.5 }}>
@@ -53,7 +54,7 @@ export const Header = () => {
               약
             </Avatar>
             <Box sx={{ minWidth: 0 }}>
-              <Typography sx={{ fontSize: 11, fontWeight: 800, color: "primary.main", lineHeight: 1.2, letterSpacing: "0.04em" }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 800, color: "primary.dark", lineHeight: 1.2, letterSpacing: "0.04em" }}>
                 우리약국
               </Typography>
               <Typography noWrap sx={{ fontWeight: 800, fontSize: "1rem", letterSpacing: "-0.03em", lineHeight: 1.25 }}>
@@ -77,8 +78,8 @@ export const Header = () => {
               px: 1.25,
               py: 0.5,
               borderRadius: 999,
-              bgcolor: period === "morning" ? "#FFF6E5" : "#F3F0FF",
-              color: period === "morning" ? "#B86E00" : "#5B4B8A",
+              bgcolor: period === "morning" ? "#FFF1F4" : "#FFE4EB",
+              color: period === "morning" ? "#C4788C" : "#9B5B6A",
               fontSize: 12,
               fontWeight: 800,
               letterSpacing: "-0.02em",

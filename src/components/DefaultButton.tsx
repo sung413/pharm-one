@@ -33,12 +33,12 @@ export const DefaultButton = ({
       sx={
         inverted
           ? {
-              bgcolor: "#fff",
-              color: "primary.main",
+              bgcolor: "primary.light",
+              color: "primary.dark",
               boxShadow: "none",
               "&:hover": {
-                bgcolor: "primary.light",
-                color: "primary.dark",
+                bgcolor: "primary.main",
+                color: "primary.contrastText",
                 boxShadow: "none",
               },
             }

@@ -67,7 +67,7 @@ export const OrderRecord = ({
           </Typography>
         </Stack>
         {quantity ? (
-          <Typography sx={{ flexShrink: 0, fontWeight: 800, color: completed ? "text.disabled" : "primary.main" }}>
+          <Typography sx={{ flexShrink: 0, fontWeight: 800, color: completed ? "text.disabled" : "primary.dark" }}>
             {quantity}
           </Typography>
         ) : null}

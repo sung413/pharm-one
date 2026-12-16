@@ -11,8 +11,8 @@ const FAB_GAP = 16
 
 const sheetPaperSx = {
   width: "100%",
-  borderTopLeftRadius: 20,
-  borderTopRightRadius: 20,
+  borderTopLeftRadius: 28,
+  borderTopRightRadius: 28,
   overflow: "hidden",
 }
 
@@ -24,7 +24,7 @@ const SheetHandle = () => (
       width: 36,
       height: 4,
       borderRadius: 999,
-      bgcolor: "divider",
+      bgcolor: "#EAD6DB",
       alignSelf: "center",
       flexShrink: 0,
     }}
@@ -170,10 +170,15 @@ export const QuickActions = () => {
           right: 16,
           bottom: `calc(${MENU_HEIGHT + FAB_GAP}px + env(safe-area-inset-bottom))`,
           zIndex: 2,
+          color: "primary.contrastText",
           opacity: hidden ? 0 : 1,
           transform: hidden ? "translateY(12px)" : "none",
           pointerEvents: hidden ? "none" : "auto",
           transition: "opacity 160ms ease, transform 160ms ease",
+          "&:hover": {
+            bgcolor: "primary.dark",
+            color: "#fff",
+          },
         }}
       >
         <SearchIcon />

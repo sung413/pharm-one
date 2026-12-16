@@ -13,13 +13,26 @@ const resultMessage = (result: "ok" | "mismatch" | "locked", mismatch: string) =
 
 const AuthShell = ({ title, caption, children }: { title: string; caption: string; children: ReactNode }) => {
   return (
-    <Box sx={{ flex: 1, minHeight: 0, overflow: "auto", px: 3, pt: 6, pb: 4, bgcolor: "background.paper" }}>
-      <Stack spacing={3} sx={{ width: "100%", maxWidth: 400, mx: "auto" }}>
+    <Box sx={{ flex: 1, minHeight: 0, overflow: "auto", px: 3, pt: 6, pb: 4, bgcolor: "background.default" }}>
+      <Stack
+        spacing={3}
+        sx={{
+          width: "100%",
+          maxWidth: 400,
+          mx: "auto",
+          bgcolor: "background.paper",
+          borderRadius: "28px",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "0 12px 32px rgba(232, 145, 165, 0.12)",
+          p: 3,
+        }}
+      >
         <Stack spacing={1.25}>
           <Avatar alt="우리약국" src={appIcon} variant="rounded" sx={{ width: 56, height: 56, borderRadius: "16px" }}>
             약
           </Avatar>
-          <Typography sx={{ fontSize: 13, fontWeight: 800, color: "primary.main", letterSpacing: "-0.02em" }}>
+          <Typography sx={{ fontSize: 13, fontWeight: 800, color: "primary.dark", letterSpacing: "-0.02em" }}>
             우리약국
           </Typography>
           <Typography sx={{ fontSize: 26, fontWeight: 800, letterSpacing: "-0.045em", lineHeight: 1.25 }}>{title}</Typography>

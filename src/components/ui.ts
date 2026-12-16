@@ -20,7 +20,7 @@ export const segmentSx: SxProps<Theme> = {
     bgcolor: "primary.main",
     borderColor: "primary.main",
     "& .MuiFormControlLabel-label": {
-      color: "#fff",
+      color: "primary.contrastText",
     },
   },
 }

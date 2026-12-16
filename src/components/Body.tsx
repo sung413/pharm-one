@@ -36,25 +36,26 @@ export const Body = () => {
         backgroundColor: "background.default",
       }}
     >
-      {pageTitle ? (
-        <Box
-          sx={{
-            position: "sticky",
-            top: 0,
-            zIndex: 1,
-            mx: -2,
-            mt: -2,
-            px: 1,
-            py: 0.5,
-            bgcolor: "background.default",
-          }}
-        >
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+      <Box
+        sx={{
+          display: pageTitle ? "block" : "none",
+          position: "sticky",
+          top: 0,
+          zIndex: 1,
+          mx: -2,
+          mt: -2,
+          px: 1,
+          py: 0.5,
+          bgcolor: "background.default",
+        }}
+      >
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+          {pageTitle ? (
             <BackBar label={pageTitle} to={pathname === "/staff" ? -1 : "/guide"} />
-            <Box ref={setPageActionSlot} sx={{ display: "flex", alignItems: "center", flexShrink: 0 }} />
-          </Stack>
-        </Box>
-      ) : null}
+          ) : null}
+          <Box ref={setPageActionSlot} sx={{ display: "flex", alignItems: "center", flexShrink: 0 }} />
+        </Stack>
+      </Box>
       <Outlet />
     </Stack>
     </PageActionSlotContext.Provider>

@@ -194,9 +194,9 @@ export const StaffMain = () => {
 
       <ComponentFrame>
         <Typography>약국코드</Typography>
-        <Typography sx={{ fontWeight: 700, letterSpacing: "0.18em", fontSize: "1.35rem" }}>{pharmacyCode}</Typography>
+        <Typography sx={{ fontWeight: 800, letterSpacing: "0.22em", fontSize: "1.6rem", color: "primary.main" }}>{pharmacyCode}</Typography>
         <Typography variant="body2" color="text.secondary">
-          초대 링크에 이 코드와 계정 정보가 담깁니다
+          직원 초대 링크에 이 코드와 직원 계정 정보가 담깁니다. 약국장은 링크로 공유할 수 없습니다.
         </Typography>
         <DefaultButton onClick={() => void copy(pharmacyCode, "약국코드를 복사했습니다")}>코드 복사</DefaultButton>
         {notice && editor === null ? (
@@ -210,21 +210,9 @@ export const StaffMain = () => {
         <Typography>약국장</Typography>
         {owner ? (
           <List disablePadding>
-            <ListItem
-              disablePadding
-              secondaryAction={
-                <Button
-                  onClick={() => {
-                    const link = inviteLink(owner.id)
-                    if (link) void copy(link, "초대 링크를 복사했습니다")
-                  }}
-                >
-                  링크
-                </Button>
-              }
-            >
-              <ListItemButton onClick={() => openEdit(owner.id, owner.name)} sx={{ px: 1, pr: 8 }}>
-                <ListItemText primary={owner.name} secondary="이름과 PIN을 수정합니다" />
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => openEdit(owner.id, owner.name)} sx={{ px: 1 }}>
+                <ListItemText primary={owner.name} secondary="이름과 PIN을 수정합니다. 초대 링크는 만들 수 없습니다." />
               </ListItemButton>
             </ListItem>
           </List>

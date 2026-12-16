@@ -1,9 +1,10 @@
 import { useRef, useState } from "react"
 import MoreVertIcon from "@mui/icons-material/MoreVert"
 import { Box, IconButton, List, ListItem, Menu, MenuItem, Stack, TextField, Typography } from "@mui/material"
-import { usePageAction } from "@/components/Body"
+import { usePageAction, usePageCompose } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { LocationRecord } from "@/components/location/LocationRecord"
 import { exportLocations, importLocations, parseLocation } from "@/features/location/location.excel"
@@ -62,8 +63,7 @@ export const LocationMain = () => {
   const emptyText = records.length === 0 ? "등록된 약 위치가 없습니다" : "검색된 약 위치가 없습니다"
 
   const pageAction = usePageAction(
-    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-      <DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>
+    <>
       <IconButton aria-label="엑셀 메뉴" onClick={(event) => setExcelMenu(event.currentTarget)}>
         <MoreVertIcon />
       </IconButton>
@@ -96,12 +96,14 @@ export const LocationMain = () => {
           엑셀 내보내기
         </MenuItem>
       </Menu>
-    </Stack>,
+    </>,
   )
+  const compose = usePageCompose(<ComposeFab label="등록" onClick={() => setOpen(true)} />)
 
   return (
     <>
       {pageAction}
+      {compose}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}

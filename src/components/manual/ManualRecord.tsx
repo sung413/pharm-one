@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, Checkbox, FormControlLabel, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { Button, Checkbox, Chip, FormControlLabel, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
 
 export const MANUAL_CATEGORIES = [
   "핵심 주의사항",
@@ -68,15 +68,17 @@ export const ManualRecord = ({
   }
 
   return (
-    <Stack spacing={1}>
-      <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-        <Typography>작성자 {author}</Typography>
-        <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
-          <Button onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
-          <Button onClick={onDelete}>삭제</Button>
+    <Stack spacing={1.25}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+        <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", minWidth: 0 }}>
+          <Chip size="small" label={editing ? draftCategory : category} />
+          {(editing ? draftPinned : pinned) ? <Chip size="small" color="primary" label="고정" /> : null}
+        </Stack>
+        <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+          <Button size="small" onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
+          <Button size="small" color="inherit" onClick={onDelete}>삭제</Button>
         </Stack>
       </Stack>
-      <Typography>작성일/시간 {recordTime}</Typography>
       {editing ? (
         <Select
           size="small"
@@ -89,16 +91,12 @@ export const ManualRecord = ({
             </MenuItem>
           ))}
         </Select>
-      ) : (
-        <Typography>매뉴얼 항목 {category}</Typography>
-      )}
+      ) : null}
       {editing ? (
         <FormControlLabel
           control={<Checkbox checked={draftPinned} onChange={(event) => setDraftPinned(event.target.checked)} />}
           label="상단 고정"
         />
-      ) : pinned ? (
-        <Typography>상단 고정</Typography>
       ) : null}
       {editing ? (
         <TextField
@@ -108,7 +106,7 @@ export const ManualRecord = ({
           onChange={(event) => setDraftTitle(event.target.value)}
         />
       ) : (
-        <Typography sx={{ overflowWrap: "anywhere" }}>제목 {title}</Typography>
+        <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>{title}</Typography>
       )}
       {editing ? (
         <TextField
@@ -120,8 +118,13 @@ export const ManualRecord = ({
           onChange={(event) => setDraftContent(event.target.value)}
         />
       ) : (
-        <Typography sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>내용 {content}</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
+          {content}
+        </Typography>
       )}
+      <Typography variant="caption" color="text.secondary">
+        {author} · {recordTime}
+      </Typography>
     </Stack>
   )
 }

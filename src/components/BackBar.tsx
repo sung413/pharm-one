@@ -19,12 +19,16 @@ export const BackBar = ({ label, to = "/guide" }: BackBarProps) => {
       startIcon={<ArrowBackIcon />}
       aria-label={`${label}에서 뒤로`}
       sx={{
-        alignSelf: "center",
-        flexShrink: 0,
+        minWidth: 0,
+        px: 0.5,
         color: "text.primary",
-        fontWeight: 700,
-        fontSize: "1rem",
-        px: 1,
+        fontWeight: 800,
+        fontSize: "1.0625rem",
+        letterSpacing: "-0.03em",
+        "& .MuiButton-startIcon": {
+          mr: 0.25,
+          color: "text.primary",
+        },
       }}
     >
       {label}

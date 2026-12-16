@@ -234,6 +234,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }
 
   const acceptInvite = async (invite: InvitePayload, pin: string) => {
+    if (invite.role === "owner") return "mismatch" as const
     if (account && account.code !== invite.code) return "other-pharmacy" as const
     if (locked(invite.id)) return "locked" as const
     const pinHash = await hashSecret(pin)
@@ -264,7 +265,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const inviteLink = (profileId: string) => {
     if (!account) return null
     const target = account.profiles.find((item) => item.id === profileId)
-    if (!target) return null
+    if (!target || target.role === "owner") return null
     return buildInviteUrl({
       code: account.code,
       id: target.id,

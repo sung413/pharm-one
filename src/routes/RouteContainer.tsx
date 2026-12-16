@@ -6,6 +6,7 @@ import { HomeMain } from '@/features/home/home.main';
 import { ManualMain } from '@/features/manual/manual.main';
 import { NoticeMain } from '@/features/notice/notice.main';
 import { OrderMain } from '@/features/order/order.main';
+import { ScheduleMain } from '@/features/schedule/schedule.main';
 import { SoldoutMain } from '@/features/soldout/soldout.main';
 import { TodoMain } from '@/features/todo/todo.main';
 import { StaffMain } from '@/features/auth/staff.main';
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
       { path: 'soldout', element: <SoldoutMain /> },
       { path: 'guide', element: <GuideMain /> },
       { path: 'notice', element: <NoticeMain /> },
+      { path: 'schedule', element: <ScheduleMain /> },
       { path: 'manual', element: <ManualMain /> },
       { path: 'location', element: <LocationMain /> },
       { path: 'todo', element: <TodoMain /> },

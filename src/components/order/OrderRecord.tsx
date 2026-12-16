@@ -19,12 +19,12 @@ type OrderRecordProps = {
 
 const PERIOD_LABEL: Record<OrderPeriod, string> = {
   auto: "자동",
-  morning: "오전 발주",
-  afternoon: "오후 발주",
+  morning: "오전",
+  afternoon: "오후",
 }
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
-  waiting: "발주대기",
+  waiting: "대기",
   done: "완료",
 }
 
@@ -46,31 +46,48 @@ export const OrderRecord = ({
     : period
 
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: "center", p: 1 }}>
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{
-          alignItems: "center",
-          flex: 1,
-          minWidth: 0,
-          filter: completed ? "blur(2px)" : "none",
-        }}
-      >
-        {urgent ? <Chip size="small" color="error" label="긴급" /> : null}
-        <Typography variant="body2">{PERIOD_LABEL[displayPeriod]}</Typography>
-        <Typography variant="body2">{recordTime}</Typography>
-        <Typography variant="body2">{who}</Typography>
-        <Typography variant="body2">{name}</Typography>
-        <Typography variant="body2">{quantity}</Typography>
-        <Typography variant="body2">{STATUS_LABEL[status]}</Typography>
+    <Stack spacing={1} sx={{ py: 1.5, opacity: completed ? 0.55 : 1 }}>
+      <Stack direction="row" spacing={1.25} sx={{ alignItems: "flex-start" }}>
+        <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
+          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+            {urgent ? <Chip size="small" color="error" label="긴급" /> : null}
+            <Typography
+              sx={{
+                fontWeight: 800,
+                letterSpacing: "-0.03em",
+                overflowWrap: "anywhere",
+                textDecoration: completed ? "line-through" : "none",
+              }}
+            >
+              {name}
+            </Typography>
+          </Stack>
+          <Typography variant="caption" color="text.secondary">
+            {PERIOD_LABEL[displayPeriod]} · {recordTime} · {who}
+          </Typography>
+        </Stack>
+        {quantity ? (
+          <Typography sx={{ flexShrink: 0, fontWeight: 800, color: completed ? "text.disabled" : "primary.main" }}>
+            {quantity}
+          </Typography>
+        ) : null}
       </Stack>
-      <Button size="small" onClick={onToggleStatus} sx={{ flexShrink: 0 }}>
-        {completed ? "복원" : "발주완료"}
-      </Button>
-      <IconButton size="small" aria-label="삭제" onClick={onDelete} sx={{ flexShrink: 0 }}>
-        <DeleteOutlinedIcon fontSize="small" />
-      </IconButton>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+        <Chip
+          size="small"
+          label={STATUS_LABEL[status]}
+          color={completed ? "default" : "primary"}
+          variant={completed ? "outlined" : "filled"}
+        />
+        <Stack direction="row" spacing={0.5} sx={{ flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
+          <Button size="small" onClick={onToggleStatus}>
+            {completed ? "복원" : "발주완료"}
+          </Button>
+          <IconButton size="small" aria-label="삭제" onClick={onDelete}>
+            <DeleteOutlinedIcon fontSize="small" />
+          </IconButton>
+        </Stack>
+      </Stack>
     </Stack>
   )
 }

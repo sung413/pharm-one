@@ -1,74 +1,54 @@
-import { useState } from "react"
-import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward"
-import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward"
+import { useState, type KeyboardEvent } from "react"
+import ArrowBackIcon from "@mui/icons-material/ArrowBack"
+import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined"
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined"
-import { Button, Chip, IconButton, List, ListItem, Stack, TextField, Typography } from "@mui/material"
-import { usePageAction } from "@/components/Body"
+import RadioButtonUncheckedOutlinedIcon from "@mui/icons-material/RadioButtonUncheckedOutlined"
+import { Button, IconButton, List, ListItem, ListItemButton, Stack, TextField, Typography } from "@mui/material"
+import { usePageCompose } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { useTodos, type TodoItem, type TodoTemplate } from "@/features/todo/todos"
 
-type Screen = "list" | "edit" | "use"
+type Editor =
+  | { mode: "create" }
+  | { mode: "edit"; template: TodoTemplate }
+  | null
 
 const createId = () => Date.now() + Math.floor(Math.random() * 1000)
 
-const resetProgress = (template: TodoTemplate): TodoTemplate => ({
-  ...template,
-  items: template.items.map((item) => ({ ...item, done: false })),
-})
-
 export const TodoMain = () => {
-  const { templates, addTemplate, updateTemplate, deleteTemplate: removeTemplate } = useTodos()
-  const [screen, setScreen] = useState<Screen>("list")
+  const { templates, addTemplate, updateTemplate, deleteTemplate, resetTemplate } = useTodos()
   const [activeId, setActiveId] = useState<number | null>(null)
-  const [createOpen, setCreateOpen] = useState(false)
+  const [editor, setEditor] = useState<Editor>(null)
   const [title, setTitle] = useState("")
-  const [titleError, setTitleError] = useState("")
   const [draftItems, setDraftItems] = useState<TodoItem[]>([])
   const [draftTask, setDraftTask] = useState("")
+  const [titleError, setTitleError] = useState("")
   const [itemsError, setItemsError] = useState("")
-  const [task, setTask] = useState("")
 
   const active = templates.find((template) => template.id === activeId) ?? null
 
-  const showList = () => {
-    setActiveId(null)
-    setScreen("list")
+  const openCreate = () => {
+    setTitle("")
+    setDraftItems([])
+    setDraftTask("")
+    setTitleError("")
+    setItemsError("")
+    setEditor({ mode: "create" })
   }
 
-  const switcher = (
-    <ComponentFrame>
-      <Typography>템플릿</Typography>
-      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-        {templates.map((template) => {
-          const selected = template.id === activeId
-
-          return (
-            <Chip
-              key={template.id}
-              label={template.title || "이름 없음"}
-              clickable
-              color={selected ? "primary" : "default"}
-              variant={selected ? "filled" : "outlined"}
-              onClick={() => openTemplate(template, screen === "list" ? "use" : screen)}
-            />
-          )
-        })}
-        <Button onClick={showList}>새 템플릿</Button>
-      </Stack>
-    </ComponentFrame>
-  )
-
-  const openTemplate = (template: TodoTemplate, nextScreen: Screen) => {
-    setActiveId(template.id)
-    setTask("")
-    setScreen(nextScreen)
+  const openEdit = (template: TodoTemplate) => {
+    setTitle(template.title)
+    setDraftItems(template.items.map((item) => ({ ...item, done: false })))
+    setDraftTask("")
+    setTitleError("")
+    setItemsError("")
+    setEditor({ mode: "edit", template })
   }
 
-  const updateActive = (next: TodoTemplate) => {
-    updateTemplate(next)
-  }
+  const closeEditor = () => setEditor(null)
 
   const addDraftItem = () => {
     const text = draftTask.trim()
@@ -87,354 +67,163 @@ export const TodoMain = () => {
     setDraftItems((current) => current.filter((item) => item.id !== itemId))
   }
 
-  const moveDraftItem = (index: number, direction: -1 | 1) => {
-    setDraftItems((current) => {
-      const nextIndex = index + direction
-      if (nextIndex < 0 || nextIndex >= current.length) return current
-
-      const items = [...current]
-      const [item] = items.splice(index, 1)
-      items.splice(nextIndex, 0, item)
-      return items
-    })
+  const onDraftKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter") return
+    event.preventDefault()
+    addDraftItem()
   }
 
-  const createTemplate = () => {
+  const saveEditor = () => {
     const nextTitle = title.trim()
     const pending = draftTask.trim()
     const items = pending
       ? [...draftItems, { id: createId(), text: pending, done: false }]
       : draftItems.filter((item) => item.text.trim() !== "")
 
-    if (!nextTitle || items.length === 0) {
-      setTitleError(nextTitle ? "" : "템플릿 이름을 입력해 주세요.")
-      setItemsError(items.length === 0 ? "할 일을 하나 이상 등록해 주세요." : "")
+    if (!nextTitle) {
+      setTitleError("이름을 입력해 주세요")
+      return
+    }
+    if (items.length === 0) {
+      setItemsError("할 일을 하나 이상 등록해 주세요")
       return
     }
 
-    addTemplate({
-      title: nextTitle,
-      items: items.map((item) => ({ ...item, text: item.text.trim(), done: false })),
-    })
-    setTitle("")
-    setTitleError("")
-    setDraftItems([])
-    setDraftTask("")
-    setItemsError("")
-    setCreateOpen(false)
-  }
+    const nextItems = items.map((item) => ({ ...item, text: item.text.trim(), done: false }))
 
-  const deleteTemplate = (id: number) => {
-    removeTemplate(id)
-    if (activeId === id) {
-      setActiveId(null)
-      setScreen("list")
+    if (editor?.mode === "create") {
+      const id = addTemplate({ title: nextTitle, items: nextItems })
+      setActiveId(id)
+      closeEditor()
+      return
+    }
+
+    if (editor?.mode === "edit") {
+      updateTemplate({
+        ...editor.template,
+        title: nextTitle,
+        items: nextItems,
+      })
+      closeEditor()
     }
   }
 
-  const addTask = () => {
+  const toggleItem = (itemId: number) => {
     if (!active) return
-    const text = task.trim()
-    if (!text) return
-
-    updateActive({
+    updateTemplate({
       ...active,
-      items: [...active.items, { id: createId(), text, done: false }],
-    })
-    setTask("")
-  }
-
-  const updateTask = (itemId: number, text: string) => {
-    if (!active) return
-    updateActive({
-      ...active,
-      items: active.items.map((item) => (item.id === itemId ? { ...item, text } : item)),
+      items: active.items.map((item) => (item.id === itemId ? { ...item, done: !item.done } : item)),
     })
   }
 
-  const removeTask = (itemId: number) => {
-    if (!active) return
-    updateActive(resetProgress({
-      ...active,
-      items: active.items.filter((item) => item.id !== itemId),
-    }))
-  }
+  const compose = usePageCompose(active ? null : <ComposeFab label="만들기" onClick={openCreate} />)
 
-  const moveTask = (index: number, direction: -1 | 1) => {
-    if (!active) return
-    const nextIndex = index + direction
-    if (nextIndex < 0 || nextIndex >= active.items.length) return
-
-    const items = [...active.items]
-    const [item] = items.splice(index, 1)
-    items.splice(nextIndex, 0, item)
-    updateActive(resetProgress({ ...active, items }))
-  }
-
-  const completeNext = () => {
-    if (!active) return
-    const index = active.items.findIndex((item) => !item.done)
-    if (index < 0) return
-
-    updateActive({
-      ...active,
-      items: active.items.map((item, itemIndex) =>
-        itemIndex === index ? { ...item, done: true } : item,
-      ),
-    })
-  }
-
-  const undoLast = () => {
-    if (!active) return
-    const index = active.items.findLastIndex((item) => item.done)
-    if (index < 0) return
-
-    updateActive({
-      ...active,
-      items: active.items.map((item, itemIndex) =>
-        itemIndex === index ? { ...item, done: false } : item,
-      ),
-    })
-  }
-
-  const pageAction = usePageAction(
-    !active || screen === "list" ? (
-      <DefaultButton onClick={() => setCreateOpen(true)}>만들기</DefaultButton>
-    ) : null,
+  const editorSheet = (
+    <BottomModal
+      open={editor !== null}
+      onClose={closeEditor}
+      actions={<DefaultButton onClick={saveEditor}>{editor?.mode === "create" ? "만들기" : "저장"}</DefaultButton>}
+    >
+      <Stack spacing={1.25}>
+        <Typography sx={{ fontWeight: 800 }}>{editor?.mode === "edit" ? "템플릿 편집" : "템플릿 만들기"}</Typography>
+        <TextField
+          size="small"
+          placeholder="이름 (예: 출근 체크)"
+          value={title}
+          error={titleError !== ""}
+          helperText={titleError}
+          onChange={(event) => {
+            setTitle(event.target.value)
+            setTitleError("")
+          }}
+        />
+        <Typography sx={{ fontWeight: 700 }}>할 일</Typography>
+        {draftItems.map((item, index) => (
+          <Stack key={item.id} direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <Typography sx={{ width: 24, flexShrink: 0 }}>{index + 1}</Typography>
+            <TextField
+              size="small"
+              value={item.text}
+              onChange={(event) => updateDraftItem(item.id, event.target.value)}
+              sx={{ flex: 1 }}
+            />
+            <IconButton size="small" aria-label="삭제" onClick={() => removeDraftItem(item.id)}>
+              <DeleteOutlinedIcon fontSize="small" />
+            </IconButton>
+          </Stack>
+        ))}
+        <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
+          <TextField
+            size="small"
+            placeholder="할 일 (예: 문 열기)"
+            value={draftTask}
+            error={itemsError !== ""}
+            helperText={itemsError}
+            onChange={(event) => {
+              setDraftTask(event.target.value)
+              setItemsError("")
+            }}
+            onKeyDown={onDraftKeyDown}
+            sx={{ flex: 1 }}
+          />
+          <DefaultButton onClick={addDraftItem}>추가</DefaultButton>
+        </Stack>
+        {editor?.mode === "edit" ? (
+          <Button
+            color="error"
+            onClick={() => {
+              deleteTemplate(editor.template.id)
+              if (activeId === editor.template.id) setActiveId(null)
+              closeEditor()
+            }}
+          >
+            템플릿 삭제
+          </Button>
+        ) : null}
+      </Stack>
+    </BottomModal>
   )
 
-  if (!active || screen === "list") {
+  if (active) {
+    const doneCount = active.items.filter((item) => item.done).length
+    const allDone = active.items.length > 0 && doneCount === active.items.length
+
     return (
       <>
-        {pageAction}
-        <BottomModal
-            open={createOpen}
-            onClose={() => setCreateOpen(false)}
-            actions={<DefaultButton onClick={createTemplate}>만들기</DefaultButton>}
-          >
-            <Stack spacing={1}>
-              <Typography>TODO 템플릿 이름</Typography>
-              <TextField
-                size="small"
-                placeholder="템플릿 이름 (예: 출근시 할 일)"
-                value={title}
-                error={titleError !== ""}
-                helperText={titleError}
-                onChange={(event) => {
-                  setTitle(event.target.value)
-                  setTitleError("")
-                }}
-              />
-              <Typography>TODO</Typography>
-              {draftItems.map((item, index) => (
-                <Stack key={item.id} direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <Typography sx={{ width: 24, flexShrink: 0 }}>{index + 1}</Typography>
-                  <TextField
-                    size="small"
-                    value={item.text}
-                    onChange={(event) => updateDraftItem(item.id, event.target.value)}
-                    sx={{ flex: 1 }}
-                  />
-                  <IconButton
-                    size="small"
-                    aria-label="위로"
-                    disabled={index === 0}
-                    onClick={() => moveDraftItem(index, -1)}
-                  >
-                    <ArrowUpwardIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton
-                    size="small"
-                    aria-label="아래로"
-                    disabled={index === draftItems.length - 1}
-                    onClick={() => moveDraftItem(index, 1)}
-                  >
-                    <ArrowDownwardIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton size="small" aria-label="삭제" onClick={() => removeDraftItem(item.id)}>
-                    <DeleteOutlinedIcon fontSize="small" />
-                  </IconButton>
-                </Stack>
-              ))}
-              <Stack direction="row" spacing={1}>
-                <TextField
-                  size="small"
-                  placeholder="TODO (예: 문 열기)"
-                  value={draftTask}
-                  error={itemsError !== ""}
-                  helperText={itemsError}
-                  onChange={(event) => {
-                    setDraftTask(event.target.value)
-                    setItemsError("")
-                  }}
-                  sx={{ flex: 1 }}
-                />
-                <DefaultButton onClick={addDraftItem}>추가</DefaultButton>
-              </Stack>
-            </Stack>
-        </BottomModal>
+        {compose}
+        {editorSheet}
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 0.5 }}>
+          <IconButton aria-label="목록으로" onClick={() => setActiveId(null)}>
+            <ArrowBackIcon />
+          </IconButton>
+          <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
+            <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+              {active.title || "TODO"}
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {active.items.length === 0 ? "할 일이 없습니다" : `${doneCount}/${active.items.length} 완료`}
+            </Typography>
+          </Stack>
+          <Button size="small" onClick={() => openEdit(active)}>
+            편집
+          </Button>
+        </Stack>
 
         <ComponentFrame>
-          {templates.length === 0 ? (
-            <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
-              등록된 TODO 템플릿이 없습니다
+          {active.items.length === 0 ? (
+            <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+              할 일이 없습니다. 편집에서 추가해 주세요.
             </Typography>
           ) : (
             <List disablePadding>
-              {templates.map((template, index) => {
-                const doneCount = template.items.filter((item) => item.done).length
-
-                return (
-                  <ListItem
-                    key={template.id}
-                    disablePadding
-                    divider={index < templates.length - 1}
-                    sx={{ display: "block", py: 1 }}
-                  >
-                    <Stack spacing={1}>
-                      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                        <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
-                          {template.title}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary" sx={{ flexShrink: 0 }}>
-                          {doneCount}/{template.items.length}
-                        </Typography>
-                      </Stack>
-                      <Stack direction="row" spacing={1}>
-                        <Button onClick={() => openTemplate(template, "use")}>사용</Button>
-                        <Button onClick={() => openTemplate(template, "edit")}>편집</Button>
-                        <Button onClick={() => deleteTemplate(template.id)}>삭제</Button>
-                      </Stack>
-                    </Stack>
-                  </ListItem>
-                )
-              })}
-            </List>
-          )}
-        </ComponentFrame>
-      </>
-    )
-  }
-
-  if (screen === "edit") {
-    return (
-      <>
-        {switcher}
-        <ComponentFrame>
-          <Typography>템플릿 편집</Typography>
-          <TextField
-            size="small"
-            placeholder="템플릿 이름"
-            value={active.title}
-            onChange={(event) => updateActive({ ...active, title: event.target.value })}
-          />
-          <Stack direction="row" spacing={1}>
-            <Button onClick={() => setScreen("use")}>사용</Button>
-            <Button onClick={showList}>템플릿 목록</Button>
-          </Stack>
-        </ComponentFrame>
-
-        <ComponentFrame>
-          <Typography>TODO 순서</Typography>
-          {active.items.length === 0 ? (
-            <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
-              등록된 TODO가 없습니다
-            </Typography>
-          ) : (
-            <Stack spacing={1}>
               {active.items.map((item, index) => (
-                <Stack key={item.id} direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <Typography sx={{ width: 24, flexShrink: 0 }}>{index + 1}</Typography>
-                  <TextField
-                    size="small"
-                    value={item.text}
-                    onChange={(event) => updateTask(item.id, event.target.value)}
-                    sx={{ flex: 1 }}
-                  />
-                  <IconButton
-                    size="small"
-                    aria-label="위로"
-                    disabled={index === 0}
-                    onClick={() => moveTask(index, -1)}
-                  >
-                    <ArrowUpwardIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton
-                    size="small"
-                    aria-label="아래로"
-                    disabled={index === active.items.length - 1}
-                    onClick={() => moveTask(index, 1)}
-                  >
-                    <ArrowDownwardIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton size="small" aria-label="삭제" onClick={() => removeTask(item.id)}>
-                    <DeleteOutlinedIcon fontSize="small" />
-                  </IconButton>
-                </Stack>
-              ))}
-            </Stack>
-          )}
-          <Stack direction="row" spacing={1}>
-            <TextField
-              size="small"
-              placeholder="TODO (예: 문 열기)"
-              value={task}
-              onChange={(event) => setTask(event.target.value)}
-              sx={{ flex: 1 }}
-            />
-            <DefaultButton onClick={addTask}>추가</DefaultButton>
-          </Stack>
-        </ComponentFrame>
-      </>
-    )
-  }
-
-  const doneCount = active.items.filter((item) => item.done).length
-  const nextIndex = active.items.findIndex((item) => !item.done)
-  const lastDoneIndex = active.items.findLastIndex((item) => item.done)
-
-  return (
-    <>
-      {switcher}
-      <ComponentFrame>
-        <Typography>{active.title || "TODO"}</Typography>
-        <Typography variant="body2" color="text.secondary">
-          위에서부터 차례로 완료하면 해당 줄에 줄이 그어집니다.
-        </Typography>
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{ textAlign: active.items.length === 0 ? "center" : "left" }}
-        >
-          {active.items.length === 0 ? "등록된 TODO가 없습니다" : `${doneCount}/${active.items.length} 완료`}
-        </Typography>
-        <Stack direction="row" spacing={1}>
-          <Button onClick={() => updateActive(resetProgress(active))}>다시 시작</Button>
-          <Button onClick={() => setScreen("edit")}>편집</Button>
-          <Button onClick={showList}>템플릿 목록</Button>
-        </Stack>
-      </ComponentFrame>
-
-      <ComponentFrame>
-        {active.items.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
-            등록된 TODO가 없습니다
-          </Typography>
-        ) : (
-          <List disablePadding>
-            {active.items.map((item, index) => {
-              const isNext = index === nextIndex
-              const isLastDone = index === lastDoneIndex
-
-              return (
-                <ListItem
-                  key={item.id}
-                  disablePadding
-                  divider={index < active.items.length - 1}
-                  sx={{ display: "block", py: 1, bgcolor: isNext ? "action.selected" : "transparent" }}
-                >
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1 }}>
-                    <Typography sx={{ width: 28, flexShrink: 0 }}>{index + 1}</Typography>
+                <ListItem key={item.id} disablePadding divider={index < active.items.length - 1}>
+                  <ListItemButton onClick={() => toggleItem(item.id)} sx={{ px: 0.5, py: 1.25, borderRadius: 2, gap: 1.25 }}>
+                    {item.done ? (
+                      <CheckCircleOutlineOutlinedIcon color="primary" />
+                    ) : (
+                      <RadioButtonUncheckedOutlinedIcon sx={{ color: "text.disabled" }} />
+                    )}
                     <Typography
                       sx={{
                         flex: 1,
@@ -442,31 +231,80 @@ export const TodoMain = () => {
                         overflowWrap: "anywhere",
                         textDecoration: item.done ? "line-through" : "none",
                         color: item.done ? "text.disabled" : "text.primary",
+                        fontWeight: item.done ? 500 : 700,
                       }}
                     >
                       {item.text}
                     </Typography>
-                    {isNext ? (
-                      <Button sx={{ flexShrink: 0 }} onClick={completeNext}>
-                        완료
-                      </Button>
-                    ) : null}
-                    {isLastDone ? (
-                      <Button sx={{ flexShrink: 0 }} onClick={undoLast}>
-                        되돌리기
-                      </Button>
-                    ) : null}
-                  </Stack>
+                  </ListItemButton>
+                </ListItem>
+              ))}
+            </List>
+          )}
+          {allDone ? (
+            <Typography variant="body2" color="primary" sx={{ fontWeight: 700, textAlign: "center", pt: 1 }}>
+              모두 끝났어요
+            </Typography>
+          ) : null}
+          <Button fullWidth variant="outlined" onClick={() => resetTemplate(active.id)} sx={{ mt: 0.5 }}>
+            다시 시작
+          </Button>
+        </ComponentFrame>
+      </>
+    )
+  }
+
+  return (
+    <>
+      {compose}
+      {editorSheet}
+      <ComponentFrame>
+        <Typography>TODO</Typography>
+        <Typography variant="body2" color="text.secondary">
+          템플릿을 눌러 바로 체크하고, 필요할 때만 편집하세요.
+        </Typography>
+        {templates.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+            아직 템플릿이 없습니다. 아래에서 만들어 보세요.
+          </Typography>
+        ) : (
+          <List disablePadding>
+            {templates.map((template, index) => {
+              const doneCount = template.items.filter((item) => item.done).length
+              const total = template.items.length
+              const preview = template.items[0]?.text ?? ""
+
+              return (
+                <ListItem
+                  key={template.id}
+                  disablePadding
+                  divider={index < templates.length - 1}
+                  secondaryAction={
+                    <Button size="small" onClick={() => openEdit(template)}>
+                      편집
+                    </Button>
+                  }
+                >
+                  <ListItemButton
+                    onClick={() => setActiveId(template.id)}
+                    sx={{ px: 0.5, py: 1.5, pr: 8, borderRadius: 2, alignItems: "flex-start" }}
+                  >
+                    <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
+                      <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+                        {template.title || "이름 없음"}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+                        {total === 0 ? "할 일 없음" : `${doneCount}/${total} 완료`}
+                        {preview ? ` · ${preview}` : ""}
+                        {total > 1 ? " 외" : ""}
+                      </Typography>
+                    </Stack>
+                  </ListItemButton>
                 </ListItem>
               )
             })}
           </List>
         )}
-        {active.items.length > 0 && nextIndex < 0 ? (
-          <Typography variant="body2" color="text.secondary">
-            모두 처리했습니다.
-          </Typography>
-        ) : null}
       </ComponentFrame>
     </>
   )

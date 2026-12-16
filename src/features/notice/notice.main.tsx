@@ -1,8 +1,9 @@
 import { useState } from "react"
 import { Box, List, ListItem, ListItemButton, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
-import { usePageAction } from "@/components/Body"
+import { usePageCompose } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { NOTICE_TYPES, NoticeRecord, type NoticeRecordUpdate, type NoticeType } from "@/components/notice/NoticeRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -86,11 +87,11 @@ export const NoticeMain = () => {
 
   const selected = records.find((record) => record.id === selectedId) ?? null
 
-  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
+  const compose = usePageCompose(<ComposeFab label="등록" onClick={() => setOpen(true)} />)
 
   return (
     <>
-      {pageAction}
+      {compose}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}

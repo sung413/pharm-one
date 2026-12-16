@@ -10,16 +10,13 @@ type EasyOrderRecordProps = {
 
 export const EasyOrderRecord = ({ recordTime, who, summary, onDelete }: EasyOrderRecordProps) => {
   return (
-    <Stack 
-      direction={"row"} 
-      sx={{
-        alignItems: "center",
-        p: 1,
-      }}
-    >
-      <Typography variant="body2">{recordTime}</Typography>
-      <Typography variant="body2">{who}</Typography>
-      <Typography variant="body2">{summary}</Typography>
+    <Stack direction="row" spacing={1} sx={{ alignItems: "center", py: 1.25 }}>
+      <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
+        <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{summary}</Typography>
+        <Typography variant="caption" color="text.secondary">
+          {recordTime} · {who}
+        </Typography>
+      </Stack>
       <IconButton size="small" aria-label="삭제" onClick={onDelete}>
         <CloseIcon fontSize="small" />
       </IconButton>

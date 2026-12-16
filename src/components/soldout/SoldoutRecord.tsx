@@ -70,14 +70,17 @@ export const SoldoutRecord = ({
   }
 
   return (
-    <Stack spacing={1}>
-      <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-        <Typography sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
-          {editing ? "품절 기록 수정" : `품절약 ${drugName}`}
-        </Typography>
-        <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
-          <Button onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
-          <Button onClick={onDelete}>삭제</Button>
+    <Stack spacing={1.25} sx={{ py: 1.25 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+        <Stack spacing={0.75} sx={{ minWidth: 0 }}>
+          <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>
+            {editing ? "품절 기록 수정" : drugName}
+          </Typography>
+          {editing ? null : <Chip size="small" label={status} sx={{ alignSelf: "flex-start" }} />}
+        </Stack>
+        <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+          <Button size="small" onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
+          <Button size="small" color="inherit" onClick={onDelete}>삭제</Button>
         </Stack>
       </Stack>
       {editing ? (
@@ -130,18 +133,21 @@ export const SoldoutRecord = ({
         </>
       ) : (
         <>
-          <Typography>품절 구분 {status}</Typography>
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", minWidth: 0 }}>
-            <Typography>도매상</Typography>
+          <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", minWidth: 0 }}>
             {wholesalers.map((name, index) => (
-              <Chip key={`${name}-${index}`} size="small" label={name} sx={{ maxWidth: "100%" }} />
+              <Chip key={`${name}-${index}`} size="small" variant="outlined" label={name} sx={{ maxWidth: "100%" }} />
             ))}
           </Stack>
-          {notice ? <Typography sx={{ overflowWrap: "anywhere" }}>안내사항 {notice}</Typography> : null}
+          {notice ? (
+            <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+              {notice}
+            </Typography>
+          ) : null}
         </>
       )}
-      <Typography>작성자 {author}</Typography>
-      <Typography>작성일/시간 {recordTime}</Typography>
+      <Typography variant="caption" color="text.secondary">
+        {author} · {recordTime}
+      </Typography>
     </Stack>
   )
 }

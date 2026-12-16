@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { AppBar, Avatar, Box, IconButton, Menu, MenuItem, Toolbar, Typography } from "@mui/material";
-import SettingsIcon from '@mui/icons-material/Settings';
-import { useNavigate } from "react-router";
-import { OrderPeriodIcon } from "@/components/icons/OrderPeriodIcon";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import { useLocation, useNavigate } from "react-router";
+import { BackBar } from "@/components/BackBar";
+import { usePageActionAnchor } from "@/components/Body";
 import { useAuth } from "@/features/auth/auth";
+import { pageTitleFor } from "@/features/guide/menus";
 import appIcon from "@/assets/app-icon.svg";
 
 type OrderPeriod = "morning" | "afternoon";
@@ -14,13 +16,15 @@ const getOrderPeriod = (date: Date): OrderPeriod =>
 export const Header = () => {
   const { profile, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const setPageAction = usePageActionAnchor();
+  const pageTitle = pageTitleFor(pathname);
   const [period, setPeriod] = useState<OrderPeriod>(() => getOrderPeriod(new Date()));
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const date = new Date();
-      setPeriod(getOrderPeriod(date));
+      setPeriod(getOrderPeriod(new Date()));
     }, 1000);
 
     return () => window.clearInterval(timer);
@@ -40,31 +44,58 @@ export const Header = () => {
         borderColor: "divider",
       }}
     >
-      <Toolbar>
-        <Avatar alt="우리약국" src={appIcon}>
-          우리약국
-        </Avatar>
-        {profile ? (
-          <Typography noWrap sx={{ ml: 1.5, maxWidth: 180, fontWeight: 700, fontSize: "0.95rem" }}>
-            {profile.name}
-          </Typography>
-        ) : null}
-        <Box sx={{ flexGrow: 1 }} />
-        <OrderPeriodIcon 
-          period={period} 
-          sx={{ mt: 1 }}
+      <Toolbar disableGutters sx={{ minHeight: 56, px: 1.5, gap: 0.5 }}>
+        {pageTitle ? (
+          <BackBar label={pageTitle} to={pathname === "/staff" ? -1 : "/guide"} />
+        ) : (
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minWidth: 0, flex: 1, pl: 0.5 }}>
+            <Avatar alt="우리약국" src={appIcon} variant="rounded" sx={{ width: 34, height: 34, borderRadius: "10px" }}>
+              약
+            </Avatar>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 800, color: "primary.main", lineHeight: 1.2, letterSpacing: "0.04em" }}>
+                우리약국
+              </Typography>
+              <Typography noWrap sx={{ fontWeight: 800, fontSize: "1rem", letterSpacing: "-0.03em", lineHeight: 1.25 }}>
+                {profile?.name ?? "오늘도 편하게"}
+              </Typography>
+            </Box>
+          </Box>
+        )}
+        {pageTitle ? <Box sx={{ flex: 1 }} /> : null}
+        <Box
+          ref={setPageAction}
+          sx={{
+            display: pageTitle ? "flex" : "none",
+            alignItems: "center",
+            flexShrink: 0,
+          }}
         />
+        {pageTitle ? null : (
+          <Box
+            sx={{
+              px: 1.25,
+              py: 0.5,
+              borderRadius: 999,
+              bgcolor: period === "morning" ? "#FFF6E5" : "#F3F0FF",
+              color: period === "morning" ? "#B86E00" : "#5B4B8A",
+              fontSize: 12,
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+              flexShrink: 0,
+            }}
+          >
+            {period === "morning" ? "오전 발주" : "오후 발주"} 시간대
+          </Box>
+        )}
         <IconButton
-          size="large"
-          edge="end"
           aria-label="설정"
           aria-haspopup="true"
           aria-controls={anchor ? "account-menu" : undefined}
           aria-expanded={anchor ? "true" : undefined}
           onClick={(event) => setAnchor(event.currentTarget)}
-          sx={{ color: "text.secondary" }}
         >
-          <SettingsIcon />
+          <SettingsOutlinedIcon />
         </IconButton>
         <Menu
           id="account-menu"

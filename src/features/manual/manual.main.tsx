@@ -1,8 +1,10 @@
 import { useState } from "react"
 import { Checkbox, FormControlLabel, List, ListItem, MenuItem, Radio, RadioGroup, Select, Stack, TextField, Typography } from "@mui/material"
-import { usePageAction } from "@/components/Body"
+import { segmentSx } from "@/components/ui"
+import { usePageCompose } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
+import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { MANUAL_CATEGORIES, ManualRecord, type ManualCategory, type ManualRecordUpdate } from "@/components/manual/ManualRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -91,11 +93,11 @@ export const ManualMain = () => {
     return categoryMatched && keywordMatched
   })
 
-  const pageAction = usePageAction(<DefaultButton onClick={() => setOpen(true)}>등록</DefaultButton>)
+  const compose = usePageCompose(<ComposeFab label="등록" onClick={() => setOpen(true)} />)
 
   return (
     <>
-      {pageAction}
+      {compose}
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}
@@ -141,11 +143,11 @@ export const ManualMain = () => {
           name="manual-category"
           value={categoryFilter}
           onChange={(event) => setCategoryFilter(event.target.value as CategoryFilter)}
-          sx={{ flexWrap: "wrap" }}
+          sx={{ gap: 0.75 }}
         >
-          <FormControlLabel value="all" control={<Radio />} label="전체" />
+          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="전체" sx={segmentSx} />
           {MANUAL_CATEGORIES.map((option) => (
-            <FormControlLabel key={option} value={option} control={<Radio />} label={option} />
+            <FormControlLabel key={option} value={option} control={<Radio sx={{ display: "none" }} />} label={option} sx={segmentSx} />
           ))}
         </RadioGroup>
         <TextField

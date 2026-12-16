@@ -41,6 +41,9 @@ export const MenuBar = () => {
       showLabels
       value={value}
       onChange={(_, nextPath: string) => navigate(nextPath)}
+      sx={{
+        "& .MuiBottomNavigationAction-root": { minWidth: 0 },
+      }}
     >
       {MENUS.map(({ label, path, Icon }) => (
         <BottomNavigationAction

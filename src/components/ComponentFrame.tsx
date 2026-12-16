@@ -8,14 +8,18 @@ type ComponentFrameProps = {
 export const ComponentFrame = ({ children }: ComponentFrameProps) => {
   return (
     <Stack
-      spacing={1}
+      spacing={1.5}
       sx={{
         backgroundColor: "background.paper",
-        border: "1px solid",
-        borderColor: "divider",
-        borderRadius: 1.5,
-        boxShadow: "0 1px 2px rgba(42, 28, 34, 0.06)",
-        p: 2
+        borderRadius: "20px",
+        boxShadow: "0 1px 2px rgba(25, 31, 40, 0.04)",
+        p: 2,
+        "& > .MuiTypography-body1:first-child": {
+          fontWeight: 800,
+          fontSize: "1.02rem",
+          letterSpacing: "-0.03em",
+          lineHeight: 1.35,
+        },
       }}
     >
       {children}

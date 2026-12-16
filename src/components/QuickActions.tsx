@@ -6,8 +6,8 @@ import { useLocations } from "@/features/location/locations"
 import { useSoldouts } from "@/features/soldout/soldouts"
 import { useTodos } from "@/features/todo/todos"
 
-const MENU_HEIGHT = 68
-const FAB_GAP = 12
+const MENU_HEIGHT = 62
+const FAB_GAP = 16
 
 const sheetPaperSx = {
   width: "100%",
@@ -162,14 +162,13 @@ export const QuickActions = () => {
   return (
     <>
       <Fab
-        size="small"
         color="primary"
         aria-label="빠른 기능"
         onClick={() => setMenuOpen(true)}
         sx={{
           position: "absolute",
           right: 16,
-          bottom: MENU_HEIGHT + FAB_GAP,
+          bottom: `calc(${MENU_HEIGHT + FAB_GAP}px + env(safe-area-inset-bottom))`,
           zIndex: 2,
           opacity: hidden ? 0 : 1,
           transform: hidden ? "translateY(12px)" : "none",

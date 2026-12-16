@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
+import { Button, Chip, MenuItem, Select, Stack, TextField, Typography } from "@mui/material"
 
 export const NOTICE_TYPES = ["일반 공지", "필독 공지"] as const
 
@@ -56,15 +56,18 @@ export const NoticeRecord = ({
   }
 
   return (
-    <Stack spacing={1}>
-      <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-        <Typography>작성자 {author}</Typography>
-        <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
-          <Button onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
-          <Button onClick={onDelete}>삭제</Button>
+    <Stack spacing={1.25}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
+        <Chip
+          size="small"
+          label={editing ? draftType : noticeType}
+          color={(editing ? draftType : noticeType) === "필독 공지" ? "error" : "default"}
+        />
+        <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+          <Button size="small" onClick={editing ? save : startEdit}>{editing ? "저장" : "수정"}</Button>
+          <Button size="small" color="inherit" onClick={onDelete}>삭제</Button>
         </Stack>
       </Stack>
-      <Typography>작성일/시간 {recordTime}</Typography>
       {editing ? (
         <Select
           size="small"
@@ -77,9 +80,7 @@ export const NoticeRecord = ({
             </MenuItem>
           ))}
         </Select>
-      ) : (
-        <Typography>공지 구분 {noticeType}</Typography>
-      )}
+      ) : null}
       {editing ? (
         <TextField
           size="small"
@@ -88,7 +89,7 @@ export const NoticeRecord = ({
           onChange={(event) => setDraftTitle(event.target.value)}
         />
       ) : (
-        <Typography sx={{ overflowWrap: "anywhere" }}>제목 {title}</Typography>
+        <Typography sx={{ fontWeight: 800, letterSpacing: "-0.03em", overflowWrap: "anywhere" }}>{title}</Typography>
       )}
       {editing ? (
         <TextField
@@ -100,8 +101,13 @@ export const NoticeRecord = ({
           onChange={(event) => setDraftContent(event.target.value)}
         />
       ) : (
-        <Typography sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>내용 {content}</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
+          {content}
+        </Typography>
       )}
+      <Typography variant="caption" color="text.secondary">
+        {author} · {recordTime}
+      </Typography>
     </Stack>
   )
 }

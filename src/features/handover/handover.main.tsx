@@ -2,6 +2,7 @@ import { useState } from "react"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
+import { PageHeading } from "@/components/PageHeading"
 import { HandoverRecord } from "@/components/handover/HandoverRecord"
 import { useAuth } from "@/features/auth/auth"
 import { useHandovers } from "@/features/handover/handovers"
@@ -70,10 +71,9 @@ export const HandoverMain = () => {
 
   return (
     <>
+    <PageHeading title="인수인계" caption="외상, 미수령 약, 예약 조제, 환자 전달을 남겨 주세요." />
     <ComponentFrame>
-      <Typography>근무 교대 및 환자/처방 인수인계 게시판</Typography>
-      <Typography>외상/미수금, 차후 수령 약품, 예약 조제, 특이 환자 전달사항을 기록하고 확인 후 본인 이름을 터치해 주세요.</Typography>
-      <DefaultButton onClick={() => setOpen(true)}>인수인계 등록</DefaultButton>
+      <DefaultButton fullWidth onClick={() => setOpen(true)}>인수인계 등록</DefaultButton>
       <BottomModal
         open={open}
         onClose={() => setOpen(false)}

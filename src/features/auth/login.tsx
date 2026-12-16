@@ -1,7 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react"
 import BackspaceOutlinedIcon from "@mui/icons-material/BackspaceOutlined"
 import { Avatar, Box, Button, Stack, TextField, Typography } from "@mui/material"
-import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { useAuth, type InvitePayload } from "@/features/auth/auth"
 import appIcon from "@/assets/app-icon.svg"
@@ -14,23 +13,23 @@ const resultMessage = (result: "ok" | "mismatch" | "locked", mismatch: string) =
 
 const AuthShell = ({ title, caption, children }: { title: string; caption: string; children: ReactNode }) => {
   return (
-    <Box sx={{ flex: 1, minHeight: 0, overflow: "auto", px: 2, py: 3, bgcolor: "background.default" }}>
-      <Stack spacing={2} sx={{ width: "100%", maxWidth: 420, mx: "auto" }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          <Avatar alt="우리약국" src={appIcon}>
-            우리약국
+    <Box sx={{ flex: 1, minHeight: 0, overflow: "auto", px: 3, pt: 6, pb: 4, bgcolor: "background.paper" }}>
+      <Stack spacing={3} sx={{ width: "100%", maxWidth: 400, mx: "auto" }}>
+        <Stack spacing={1.25}>
+          <Avatar alt="우리약국" src={appIcon} variant="rounded" sx={{ width: 56, height: 56, borderRadius: "16px" }}>
+            약
           </Avatar>
-          <Typography sx={{ fontWeight: 700, fontSize: "1.25rem" }}>우리약국</Typography>
-        </Stack>
-        <ComponentFrame>
-          <Typography sx={{ fontWeight: 700, fontSize: "1.15rem" }}>{title}</Typography>
+          <Typography sx={{ fontSize: 13, fontWeight: 800, color: "primary.main", letterSpacing: "-0.02em" }}>
+            우리약국
+          </Typography>
+          <Typography sx={{ fontSize: 26, fontWeight: 800, letterSpacing: "-0.045em", lineHeight: 1.25 }}>{title}</Typography>
           <Typography variant="body2" color="text.secondary">
             {caption}
           </Typography>
-          {children}
-        </ComponentFrame>
-        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
-          이 브라우저에만 임시로 저장됩니다
+        </Stack>
+        <Stack spacing={1.25}>{children}</Stack>
+        <Typography variant="caption" color="text.secondary" sx={{ textAlign: "center" }}>
+          이 기기에만 저장됩니다
         </Typography>
       </Stack>
     </Box>
@@ -114,7 +113,7 @@ export const SetupScreen = () => {
             {error}
           </Typography>
         ) : null}
-        <DefaultButton type="submit" disabled={pending}>
+        <DefaultButton type="submit" disabled={pending} fullWidth>
           만들기
         </DefaultButton>
       </Box>
@@ -150,7 +149,7 @@ export const LoginScreen = () => {
             {error}
           </Typography>
         ) : null}
-        <DefaultButton type="submit" disabled={pending}>
+        <DefaultButton type="submit" disabled={pending} fullWidth>
           로그인
         </DefaultButton>
       </Box>
@@ -177,19 +176,16 @@ export const LoginScreen = () => {
 
 const keyButtonSx = {
   minWidth: 0,
-  width: 64,
-  height: 64,
+  width: 72,
+  height: 72,
   p: 0,
   borderRadius: "50%",
-  fontSize: "1.5rem",
+  fontSize: "1.45rem",
   fontWeight: 700,
   color: "text.primary",
-  bgcolor: "#fff",
-  border: "1px solid",
-  borderColor: "divider",
-  boxShadow: "0 1px 2px rgba(42, 28, 34, 0.06)",
+  bgcolor: "background.default",
   "&:hover": { bgcolor: "primary.light" },
-  "&.Mui-disabled": { bgcolor: "#fff" },
+  "&.Mui-disabled": { bgcolor: "background.default" },
 }
 
 const PinKeypad = ({
@@ -236,7 +232,7 @@ const PinKeypad = ({
           {error}
         </Typography>
       ) : null}
-      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 64px)", gap: 1.25 }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 72px)", gap: 1.5 }}>
         {keys.map((key) => {
           if (!key) return <Box key="spacer" />
           if (key === "back") {
@@ -307,8 +303,10 @@ export const InviteScreen = ({ invite, onCancel }: { invite: InvitePayload; onCa
   const [pin, setPin] = useState("")
   const [error, setError] = useState("")
   const [pending, setPending] = useState(false)
+  const ownerInvite = invite.role === "owner"
 
   const submit = async (nextPin: string) => {
+    if (ownerInvite) return
     setPending(true)
     const result = await acceptInvite(invite, nextPin)
     if (result === "ok") return
@@ -318,21 +316,30 @@ export const InviteScreen = ({ invite, onCancel }: { invite: InvitePayload; onCa
   }
 
   return (
-    <AuthShell title="PIN으로 접속" caption={`약국코드 ${invite.code}`}>
+    <AuthShell
+      title="PIN으로 접속"
+      caption={ownerInvite ? "약국장 계정은 초대 링크로 접속할 수 없습니다." : `약국코드 ${invite.code}`}
+    >
       <Typography sx={{ fontWeight: 700, textAlign: "center" }}>{invite.name}</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
-        {invite.role === "owner" ? "약국장" : "직원"}
+        {ownerInvite ? "약국장" : "직원"}
       </Typography>
-      <PinKeypad
-        value={pin}
-        disabled={pending}
-        error={error}
-        onChange={(next) => {
-          setPin(next)
-          if (next.length < 4) setError("")
-        }}
-        onComplete={(next) => void submit(next)}
-      />
+      {ownerInvite ? (
+        <Typography variant="body2" color="error" role="alert" sx={{ textAlign: "center" }}>
+          약국장은 아이디·비밀번호로만 로그인할 수 있습니다.
+        </Typography>
+      ) : (
+        <PinKeypad
+          value={pin}
+          disabled={pending}
+          error={error}
+          onChange={(next) => {
+            setPin(next)
+            if (next.length < 4) setError("")
+          }}
+          onComplete={(next) => void submit(next)}
+        />
+      )}
       <Button type="button" color="inherit" onClick={onCancel} sx={{ color: "text.secondary" }}>
         취소
       </Button>

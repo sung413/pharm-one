@@ -10,6 +10,7 @@ import type { ElementType } from "react"
 import { useNavigate } from "react-router"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { PageHeading } from "@/components/PageHeading"
+import { SectionLabel } from "@/components/SectionLabel"
 import { recordBodySx, recordTitleSx } from "@/components/ui"
 import { MORE_MENUS } from "@/features/guide/menus"
 
@@ -29,7 +30,8 @@ export const GuideMain = () => {
     <>
       <PageHeading title="더보기" caption="약국 운영에 필요한 자료를 여기서 관리해요." />
       <ComponentFrame>
-        <Stack spacing={0.5}>
+        <SectionLabel>메뉴</SectionLabel>
+        <Stack spacing={0.25}>
           {MORE_MENUS.map((link) => {
             const meta = MENU_META[link.path]
             const Icon = meta.Icon

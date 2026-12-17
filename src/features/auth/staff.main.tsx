@@ -5,6 +5,8 @@ import { usePageAction } from "@/components/Body"
 import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx } from "@/components/ui"
 import { buildInviteUrl, useAuth } from "@/features/auth/auth"
 
 type Editor = { mode: "create" } | { mode: "edit"; id: string } | { mode: "share" } | null
@@ -193,8 +195,10 @@ export const StaffMain = () => {
       </BottomModal>
 
       <ComponentFrame>
-        <Typography>약국코드</Typography>
-        <Typography sx={{ fontWeight: 800, letterSpacing: "0.22em", fontSize: "1.6rem", color: "primary.dark" }}>{pharmacyCode}</Typography>
+        <SectionLabel>약국코드</SectionLabel>
+        <Typography sx={{ fontWeight: 800, letterSpacing: "0.22em", fontSize: "1.6rem", color: "primary.dark" }}>
+          {pharmacyCode}
+        </Typography>
         <Typography variant="body2" color="text.secondary">
           직원 초대 링크에 이 코드와 직원 계정 정보가 담깁니다. 약국장은 링크로 공유할 수 없습니다.
         </Typography>
@@ -207,7 +211,7 @@ export const StaffMain = () => {
       </ComponentFrame>
 
       <ComponentFrame>
-        <Typography>약국장</Typography>
+        <SectionLabel>약국장</SectionLabel>
         {owner ? (
           <List disablePadding>
             <ListItem disablePadding>
@@ -220,18 +224,17 @@ export const StaffMain = () => {
       </ComponentFrame>
 
       <ComponentFrame>
-        <Typography>직원</Typography>
+        <SectionLabel>직원</SectionLabel>
         {staff.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Typography variant="body2" sx={emptyStateSx}>
             등록된 직원이 없습니다
           </Typography>
         ) : (
           <List disablePadding>
-            {staff.map((item, index) => (
+            {staff.map((item) => (
               <ListItem
                 key={item.id}
                 disablePadding
-                divider={index < staff.length - 1}
                 secondaryAction={
                   <Button
                     onClick={() => {

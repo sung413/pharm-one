@@ -1,6 +1,7 @@
 import { useState } from "react"
 import SearchIcon from "@mui/icons-material/Search"
 import { Button, Drawer, Fab, List, ListItem, ListItemButton, ListItemText, Stack, TextField, Typography } from "@mui/material"
+import { SectionLabel } from "@/components/SectionLabel"
 import { useScrollActivity } from "@/components/scroll-activity"
 import { useLocations } from "@/features/location/locations"
 import { useSoldouts } from "@/features/soldout/soldouts"
@@ -39,7 +40,7 @@ const TodoQuickPanel = () => {
   if (!selected) {
     return (
       <>
-        <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>TODO</Typography>
+        <SectionLabel>TODO</SectionLabel>
         {templates.length === 0 ? (
           <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
             등록된 TODO 템플릿이 없습니다
@@ -67,7 +68,7 @@ const TodoQuickPanel = () => {
 
   return (
     <>
-      <Typography sx={{ fontWeight: 700, flexShrink: 0 }}>{selected.title || "TODO"}</Typography>
+      <SectionLabel>{selected.title || "TODO"}</SectionLabel>
       {selected.items.length > 0 ? (
         <Typography variant="body2" color="text.secondary">
           {doneCount}/{selected.items.length} 완료
@@ -91,7 +92,6 @@ const TodoQuickPanel = () => {
               <ListItem
                 key={item.id}
                 disablePadding
-                divider={index < selected.items.length - 1}
                 sx={{ display: "block", py: 1, bgcolor: isNext ? "action.selected" : "transparent" }}
               >
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
@@ -200,7 +200,7 @@ export const QuickActions = () => {
       >
         <Stack spacing={1} sx={{ px: 2, pt: 1.5, pb: 2 }}>
           <SheetHandle />
-          <Typography sx={{ fontWeight: 700 }}>빠른 기능</Typography>
+          <SectionLabel>빠른 기능</SectionLabel>
           <List disablePadding>
             <ListItemButton onClick={() => openPanel("location")} sx={{ px: 1, borderRadius: 2 }}>
               <ListItemText

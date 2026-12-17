@@ -6,7 +6,8 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
-import { emptyStateSx, modalTitleSx, recordTitleSx, sectionTitleSx, segmentSx } from "@/components/ui"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx, modalTitleSx, recordTitleSx, segmentSx } from "@/components/ui"
 import { EasyOrderRecord } from "@/components/order/EasyOrderRecord"
 import { OrderRecord, type OrderPeriod } from "@/components/order/OrderRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -241,12 +242,15 @@ export const OrderMain = () => {
       />
     
       <ComponentFrame>
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-          <Typography sx={sectionTitleSx}>간편 발주</Typography>
-          <Button variant="outlined" size="small" onClick={() => setHistoryOpen(true)} sx={{ minHeight: 36 }}>
-            기록
-          </Button>
-        </Stack>
+        <SectionLabel
+          action={
+            <Button variant="outlined" size="small" onClick={() => setHistoryOpen(true)} sx={{ minHeight: 32 }}>
+              기록
+            </Button>
+          }
+        >
+          간편 발주
+        </SectionLabel>
         <BottomModal
           open={historyOpen}
           onClose={() => setHistoryOpen(false)}
@@ -268,28 +272,25 @@ export const OrderMain = () => {
             아직 남긴 발주 메모가 없습니다
           </Typography>
         ) : (
-        <List disablePadding>
-          {records.map((record, index) => (
-            <ListItem
-              key={record.id}
-              disablePadding
-              divider={index < records.length - 1}
-              sx={{ display: "block" }}
-            >
-              <EasyOrderRecord
-                recordTime={record.recordTime}
-                who={record.who}
-                summary={record.summary}
-                onDelete={() => handleDelete(record.id)}
-              />
-            </ListItem>
-          ))}
-        </List>
+          <List disablePadding>
+            {records.map((record) => (
+              <ListItem key={record.id} disablePadding sx={{ display: "block", py: 0.75 }}>
+                <EasyOrderRecord
+                  recordTime={record.recordTime}
+                  who={record.who}
+                  summary={record.summary}
+                  onDelete={() => handleDelete(record.id)}
+                />
+              </ListItem>
+            ))}
+          </List>
         )}
       </ComponentFrame>
 
       <ComponentFrame>
-        <DefaultButton fullWidth onClick={() => setOrderOpen(true)}>직접 발주 등록</DefaultButton>
+        <DefaultButton fullWidth onClick={() => setOrderOpen(true)}>
+          직접 발주 등록
+        </DefaultButton>
         <BottomModal
           open={orderOpen}
           onClose={() => setOrderOpen(false)}
@@ -328,59 +329,56 @@ export const OrderMain = () => {
           </Stack>
         </BottomModal>
 
+        <SectionLabel>발주 목록</SectionLabel>
         <Stack spacing={1}>
-        <RadioGroup
-          row
-          name="order-period"
-          value={orderFilter}
-          onChange={(event) => setOrderFilter(event.target.value)}
-          sx={{ gap: 0.75 }}
-        >
-          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="전체" sx={segmentSx} />
-          <FormControlLabel value="morning" control={<Radio sx={{ display: "none" }} />} label="오전" sx={segmentSx} />
-          <FormControlLabel value="afternoon" control={<Radio sx={{ display: "none" }} />} label="오후" sx={segmentSx} />
-        </RadioGroup>
-        <RadioGroup
-          row
-          name="order-status"
-          value={statusFilter}
-          onChange={(event) => setStatusFilter(event.target.value)}
-          sx={{ gap: 0.75 }}
-        >
-          <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="모두" sx={segmentSx} />
-          <FormControlLabel value="waiting" control={<Radio sx={{ display: "none" }} />} label="대기" sx={segmentSx} />
-          <FormControlLabel value="done" control={<Radio sx={{ display: "none" }} />} label="완료" sx={segmentSx} />
-        </RadioGroup>
-      </Stack>
-
-      {visibleOrders.length === 0 ? (
-        <Typography variant="body2" sx={emptyStateSx}>
-          등록된 발주가 없습니다
-        </Typography>
-      ) : null}
-      <List disablePadding>
-        {visibleOrders.map((order, index) => (
-          <ListItem
-            key={order.id}
-            disablePadding
-            divider={index < visibleOrders.length - 1}
-            sx={{ display: "block" }}
+          <RadioGroup
+            row
+            name="order-period"
+            value={orderFilter}
+            onChange={(event) => setOrderFilter(event.target.value)}
+            sx={{ gap: 0.75 }}
           >
-            <OrderRecord
-              name={order.name}
-              quantity={order.quantity}
-              period={order.period}
-              urgent={order.urgent}
-              status={order.status}
-              who={order.who}
-              recordTime={order.recordTime}
-              registeredHour={new Date(order.registeredAt).getHours()}
-              onDelete={() => deleteOrder(order.id)}
-              onToggleStatus={() => toggleOrderStatus(order.id)}
-            />
-          </ListItem>
-        ))}
-      </List>
+            <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="전체" sx={segmentSx} />
+            <FormControlLabel value="morning" control={<Radio sx={{ display: "none" }} />} label="오전" sx={segmentSx} />
+            <FormControlLabel value="afternoon" control={<Radio sx={{ display: "none" }} />} label="오후" sx={segmentSx} />
+          </RadioGroup>
+          <RadioGroup
+            row
+            name="order-status"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+            sx={{ gap: 0.75 }}
+          >
+            <FormControlLabel value="all" control={<Radio sx={{ display: "none" }} />} label="모두" sx={segmentSx} />
+            <FormControlLabel value="waiting" control={<Radio sx={{ display: "none" }} />} label="대기" sx={segmentSx} />
+            <FormControlLabel value="done" control={<Radio sx={{ display: "none" }} />} label="완료" sx={segmentSx} />
+          </RadioGroup>
+        </Stack>
+
+        {visibleOrders.length === 0 ? (
+          <Typography variant="body2" sx={emptyStateSx}>
+            등록된 발주가 없습니다
+          </Typography>
+        ) : (
+          <List disablePadding>
+            {visibleOrders.map((order) => (
+              <ListItem key={order.id} disablePadding sx={{ display: "block", py: 0.5 }}>
+                <OrderRecord
+                  name={order.name}
+                  quantity={order.quantity}
+                  period={order.period}
+                  urgent={order.urgent}
+                  status={order.status}
+                  who={order.who}
+                  recordTime={order.recordTime}
+                  registeredHour={new Date(order.registeredAt).getHours()}
+                  onDelete={() => deleteOrder(order.id)}
+                  onToggleStatus={() => toggleOrderStatus(order.id)}
+                />
+              </ListItem>
+            ))}
+          </List>
+        )}
       </ComponentFrame>
     </>
   )

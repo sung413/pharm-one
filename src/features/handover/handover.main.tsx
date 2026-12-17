@@ -3,6 +3,7 @@ import { BottomModal } from "@/components/BottomModal"
 import { ComponentFrame } from "@/components/ComponentFrame"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
+import { SectionLabel } from "@/components/SectionLabel"
 import { emptyStateSx, modalTitleSx } from "@/components/ui"
 import { HandoverRecord } from "@/components/handover/HandoverRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -165,18 +166,18 @@ export const HandoverMain = () => {
             />
           </Stack>
         </BottomModal>
+        <SectionLabel>인수인계 목록</SectionLabel>
         {records.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             등록된 인수인계가 없습니다
           </Typography>
         ) : (
           <List disablePadding>
-            {records.map((record, index) => (
+            {records.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < records.length - 1}
-                sx={{ display: "block", py: 1 }}
+                sx={{ display: "block", py: 1.1 }}
               >
                 <HandoverRecord
                   category={record.category}

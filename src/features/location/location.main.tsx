@@ -7,7 +7,8 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
-import { emptyStateSx, modalTitleSx, sectionTitleSx } from "@/components/ui"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx, modalTitleSx } from "@/components/ui"
 import { LocationRecord } from "@/components/location/LocationRecord"
 import { exportLocations, importLocations, parseLocation } from "@/features/location/location.excel"
 import { useLocations } from "@/features/location/locations"
@@ -140,7 +141,7 @@ export const LocationMain = () => {
       </BottomModal>
 
       <ComponentFrame>
-        <Typography sx={sectionTitleSx}>약 이름 검색</Typography>
+        <SectionLabel>약 이름 검색</SectionLabel>
         <TextField
           size="small"
           placeholder="약 이름"
@@ -167,18 +168,18 @@ export const LocationMain = () => {
       ) : null}
 
       <ComponentFrame>
+        <SectionLabel>위치 목록</SectionLabel>
         {visibleRecords.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             {emptyText}
           </Typography>
         ) : (
           <List disablePadding>
-            {visibleRecords.map((record, index) => (
+            {visibleRecords.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < visibleRecords.length - 1}
-                sx={{ display: "block" }}
+                sx={{ display: "block", py: 0.75 }}
               >
                 <LocationRecord
                   name={record.name}

@@ -10,7 +10,8 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
-import { emptyStateSx, modalTitleSx, recordBodySx, recordTitleSx, sectionTitleSx } from "@/components/ui"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx, modalTitleSx, recordBodySx, recordTitleSx } from "@/components/ui"
 import { useTodos, type TodoItem, type TodoTemplate } from "@/features/todo/todos"
 
 type Editor =
@@ -139,7 +140,7 @@ export const TodoMain = () => {
             setTitleError("")
           }}
         />
-        <Typography sx={sectionTitleSx}>할 일</Typography>
+        <SectionLabel>할 일</SectionLabel>
         {draftItems.map((item, index) => (
           <Stack key={item.id} direction="row" spacing={1} sx={{ alignItems: "center" }}>
             <Typography sx={{ width: 24, flexShrink: 0 }}>{index + 1}</Typography>
@@ -212,15 +213,16 @@ export const TodoMain = () => {
         </Stack>
 
         <ComponentFrame>
+          <SectionLabel>{allDone ? "완료" : "체크리스트"}</SectionLabel>
           {active.items.length === 0 ? (
             <Typography variant="body2" sx={emptyStateSx}>
               할 일이 없습니다. 편집에서 추가해 주세요.
             </Typography>
           ) : (
             <List disablePadding>
-              {active.items.map((item, index) => (
-                <ListItem key={item.id} disablePadding divider={index < active.items.length - 1}>
-                  <ListItemButton onClick={() => toggleItem(item.id)} sx={{ px: 0.5, py: 1.25, borderRadius: 2, gap: 1.25 }}>
+              {active.items.map((item) => (
+                <ListItem key={item.id} disablePadding>
+                  <ListItemButton onClick={() => toggleItem(item.id)} sx={{ px: 0.5, py: 1.15, borderRadius: 2, gap: 1.25 }}>
                     {item.done ? (
                       <CheckCircleOutlineOutlinedIcon color="primary" />
                     ) : (
@@ -246,11 +248,11 @@ export const TodoMain = () => {
             </List>
           )}
           {allDone ? (
-            <Typography variant="body2" color="primary" sx={{ fontWeight: 700, textAlign: "center", pt: 1 }}>
+            <Typography variant="body2" color="primary" sx={{ fontWeight: 700, textAlign: "center" }}>
               모두 끝났어요
             </Typography>
           ) : null}
-          <Button fullWidth variant="outlined" onClick={() => resetTemplate(active.id)} sx={{ mt: 0.5 }}>
+          <Button fullWidth variant="outlined" onClick={() => resetTemplate(active.id)}>
             다시 시작
           </Button>
         </ComponentFrame>
@@ -264,13 +266,14 @@ export const TodoMain = () => {
       {editorSheet}
       <PageHeading title="TODO" caption="반복되는 일을 템플릿으로 체크해요." />
       <ComponentFrame>
+        <SectionLabel>템플릿</SectionLabel>
         {templates.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             아직 템플릿이 없습니다. 아래에서 만들어 보세요.
           </Typography>
         ) : (
           <List disablePadding>
-            {templates.map((template, index) => {
+            {templates.map((template) => {
               const doneCount = template.items.filter((item) => item.done).length
               const total = template.items.length
               const preview = template.items[0]?.text ?? ""
@@ -279,7 +282,6 @@ export const TodoMain = () => {
                 <ListItem
                   key={template.id}
                   disablePadding
-                  divider={index < templates.length - 1}
                   secondaryAction={
                     <Button size="small" onClick={() => openEdit(template)}>
                       편집

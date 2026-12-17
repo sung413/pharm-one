@@ -93,8 +93,9 @@ export const theme = createTheme({
       fontSize: "0.6875rem",
       fontWeight: 700,
       letterSpacing: "0.04em",
-      lineHeight: 1.4,
+      lineHeight: 1.35,
       textTransform: "none",
+      color: dark,
     },
     button: {
       fontWeight: 700,
@@ -280,8 +281,13 @@ export const theme = createTheme({
     MuiList: {
       styleOverrides: {
         padding: {
-          paddingTop: 6,
-          paddingBottom: 6,
+          paddingTop: 2,
+          paddingBottom: 2,
+        },
+        root: {
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
         },
       },
     },

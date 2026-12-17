@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
 import { Box, Chip, List, ListItem, Stack, Typography } from "@mui/material"
 import { ComponentFrame } from "@/components/ComponentFrame"
-import { emptyStateSx, recordBodySx, recordMetaSx, recordTitleSx, sectionTitleSx } from "@/components/ui"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx, recordBodySx, recordMetaSx, recordTitleSx } from "@/components/ui"
 import { useAuth } from "@/features/auth/auth"
 import { useHandovers } from "@/features/handover/handovers"
 import { orderArrival } from "@/features/order/arrival"
@@ -131,7 +132,7 @@ export const HomeMain = () => {
       </Box>
       {groups.length === 0 ? (
         <ComponentFrame>
-          <Typography sx={sectionTitleSx}>도착 예정</Typography>
+          <SectionLabel>도착 예정</SectionLabel>
           <Typography variant="body2" sx={emptyStateSx}>
             도착 예정인 발주가 없습니다
           </Typography>
@@ -139,14 +140,13 @@ export const HomeMain = () => {
       ) : (
         groups.map((group) => (
           <ComponentFrame key={group.key}>
-            <Typography sx={sectionTitleSx}>{group.title}</Typography>
+            <SectionLabel>{group.title}</SectionLabel>
             <List disablePadding>
-              {group.orders.map((order, index) => (
+              {group.orders.map((order) => (
                 <ListItem
                   key={order.id}
                   disablePadding
-                  divider={index < group.orders.length - 1}
-                  sx={{ display: "block", py: 1.25 }}
+                  sx={{ display: "block", py: 1.1 }}
                 >
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     {order.urgent ? <Chip size="small" color="error" label="긴급" /> : null}
@@ -174,19 +174,18 @@ export const HomeMain = () => {
         ))
       )}
       <ComponentFrame>
-        <Typography sx={sectionTitleSx}>인수인계</Typography>
+        <SectionLabel>인수인계</SectionLabel>
         {handovers.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             등록된 인수인계가 없습니다
           </Typography>
         ) : (
           <List disablePadding>
-            {handovers.map((record, index) => (
+            {handovers.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < handovers.length - 1}
-                sx={{ display: "block", py: 1.25 }}
+                sx={{ display: "block", py: 1.1 }}
               >
                 <Stack spacing={0.65}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
@@ -208,19 +207,18 @@ export const HomeMain = () => {
         )}
       </ComponentFrame>
       <ComponentFrame>
-        <Typography sx={sectionTitleSx}>오늘 일정</Typography>
+        <SectionLabel>오늘 일정</SectionLabel>
         {todaySchedules.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             오늘 등록된 일정이 없습니다
           </Typography>
         ) : (
           <List disablePadding>
-            {todaySchedules.map((record, index) => (
+            {todaySchedules.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < todaySchedules.length - 1}
-                sx={{ display: "block", py: 1.25 }}
+                sx={{ display: "block", py: 1.1 }}
               >
                 <Stack spacing={0.45}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>

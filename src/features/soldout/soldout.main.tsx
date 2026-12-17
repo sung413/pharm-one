@@ -5,7 +5,8 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
-import { emptyStateSx, modalTitleSx, sectionTitleSx } from "@/components/ui"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx, modalTitleSx } from "@/components/ui"
 import { SOLDOUT_STATUSES, SoldoutRecord } from "@/components/soldout/SoldoutRecord"
 import { useAuth } from "@/features/auth/auth"
 import { useSoldouts } from "@/features/soldout/soldouts"
@@ -186,7 +187,7 @@ export const SoldoutMain = () => {
       </BottomModal>
 
       <ComponentFrame>
-        <Typography sx={sectionTitleSx}>품절 목록 검색</Typography>
+        <SectionLabel>품절 검색</SectionLabel>
         <TextField
           size="small"
           placeholder="품절약 또는 도매상"
@@ -196,6 +197,7 @@ export const SoldoutMain = () => {
       </ComponentFrame>
 
       <ComponentFrame>
+        <SectionLabel>품절 목록</SectionLabel>
         {records.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             등록된 품절 약이 없습니다
@@ -206,12 +208,11 @@ export const SoldoutMain = () => {
           </Typography>
         ) : (
           <List disablePadding>
-            {filteredRecords.map((record, index) => (
+            {filteredRecords.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < filteredRecords.length - 1}
-                sx={{ display: "block" }}
+                sx={{ display: "block", py: 0.5 }}
               >
                 <SoldoutRecord
                   drugName={record.drugName}

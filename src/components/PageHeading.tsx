@@ -1,7 +1,21 @@
 import { Stack, Typography } from "@mui/material"
+import { sectionLabelSx } from "@/components/ui"
 
-export const PageHeading = ({ title, caption }: { title: string; caption?: string }) => (
-  <Stack spacing={0.75} sx={{ px: 0.25, pt: 0.25, pb: 0.25 }}>
+export const PageHeading = ({
+  title,
+  caption,
+  label = "우리약국",
+}: {
+  title: string
+  caption?: string
+  label?: string | null
+}) => (
+  <Stack spacing={0.65} sx={{ px: 0.25, pt: 0.25, pb: 0.25 }}>
+    {label ? (
+      <Typography variant="overline" component="p" sx={sectionLabelSx}>
+        {label}
+      </Typography>
+    ) : null}
     <Typography variant="h4" component="h1">
       {title}
     </Typography>

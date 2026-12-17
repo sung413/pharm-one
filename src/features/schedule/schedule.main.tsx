@@ -18,7 +18,8 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
-import { emptyStateSx, modalTitleSx, sectionTitleSx } from "@/components/ui"
+import { SectionLabel } from "@/components/SectionLabel"
+import { emptyStateSx, modalTitleSx } from "@/components/ui"
 import { ScheduleRecord } from "@/components/schedule/ScheduleRecord"
 import { useAuth } from "@/features/auth/auth"
 import {
@@ -168,11 +169,14 @@ export const ScheduleMain = () => {
       </BottomModal>
 
       <ComponentFrame>
+        <SectionLabel>달력</SectionLabel>
         <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
           <IconButton aria-label="이전 달" onClick={() => shiftMonth(-1)}>
             <ChevronLeftIcon />
           </IconButton>
-          <Typography sx={sectionTitleSx}>{formatMonthTitle(cursor)}</Typography>
+          <Typography sx={{ fontSize: "1.05rem", fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.3 }}>
+            {formatMonthTitle(cursor)}
+          </Typography>
           <IconButton aria-label="다음 달" onClick={() => shiftMonth(1)}>
             <ChevronRightIcon />
           </IconButton>
@@ -289,8 +293,11 @@ export const ScheduleMain = () => {
       </ComponentFrame>
 
       <ComponentFrame>
-        <Stack spacing={0.5}>
-          <Typography sx={sectionTitleSx}>{formatSelectedLabel(selectedKey)}</Typography>
+        <Stack spacing={0.35}>
+          <SectionLabel>선택 일정</SectionLabel>
+          <Typography sx={{ fontSize: "0.975rem", fontWeight: 700, letterSpacing: "-0.028em", lineHeight: 1.35 }}>
+            {formatSelectedLabel(selectedKey)}
+          </Typography>
           {selectedHoliday ? (
             <Typography variant="body2" color="error.main" sx={{ fontWeight: 700 }}>
               공휴일 · {selectedHoliday}
@@ -303,12 +310,11 @@ export const ScheduleMain = () => {
           </Typography>
         ) : (
           <List disablePadding>
-            {selectedSchedules.map((record, index) => (
+            {selectedSchedules.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < selectedSchedules.length - 1}
-                sx={{ display: "block", py: 1.25 }}
+                sx={{ display: "block", py: 1.1 }}
               >
                 <ScheduleRecord
                   title={record.title}

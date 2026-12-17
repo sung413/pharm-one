@@ -7,6 +7,7 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
+import { SectionLabel } from "@/components/SectionLabel"
 import { MANUAL_CATEGORIES, ManualRecord, type ManualCategory, type ManualRecordUpdate } from "@/components/manual/ManualRecord"
 import { useAuth } from "@/features/auth/auth"
 
@@ -140,6 +141,7 @@ export const ManualMain = () => {
       </BottomModal>
 
       <ComponentFrame>
+        <SectionLabel>분류 · 검색</SectionLabel>
         <RadioGroup
           row
           name="manual-category"
@@ -161,6 +163,7 @@ export const ManualMain = () => {
       </ComponentFrame>
 
       <ComponentFrame>
+        <SectionLabel>매뉴얼 목록</SectionLabel>
         {records.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             등록된 매뉴얼이 없습니다
@@ -171,12 +174,11 @@ export const ManualMain = () => {
           </Typography>
         ) : (
           <List disablePadding>
-            {filteredRecords.map((record, index) => (
+            {filteredRecords.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < filteredRecords.length - 1}
-                sx={{ display: "block", py: 1 }}
+                sx={{ display: "block", py: 1.1 }}
               >
                 <ManualRecord
                   category={record.category}

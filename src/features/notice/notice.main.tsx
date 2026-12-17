@@ -6,6 +6,7 @@ import { ComponentFrame } from "@/components/ComponentFrame"
 import { ComposeFab } from "@/components/ComposeFab"
 import { DefaultButton } from "@/components/DefaultButton"
 import { PageHeading } from "@/components/PageHeading"
+import { SectionLabel } from "@/components/SectionLabel"
 import { emptyStateSx, modalTitleSx, recordMetaSx, recordTitleSx } from "@/components/ui"
 import { NOTICE_TYPES, NoticeRecord, type NoticeRecordUpdate, type NoticeType } from "@/components/notice/NoticeRecord"
 import { useAuth } from "@/features/auth/auth"
@@ -131,17 +132,17 @@ export const NoticeMain = () => {
       </BottomModal>
 
       <ComponentFrame>
+        <SectionLabel>공지 목록</SectionLabel>
         {records.length === 0 ? (
           <Typography variant="body2" sx={emptyStateSx}>
             등록된 공지가 없습니다
           </Typography>
         ) : (
           <List disablePadding>
-            {records.map((record, index) => (
+            {records.map((record) => (
               <ListItem
                 key={record.id}
                 disablePadding
-                divider={index < records.length - 1}
                 sx={{ display: "block" }}
               >
                 <ListItemButton onClick={() => setSelectedId(record.id)} sx={{ px: 0, py: 1.25, alignItems: "flex-start" }}>
